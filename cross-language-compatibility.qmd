@@ -6,7 +6,7 @@ description: "Shared semantics, native return types, and reproducible workflows 
 
 ## Compatibility contract
 
-The R, Python, and Julia packages are separate implementations of the same taxonomic hierarchy distance. Version 1.0.0, the first stable release, was published simultaneously in all three, as is version 1.1.0, and their shared behavioral contract states that:
+The R, Python, and Julia packages are separate implementations of the same taxonomic hierarchy distance. Version 1.0.0, the first stable release, was published simultaneously in all three, as were versions 1.1.0 and 1.2.0, and their shared behavioral contract states that:
 
 - lineages and node ranks are read by the same structured parser, checked against the same trimmed copies of real Taxonomicon pages and their expected lineages;
 - ordered lineages are compared through their continuous common prefix;
@@ -24,7 +24,9 @@ The R, Python, and Julia packages are separate implementations of the same taxon
 - portable bundles use the same schema version 1.1 and matrix encoding, and all three still read schema 1.0;
 - classification trees use the same topology rules and branch lengths, so their patristic distances equal the distance matrix in every implementation;
 - taxonomic diversity and distinctness indices are computed from the same formulas and agree with `vegan::taxondive()`;
-- resolutions from the Open Tree and NCBI taxonomies are built by the same rules (candidate selection, homonym handling, identifier prefixes, lineages, and ranks), checked against shared fixtures of real API responses;
+- resolutions from every supported source (the Open Tree and NCBI taxonomies since 1.1.0, and, since 1.2.0, GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata, thirteen sources in all) are built by the same rules (candidate selection, homonym handling, identifier prefixes, lineages, and ranks), checked against shared fixtures of real API responses;
+- since 1.2.0, `taxo_clean_names()`, `taxo_checklists()`, and the `clean`, `fuzzy`, and `max_distance` arguments of `taxo_resolve()` exist in the three languages, with the same cleaning levels (`"species"`, `"genus"`, `"infraspecific"`), the same approximate-matching rules, and the same short names for ChecklistBank checklists;
+- since 1.2.0, malformed or unexpected responses from a source are treated as failed requests (status `"retrieval_error"`) in the three languages, and all diagnostic output goes to standard error;
 - the taxonomic dissimilarities Γ+ and Θ+ and the observed MPD and MNTD of `taxo_ses()` are computed from the same formulas and checked against a shared fixture;
 - deterministic results are identical in the three languages, while results that depend on random draws (null models and permutation tests) are reproducible within one language but differ slightly between languages.
 
@@ -137,6 +139,10 @@ Argument names and defaults are matched where language conventions permit. All t
 | Attempts per request (default 3) | `options(taxodist.max_tries = n)` | `taxodist.fetch.MAX_TRIES` | `Taxodist.MAX_TRIES[]` |
 | Interval between requests (default 0.25 s) | `options(taxodist.min_interval = s)` | `taxodist.fetch.MIN_INTERVAL` | `Taxodist.MIN_INTERVAL[]` |
 | Rank levels of `"ranked"` | `options(taxodist.rank_levels = ...)` | `taxodist.distance.RANK_LEVELS` | `Taxodist.RANK_LEVELS[]` |
+| Catalogue of Life release or other ChecklistBank checklist, by key or short name (since 1.2.0; default `"3LR"`; see `taxo_checklists()`) | `options(taxodist.col_dataset = ...)` or `TAXODIST_COL_DATASET` | `taxodist.sources.COL_DATASET` or `TAXODIST_COL_DATASET` | `Taxodist.COL_DATASET[]` or `TAXODIST_COL_DATASET` |
+| Offline NCBI taxdump (since 1.2.0) | `options(taxodist.ncbi_taxdump = ...)` or `TAXODIST_NCBI_TAXDUMP` | `taxodist.sources.NCBI_TAXDUMP` or `TAXODIST_NCBI_TAXDUMP` | `Taxodist.NCBI_TAXDUMP[]` or `TAXODIST_NCBI_TAXDUMP` |
+| Opt-in live tests (since 1.2.0; for contributors) | `TAXODIST_LIVE_TESTS=1` | `TAXODIST_LIVE_TESTS=1` (and `TAXODIST_LIVE_SOURCES`) | `TAXODIST_LIVE_TESTS=1` (and `TAXODIST_LIVE_SOURCES`) |
+| Compiled pairwise kernel (since 1.2.0) | Compiled with the package | Optional C extension; `TAXODIST_NO_EXTENSION=1` forces NumPy | Faster pure-Julia implementation |
 | NCBI API key | `options(taxodist.ncbi_api_key = ...)` or `NCBI_API_KEY` | `taxodist.sources.NCBI_API_KEY` or `NCBI_API_KEY` | `Taxodist.NCBI_API_KEY[]` or `NCBI_API_KEY` |
 | Random numbers in `taxo_distinctness_test()`, `taxo_ses()`, and `compare_sources()` | `set.seed()` | `seed=` argument | `rng=` argument |
 | Plotting | Base graphics | `pip install "taxodist[plot]"` (matplotlib, seaborn) | `using Plots` (package extension) |
@@ -164,7 +170,7 @@ Random draws are not identical between languages, so results that depend on them
 | Coverage | Named logical vector (`NA` if unknown) | Nullable Boolean `pandas.Series` | `DataFrame` (`missing` if unknown) |
 | Closest/focal results | Data frame, with S3 class for focal results | `pandas.DataFrame` with attributes | `DataFrame` or named tuple containing one |
 | Taxonomic path | Data frame, class `taxodist_path` | `pandas.DataFrame` with attributes | `DataFrame` |
-| Clustering | `hclust` inside `taxodist_cluster` | SciPy linkage matrix inside a dictionary | Clustering result inside a named tuple |
+| Clustering | `hclust` inside `taxodist_cluster` | SciPy linkage matrix inside a dictionary | `Taxodist.Hclust` (`Clustering.Hclust` before 1.2.0) inside a named tuple |
 | Ordination coordinates | Numeric matrix | Labeled `pandas.DataFrame` | `DataFrame` with a labeled source matrix |
 | Cache | Environment serialized to `.rds` | Dictionary serialized to `.pkl` | Dictionaries serialized to `.json` |
 | Missing numeric value | `NA_real_` | `NaN` | `NaN` |
@@ -285,7 +291,7 @@ The analysis results are semantically aligned but use different numerical ecosys
 
 ### Clustering
 
-R delegates to `stats::hclust()`. Since version 1.1.0, Python and Julia use ports of the Fortran routines of `stats::hclust()`, so merges, heights, and leaf order equal R's for every method, also when distances are tied. The results are still returned in each ecosystem's structure: a SciPy linkage matrix in Python (alongside R's `merge`, `height`, and `order`) and a `Clustering.Hclust` in Julia; plotting defaults differ.
+R delegates to `stats::hclust()`. Since version 1.1.0, Python and Julia use ports of the Fortran routines of `stats::hclust()`, so merges, heights, and leaf order equal R's for every method, also when distances are tied. The results are still returned in each ecosystem's structure: a SciPy linkage matrix in Python (alongside R's `merge`, `height`, and `order`) and a `Taxodist.Hclust` in Julia (a `Clustering.Hclust` before 1.2.0; the fields are the same, and it converts to `Clustering.Hclust` when Clustering.jl is loaded); plotting defaults differ.
 
 ### Ordination
 
@@ -408,6 +414,13 @@ from_julia = load_taxobase().statistical_matrix
 ```
 
 This checks labels, order, and numerical values without depending on language-specific serialization.
+
+## Version 1.2.0 validation
+
+- **Sources.** The shared fixtures of recorded API responses now also cover GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, and the Paleobiology Database, and check R, Python, and Julia. GTDB, IRMNG, BOLD, and Wikidata follow the same rules in the three languages, as do the cleaning (`taxo_clean_names()`) and approximate matching (`fuzzy`) of names. The opt-in live tests (`TAXODIST_LIVE_TESTS=1`) ask each source for well-known taxa and are never part of the default offline run.
+- **Malformed responses.** The three implementations share the handling of unexpected response shapes: a wrong type or a missing required field is a failed request (`"retrieval_error"`), not an exception.
+- **Pairwise kernels.** The compiled kernel of Python reproduces the NumPy results bit for bit, and the R and Julia changes give identical values. Results that depend on random draws still differ between languages.
+- **Coverage.** Each implementation keeps complete line coverage: the R tests, the 839 Python tests, and the 15,518 Julia tests cover every line of their package.
 
 ## Version 1.1.0 validation
 

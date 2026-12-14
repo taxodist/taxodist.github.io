@@ -10,7 +10,7 @@ description: "Project scope, authorship, citation, and licensing."
 
 The project addresses a practical need: a reproducible way to resolve taxon names, inspect their lineages, identify their most recent common ancestor, and construct labeled distance objects for downstream analysis.
 
-By default, lineages come from [The Taxonomicon](http://taxonomicon.taxonomy.nl), based on *Systema Naturae 2000*. Since version 1.1.0, they can also be retrieved from the [Open Tree of Life reference taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version) and the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (see [Taxonomic sources](sources.qmd)). The external sources remain responsible for the underlying classifications; `taxodist` retrieves, cleans, organizes, and compares those records.
+By default, lineages come from [The Taxonomicon](http://taxonomicon.taxonomy.nl), based on *Systema Naturae 2000*. Since version 1.1.0, they can also be retrieved from the [Open Tree of Life reference taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version) and the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy); version 1.2.0 adds GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata (see [Taxonomic sources](sources.qmd)). The external sources remain responsible for the underlying classifications; `taxodist` retrieves, cleans, organizes, and compares those records.
 
 ## Methodological position
 
@@ -18,7 +18,7 @@ By default, the distance between distinct hierarchy nodes is the reciprocal of M
 
 These values measure classification depth. They do not estimate evolutionary time, genetic or morphological divergence, phylogenetic branch length, or statistical support for ancestry. The interpretation of every analysis is conditional on the source classification and the intermediate nodes it records.
 
-Version 0.6.0 formalized this distinction across the R package, Python package, application, reference data, and documentation. Version 0.7.0 optimized cached matrix construction. Version 0.8.0 added auditable resolution records, offline user-supplied classifications, and portable analysis bundles shared by all three implementations. Version 0.9.0 corrected retrieval and caching errors and added classification trees, distances between two sets of taxa, and the comparison of repeated analyses. Version 1.0.0, the first stable release, replaced the text-based lineage parser with one that reads the structure of each Taxonomicon page, retained the rank of every node, added alternative distance metrics and the taxonomic distinctness indices of Clarke and Warwick, and froze the metric definitions and the bundle format for the 1.x series. Version 1.1.0 added the Open Tree and NCBI taxonomies as alternative lineage sources, the comparison of analyses across sources, and community analyses: the taxonomic dissimilarities of Clarke, Somerfield and Chapman between samples and the NRI and NTI effect sizes of Webb et al.
+Version 0.6.0 formalized this distinction across the R package, Python package, application, reference data, and documentation. Version 0.7.0 optimized cached matrix construction. Version 0.8.0 added auditable resolution records, offline user-supplied classifications, and portable analysis bundles shared by all three implementations. Version 0.9.0 corrected retrieval and caching errors and added classification trees, distances between two sets of taxa, and the comparison of repeated analyses. Version 1.0.0, the first stable release, replaced the text-based lineage parser with one that reads the structure of each Taxonomicon page, retained the rank of every node, added alternative distance metrics and the taxonomic distinctness indices of Clarke and Warwick, and froze the metric definitions and the bundle format for the 1.x series. Version 1.1.0 added the Open Tree and NCBI taxonomies as alternative lineage sources, the comparison of analyses across sources, and community analyses: the taxonomic dissimilarities of Clarke, Somerfield and Chapman between samples and the NRI and NTI effect sizes of Webb et al. Version 1.2.0 added ten further sources (GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata), access to other ChecklistBank checklists, tools to clean and fuzzy-match dirty names, an offline NCBI taxdump, a compiled kernel for pairwise distances, and a lighter set of dependencies.
 
 ## Project history
 
@@ -35,7 +35,7 @@ Live taxonomic databases change. Analyses using retrieved lineages should theref
 - the `taxodist` version and implementation;
 - the retrieval date;
 - the lineage source (and, for the Open Tree Taxonomy, its version, which resolutions and bundles record);
-- the selected identifiers (numeric Taxonomicon IDs or prefixed Open Tree and NCBI IDs), particularly for homonyms;
+- the selected identifiers (numeric Taxonomicon IDs or prefixed IDs of the other sources), particularly for homonyms;
 - unresolved or excluded taxa;
 - whether live data or the packaged `taxobase` reference object was used;
 - the distance metric and downstream analysis settings.
@@ -62,14 +62,14 @@ citation("taxodist")
 
 ### BibTeX
 
-The entries below are those returned by `toBibtex(citation("taxodist"))` for version 1.1.0, with citation keys added. Cite the first entry together with the source of your lineages: The Taxonomicon by default, the Open Tree Taxonomy or the NCBI Taxonomy when `source = "ott"` or `"ncbi"`. Use the copy button to paste them into a `.bib` file.
+The entries below are those returned by `toBibtex(citation("taxodist"))` for version 1.2.0, with citation keys added. Cite the first entry together with the source of your lineages: The Taxonomicon by default, the Open Tree Taxonomy or the NCBI Taxonomy when `source = "ott"` or `"ncbi"`, and the matching source for `"gbif"`, `"col"`, `"worms"`, `"itis"`, `"inat"`, `"pbdb"`, `"gtdb"`, `"irmng"`, `"bold"`, or `"wikidata"` (see [Taxonomic sources](sources.qmd#references)). Use the copy button to paste them into a `.bib` file.
 
 ```bibtex
 @Manual{taxodist,
   title = {taxodist: Taxonomic Hierarchy Distances and Lineage Analysis},
   author = {Rodrigo Fonseca Villa},
   year = {2026},
-  note = {R package version 1.1.0},
+  note = {R package version 1.2.0},
   url = {https://CRAN.R-project.org/package=taxodist},
 }
 
@@ -100,6 +100,49 @@ The entries below are those returned by `toBibtex(citation("taxodist"))` for ver
   pages = {baaa062},
   doi = {10.1093/database/baaa062},
 }
+
+@Misc{gbif2023,
+  title = {GBIF Backbone Taxonomy},
+  author = {{GBIF Secretariat}},
+  year = {2023},
+  note = {Checklist dataset},
+  doi = {10.15468/39omei},
+}
+
+@Misc{col,
+  title = {Catalogue of Life},
+  author = {Olaf Bánki and others},
+  note = {Catalogue of Life Foundation, Amsterdam, Netherlands. Cite the release recorded in the resolution.},
+  url = {https://www.catalogueoflife.org},
+}
+
+@Misc{worms,
+  title = {World Register of Marine Species},
+  author = {{WoRMS Editorial Board}},
+  doi = {10.14284/170},
+  url = {https://www.marinespecies.org},
+}
+
+@Misc{itis,
+  title = {Integrated Taxonomic Information System (ITIS)},
+  author = {{ITIS}},
+  doi = {10.5066/F7KH0KBK},
+  url = {https://www.itis.gov},
+}
+
+@Misc{inaturalist,
+  title = {iNaturalist taxonomy},
+  author = {{iNaturalist}},
+  note = {Cite the date of retrieval; the taxonomy changes continually.},
+  url = {https://www.inaturalist.org/taxa},
+}
+
+@Misc{pbdb,
+  title = {The Paleobiology Database},
+  author = {{Paleobiology Database contributors}},
+  note = {Cite the date of retrieval and the contributors of the data used.},
+  url = {https://paleobiodb.org},
+}
 ```
 
 The source repositories also provide language-specific citation and release metadata.
@@ -119,6 +162,8 @@ The Open Tree Taxonomy (`source = "ott"`); also report the taxonomy version reco
 The NCBI Taxonomy (`source = "ncbi"`):
 
 > Schoch, C.L. et al. (2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. *Database* 2020, baaa062. <https://doi.org/10.1093/database/baaa062>
+
+Since version 1.2.0, the sources `"gbif"`, `"col"`, `"worms"`, `"itis"`, `"inat"`, `"pbdb"`, `"gtdb"`, `"irmng"`, `"bold"`, and `"wikidata"` also have preferred citations, listed in [Taxonomic sources](sources.qmd#references) and returned by `taxo_sources()`. For the Catalogue of Life, cite the release recorded in the resolution; for iNaturalist, the Paleobiology Database, BOLD, and Wikidata, cite the date of retrieval. When `source = "col"` is used with another ChecklistBank checklist (for example `"wfo"`, `"fungorum"`, or `"lpsn"`), cite that checklist, with the version or DOI recorded in the resolution, and check its licence: most are open, but some are not (AlgaeBase, `"algaebase"`, is CC BY-NC; UNITE, `"unite"`, is CC BY). The licences of all sources are summarized in [Taxonomic sources](sources.qmd#licences); the GTDB data are CC BY-SA 4.0, IRMNG CC BY 4.0, and Wikidata CC0, while BOLD asks that its data use policy be followed.
 
 The software citation acknowledges the implementation; the source citation acknowledges the classification data. Neither should replace the other.
 

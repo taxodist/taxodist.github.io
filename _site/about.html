@@ -459,13 +459,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="project-scope">Project scope</h2>
 <p><code>taxodist</code> is an open-source project for retrieving ordered taxonomic lineages and measuring separation between nodes in a classification hierarchy. It is available as coordinated R, Python, and Julia packages and through an interactive web application.</p>
 <p>The project addresses a practical need: a reproducible way to resolve taxon names, inspect their lineages, identify their most recent common ancestor, and construct labeled distance objects for downstream analysis.</p>
-<p>By default, lineages come from <a href="http://taxonomicon.taxonomy.nl">The Taxonomicon</a>, based on <em>Systema Naturae 2000</em>. Since version 1.1.0, they can also be retrieved from the <a href="https://tree.opentreeoflife.org/about/taxonomy-version">Open Tree of Life reference taxonomy</a> and the <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy</a> (see <a href="./sources.html">Taxonomic sources</a>). The external sources remain responsible for the underlying classifications; <code>taxodist</code> retrieves, cleans, organizes, and compares those records.</p>
+<p>By default, lineages come from <a href="http://taxonomicon.taxonomy.nl">The Taxonomicon</a>, based on <em>Systema Naturae 2000</em>. Since version 1.1.0, they can also be retrieved from the <a href="https://tree.opentreeoflife.org/about/taxonomy-version">Open Tree of Life reference taxonomy</a> and the <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy</a>; version 1.2.0 adds GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata (see <a href="./sources.html">Taxonomic sources</a>). The external sources remain responsible for the underlying classifications; <code>taxodist</code> retrieves, cleans, organizes, and compares those records.</p>
 </section>
 <section id="methodological-position" class="level2">
 <h2 class="anchored" data-anchor-id="methodological-position">Methodological position</h2>
 <p>By default, the distance between distinct hierarchy nodes is the reciprocal of MRCA depth. Identical complete lineages receive distance zero. Within a connected hierarchy, this produces an ultrametric. Path-length, Wu–Palmer, and rank-based distances are available as explicit alternatives.</p>
 <p>These values measure classification depth. They do not estimate evolutionary time, genetic or morphological divergence, phylogenetic branch length, or statistical support for ancestry. The interpretation of every analysis is conditional on the source classification and the intermediate nodes it records.</p>
-<p>Version 0.6.0 formalized this distinction across the R package, Python package, application, reference data, and documentation. Version 0.7.0 optimized cached matrix construction. Version 0.8.0 added auditable resolution records, offline user-supplied classifications, and portable analysis bundles shared by all three implementations. Version 0.9.0 corrected retrieval and caching errors and added classification trees, distances between two sets of taxa, and the comparison of repeated analyses. Version 1.0.0, the first stable release, replaced the text-based lineage parser with one that reads the structure of each Taxonomicon page, retained the rank of every node, added alternative distance metrics and the taxonomic distinctness indices of Clarke and Warwick, and froze the metric definitions and the bundle format for the 1.x series. Version 1.1.0 added the Open Tree and NCBI taxonomies as alternative lineage sources, the comparison of analyses across sources, and community analyses: the taxonomic dissimilarities of Clarke, Somerfield and Chapman between samples and the NRI and NTI effect sizes of Webb et al.</p>
+<p>Version 0.6.0 formalized this distinction across the R package, Python package, application, reference data, and documentation. Version 0.7.0 optimized cached matrix construction. Version 0.8.0 added auditable resolution records, offline user-supplied classifications, and portable analysis bundles shared by all three implementations. Version 0.9.0 corrected retrieval and caching errors and added classification trees, distances between two sets of taxa, and the comparison of repeated analyses. Version 1.0.0, the first stable release, replaced the text-based lineage parser with one that reads the structure of each Taxonomicon page, retained the rank of every node, added alternative distance metrics and the taxonomic distinctness indices of Clarke and Warwick, and froze the metric definitions and the bundle format for the 1.x series. Version 1.1.0 added the Open Tree and NCBI taxonomies as alternative lineage sources, the comparison of analyses across sources, and community analyses: the taxonomic dissimilarities of Clarke, Somerfield and Chapman between samples and the NRI and NTI effect sizes of Webb et al.&nbsp;Version 1.2.0 added ten further sources (GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata), access to other ChecklistBank checklists, tools to clean and fuzzy-match dirty names, an offline NCBI taxdump, a compiled kernel for pairwise distances, and a lighter set of dependencies.</p>
 </section>
 <section id="project-history" class="level2">
 <h2 class="anchored" data-anchor-id="project-history">Project history</h2>
@@ -480,7 +480,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>the <code>taxodist</code> version and implementation;</li>
 <li>the retrieval date;</li>
 <li>the lineage source (and, for the Open Tree Taxonomy, its version, which resolutions and bundles record);</li>
-<li>the selected identifiers (numeric Taxonomicon IDs or prefixed Open Tree and NCBI IDs), particularly for homonyms;</li>
+<li>the selected identifiers (numeric Taxonomicon IDs or prefixed IDs of the other sources), particularly for homonyms;</li>
 <li>unresolved or excluded taxa;</li>
 <li>whether live data or the packaged <code>taxobase</code> reference object was used;</li>
 <li>the distance metric and downstream analysis settings.</li>
@@ -491,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="citation">Citation</h2>
 <p>The R, Python, and Julia implementations are parts of the same software project and may be cited with a common project-level reference:</p>
 <blockquote class="blockquote">
-<p>Villa, R. F. (2026). <em>taxodist: Taxonomic Hierarchy Distances and Lineage Analysis</em> (version 1.1.0). Open-source software. <a href="https://taxodist.github.io/" class="uri">https://taxodist.github.io/</a>.</p>
+<p>Villa, R. F. (2026). <em>taxodist: Taxonomic Hierarchy Distances and Lineage Analysis</em> (version 1.2.0). Open-source software. <a href="https://taxodist.github.io/" class="uri">https://taxodist.github.io/</a>.</p>
 </blockquote>
 <p>In the methods section, identify the implementation used:</p>
 <ul>
@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">"taxodist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="bibtex" class="level3">
 <h3 class="anchored" data-anchor-id="bibtex">BibTeX</h3>
-<p>The entries below are those returned by <code>toBibtex(citation("taxodist"))</code> for version 1.1.0, with citation keys added. Cite the first entry together with the source of your lineages: The Taxonomicon by default, the Open Tree Taxonomy or the NCBI Taxonomy when <code>source = "ott"</code> or <code>"ncbi"</code>. Use the copy button to paste them into a <code>.bib</code> file.</p>
+<p>The entries below are those returned by <code>toBibtex(citation("taxodist"))</code> for version 1.2.0, with citation keys added. Cite the first entry together with the source of your lineages: The Taxonomicon by default, the Open Tree Taxonomy or the NCBI Taxonomy when <code>source = "ott"</code> or <code>"ncbi"</code>, and the matching source for <code>"gbif"</code>, <code>"col"</code>, <code>"worms"</code>, <code>"itis"</code>, <code>"inat"</code>, <code>"pbdb"</code>, <code>"gtdb"</code>, <code>"irmng"</code>, <code>"bold"</code>, or <code>"wikidata"</code> (see <a href="./sources.html#references">Taxonomic sources</a>). Use the copy button to paste them into a <code>.bib</code> file.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@Manual</span>{<span class="ot">taxodist</span>,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {taxodist: Taxonomic Hierarchy Distances and Lineage Analysis},</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Rodrigo Fonseca Villa},</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {R package version 1.1.0},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {R package version 1.2.0},</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://CRAN.R-project.org/package=taxodist},</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -538,7 +538,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span> = {2020},</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span> = {baaa062},</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.1093/database/baaa062},</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">gbif2023</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {GBIF Backbone Taxonomy},</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{GBIF Secretariat}},</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2023},</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Checklist dataset},</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.15468/39omei},</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">col</span>,</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Catalogue of Life},</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Olaf Bánki and others},</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Catalogue of Life Foundation, Amsterdam, Netherlands. Cite the release recorded in the resolution.},</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://www.catalogueoflife.org},</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">worms</span>,</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {World Register of Marine Species},</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{WoRMS Editorial Board}},</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.14284/170},</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://www.marinespecies.org},</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">itis</span>,</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Integrated Taxonomic Information System (ITIS)},</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{ITIS}},</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.5066/F7KH0KBK},</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://www.itis.gov},</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">inaturalist</span>,</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {iNaturalist taxonomy},</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{iNaturalist}},</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Cite the date of retrieval; the taxonomy changes continually.},</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://www.inaturalist.org/taxa},</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="va">@Misc</span>{<span class="ot">pbdb</span>,</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {The Paleobiology Database},</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{Paleobiology Database contributors}},</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Cite the date of retrieval and the contributors of the data used.},</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://paleobiodb.org},</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The source repositories also provide language-specific citation and release metadata.</p>
 </section>
 <section id="classification-sources" class="level3">
@@ -556,6 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <blockquote class="blockquote">
 <p>Schoch, C.L. et al.&nbsp;(2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. <em>Database</em> 2020, baaa062. <a href="https://doi.org/10.1093/database/baaa062" class="uri">https://doi.org/10.1093/database/baaa062</a></p>
 </blockquote>
+<p>Since version 1.2.0, the sources <code>"gbif"</code>, <code>"col"</code>, <code>"worms"</code>, <code>"itis"</code>, <code>"inat"</code>, <code>"pbdb"</code>, <code>"gtdb"</code>, <code>"irmng"</code>, <code>"bold"</code>, and <code>"wikidata"</code> also have preferred citations, listed in <a href="./sources.html#references">Taxonomic sources</a> and returned by <code>taxo_sources()</code>. For the Catalogue of Life, cite the release recorded in the resolution; for iNaturalist, the Paleobiology Database, BOLD, and Wikidata, cite the date of retrieval. When <code>source = "col"</code> is used with another ChecklistBank checklist (for example <code>"wfo"</code>, <code>"fungorum"</code>, or <code>"lpsn"</code>), cite that checklist, with the version or DOI recorded in the resolution, and check its licence: most are open, but some are not (AlgaeBase, <code>"algaebase"</code>, is CC BY-NC; UNITE, <code>"unite"</code>, is CC BY). The licences of all sources are summarized in <a href="./sources.html#licences">Taxonomic sources</a>; the GTDB data are CC BY-SA 4.0, IRMNG CC BY 4.0, and Wikidata CC0, while BOLD asks that its data use policy be followed.</p>
 <p>The software citation acknowledges the implementation; the source citation acknowledges the classification data. Neither should replace the other.</p>
 </section>
 </section>
@@ -997,7 +1041,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -1,7 +1,7 @@
 ---
 title: ""
 pagetitle: "taxodist: taxonomic hierarchy distances in R, Python, and Julia"
-description: "Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, with taxonomic distinctness, dissimilarity, and community analyses."
+description: "Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, or ten further sources, with taxonomic distinctness, dissimilarity, and community analyses."
 toc: false
 ---
 
@@ -12,13 +12,13 @@ toc: false
 
 **Taxonomic hierarchy distances and lineage analysis in R, Python, and Julia**
 
-`taxodist` retrieves ordered taxonomic lineages and the ranks of their nodes from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, documents name-resolution decisions, and computes distances from the depth of the most recent common ancestor in the continuous shared lineage prefix. Path-length, Wu–Palmer, and rank-based distances and the taxonomic distinctness indices of Clarke and Warwick are also available.
+`taxodist` retrieves ordered taxonomic lineages and the ranks of their nodes from The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, GBIF, the Catalogue of Life and other ChecklistBank checklists, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, or Wikidata, documents name-resolution decisions, and computes distances from the depth of the most recent common ancestor in the continuous shared lineage prefix. Path-length, Wu–Palmer, and rank-based distances and the taxonomic distinctness indices of Clarke and Warwick are also available.
 
 [Introduction and usage](getting-started.qmd) · [Methodology](methodology.qmd) · [Function reference](reference.qmd) · [Web application](app.qmd)
 :::
 
 ::: {.release-meta}
-**Current coordinated release: 1.1.0** (R, Python, and Julia) — taxonomic sources and community analyses
+**Current coordinated release: 1.2.0** (R, Python, and Julia) — thirteen taxonomic sources, dirty and misspelled names, and faster matrices.
 
 [![CRAN status](https://img.shields.io/cran/v/taxodist?color=2f855a)](https://cran.r-project.org/package=taxodist) [![PyPI version](https://img.shields.io/pypi/v/taxodist?color=2f855a)](https://pypi.org/project/taxodist) [![Julia version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Frodrigosqrt3%2FTaxodist.jl%2Fmain%2FProject.toml&query=%24.version&prefix=v&label=julia&color=2f855a)](https://platform.juliahub.com/ui/Packages/General/Taxodist/)
 :::
@@ -42,6 +42,19 @@ These values describe separation within a recorded classification. They are **no
 :::
 
 [Detailed definition and assumptions](methodology.qmd)
+
+## Version 1.2.0
+
+Version 1.2.0, for R, Python, and Julia, adds ten taxonomic sources and tools for dirty and misspelled names. The distance metrics and the bundle format are unchanged. The three packages add:
+
+- **Ten more taxonomic sources.** GBIF (`"gbif"`), the Catalogue of Life (`"col"`, with a pinnable release), WoRMS (`"worms"`), ITIS (`"itis"`), iNaturalist (`"inat"`), the Paleobiology Database (`"pbdb"`), GTDB (`"gtdb"`), IRMNG (`"irmng"`), BOLD (`"bold"`), and Wikidata (`"wikidata"`), for thirteen sources in total. [Taxonomic sources](sources.qmd)
+- **More checklists through ChecklistBank.** `taxo_checklists()` finds the other checklists served by ChecklistBank, and any of them (or one of 22 short names such as `"wfo"`, `"fungorum"`, `"lpsn"`, `"ioc"`, `"mdd"`, `"spiders"`, or `"mollusca"`) can be set as the Catalogue of Life release to resolve names in it. [More checklists](sources.qmd#more-checklists-through-checklistbank)
+- **Dirty names and misspellings.** `taxo_clean_names()` reduces names with authorship, `sp.`, `cf.`, or underscores to a name the sources can resolve, and `taxo_resolve()` gains `clean`, `fuzzy`, and `max_distance` to clean names and match misspelled ones. [Dirty names](sources.qmd#dirty-names)
+- **Offline NCBI taxdump.** `source = "ncbi"` can be answered from a local NCBI taxdump, with no network and no rate limit. [Offline taxdump](sources.qmd#offline-ncbi-taxdump)
+- **Faster matrices.** R computes pairwise distances in a compiled C kernel, faster than `vegan::taxa2dist()` at every size for the matrix step (about 117 ms against 3 s for 4000 taxa). Python has an optional C accelerator (about 5 times faster for 1000 taxa or more, with a NumPy fallback), and Julia fills the matrix about twice as fast.
+- **Fewer dependencies.** R imports only cli, curl, jsonlite, and xml2; Python no longer needs BeautifulSoup, and SciPy is optional; Julia no longer depends on Clustering.jl (a package extension supports it).
+
+See the [changelog](news.qmd) for details.
 
 ## Version 1.1.0
 
@@ -133,7 +146,8 @@ write_taxodist_bundle(bundle, "analysis.taxodist.json")
 | Build community distances (four metrics) | `distance_matrix()`, `cross_distances()`, `focal_distances()`, `closest_relative()` |
 | Measure taxonomic diversity | `taxo_distinctness()`, `taxo_distinctness_test()` |
 | Compare communities and test their structure | `taxo_dissimilarity()`, `taxo_ses()` |
-| Choose and compare classifications | `taxo_resolve(source = ...)`, `taxo_sources()`, `compare_sources()` |
+| Choose and compare classifications | `taxo_resolve(source = ...)`, `taxo_sources()`, `compare_sources()`, `taxo_checklists()` |
+| Clean and match field names | `taxo_clean_names()`, `taxo_resolve(clean = , fuzzy = )` |
 | Represent the hierarchy as a tree | `taxo_tree()` |
 | Test membership | `is_member()`, `filter_clade()` |
 | Analyze and visualize | `taxo_cluster()`, `taxo_ordinate()`, `taxo_heatmap()` |
@@ -151,7 +165,7 @@ write_taxodist_bundle(bundle, "analysis.taxodist.json")
 
 ## Data source and citation
 
-By default, live lineages originate from **The Taxonomicon**, based on *Systema Naturae 2000*; the **Open Tree Taxonomy** and the **NCBI Taxonomy** are available with `source = "ott"` and `source = "ncbi"`. Empirical work should record the package version, implementation, retrieval date, selected identifiers, unresolved taxa, and lineage source, and cite that source ([citations](about.qmd#citation)).
+By default, live lineages originate from **The Taxonomicon**, based on *Systema Naturae 2000*; the **Open Tree Taxonomy** and the **NCBI Taxonomy** are available with `source = "ott"` and `source = "ncbi"`, and GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata with `"gbif"`, `"col"`, `"worms"`, `"itis"`, `"inat"`, `"pbdb"`, `"gtdb"`, `"irmng"`, `"bold"`, and `"wikidata"`. Empirical work should record the package version, implementation, retrieval date, selected identifiers, unresolved taxa, and lineage source, and cite that source ([citations](about.qmd#citation)).
 
 > Brands, S.J. (1989 onwards). *Systema Naturae 2000*. Amsterdam, The Netherlands. Retrieved from The Taxonomicon, <http://taxonomicon.taxonomy.nl>.
 

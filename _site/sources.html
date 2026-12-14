@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification.">
+<meta name="description" content="Retrieving lineages from thirteen classifications (The Taxonomicon, Open Tree, NCBI, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB, GTDB, IRMNG, BOLD, Wikidata), reaching more checklists through ChecklistBank, cleaning and fuzzy-matching dirty names, and measuring how much an analysis depends on the classification.">
 
 <title>Taxonomic Sources – taxodist</title>
 <style>
@@ -147,10 +147,10 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Taxonomic Sources – taxodist">
-<meta property="og:description" content="Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification.">
+<meta property="og:description" content="Retrieving lineages from thirteen classifications (The Taxonomicon, Open Tree, NCBI, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB, GTDB, IRMNG, BOLD, Wikidata), reaching more checklists through ChecklistBank, cleaning and fuzzy-matching dirty names, and measuring how much an analysis depends on the classification.">
 <meta property="og:site_name" content="taxodist">
 <meta name="twitter:title" content="Taxonomic Sources – taxodist">
-<meta name="twitter:description" content="Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification.">
+<meta name="twitter:description" content="Retrieving lineages from thirteen classifications (The Taxonomicon, Open Tree, NCBI, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB, GTDB, IRMNG, BOLD, Wikidata), reaching more checklists through ChecklistBank, cleaning and fuzzy-matching dirty names, and measuring how much an analysis depends on the classification.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -441,10 +441,19 @@ window.Quarto = {
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-three-sources" id="toc-the-three-sources" class="nav-link active" data-scroll-target="#the-three-sources">The three sources</a></li>
+  <li><a href="#the-thirteen-sources" id="toc-the-thirteen-sources" class="nav-link active" data-scroll-target="#the-thirteen-sources">The thirteen sources</a>
+  <ul class="collapse">
+  <li><a href="#licences" id="toc-licences" class="nav-link" data-scroll-target="#licences">Licences</a></li>
+  <li><a href="#which-source-for-which-question" id="toc-which-source-for-which-question" class="nav-link" data-scroll-target="#which-source-for-which-question">Which source for which question?</a></li>
+  </ul></li>
   <li><a href="#choosing-a-source" id="toc-choosing-a-source" class="nav-link" data-scroll-target="#choosing-a-source">Choosing a source</a>
   <ul class="collapse">
   <li><a href="#identifiers" id="toc-identifiers" class="nav-link" data-scroll-target="#identifiers">Identifiers</a></li>
+  <li><a href="#pinning-a-catalogue-of-life-release" id="toc-pinning-a-catalogue-of-life-release" class="nav-link" data-scroll-target="#pinning-a-catalogue-of-life-release">Pinning a Catalogue of Life release</a></li>
+  </ul></li>
+  <li><a href="#more-checklists-through-checklistbank" id="toc-more-checklists-through-checklistbank" class="nav-link" data-scroll-target="#more-checklists-through-checklistbank">More checklists through ChecklistBank</a></li>
+  <li><a href="#offline-ncbi-taxdump" id="toc-offline-ncbi-taxdump" class="nav-link" data-scroll-target="#offline-ncbi-taxdump">Offline NCBI taxdump</a>
+  <ul class="collapse">
   <li><a href="#ranks-and-provenance" id="toc-ranks-and-provenance" class="nav-link" data-scroll-target="#ranks-and-provenance">Ranks and provenance</a></li>
   <li><a href="#clade-names-and-within" id="toc-clade-names-and-within" class="nav-link" data-scroll-target="#clade-names-and-within">Clade names and <code>within</code></a></li>
   </ul></li>
@@ -454,6 +463,12 @@ window.Quarto = {
   <li><a href="#interpreting-the-result" id="toc-interpreting-the-result" class="nav-link" data-scroll-target="#interpreting-the-result">Interpreting the result</a></li>
   </ul></li>
   <li><a href="#homonyms-and-nominotypical-subgenera" id="toc-homonyms-and-nominotypical-subgenera" class="nav-link" data-scroll-target="#homonyms-and-nominotypical-subgenera">Homonyms and nominotypical subgenera</a></li>
+  <li><a href="#dirty-names" id="toc-dirty-names" class="nav-link" data-scroll-target="#dirty-names">Dirty names and misspellings</a>
+  <ul class="collapse">
+  <li><a href="#cleaning-names" id="toc-cleaning-names" class="nav-link" data-scroll-target="#cleaning-names">Cleaning names</a></li>
+  <li><a href="#misspelled-names" id="toc-misspelled-names" class="nav-link" data-scroll-target="#misspelled-names">Misspelled names</a></li>
+  </ul></li>
+  <li><a href="#reading-the-diagnostics" id="toc-reading-the-diagnostics" class="nav-link" data-scroll-target="#reading-the-diagnostics">Reading the diagnostics</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -465,12 +480,12 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Taxonomic Sources</h1>
-<p class="subtitle lead">Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification.</p>
+<p class="subtitle lead">Retrieving lineages from thirteen classifications, from The Taxonomicon to GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata, and measuring how much an analysis depends on the classification.</p>
 </div>
 
 <div>
   <div class="description">
-    Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification.
+    Retrieving lineages from thirteen classifications (The Taxonomicon, Open Tree, NCBI, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB, GTDB, IRMNG, BOLD, Wikidata), reaching more checklists through ChecklistBank, cleaning and fuzzy-matching dirty names, and measuring how much an analysis depends on the classification.
   </div>
 </div>
 
@@ -487,7 +502,20 @@ window.Quarto = {
 </header>
 
 
-<p>A taxonomic distance is a property of the classification it is computed from. Since version 1.1.0, <code>taxodist</code> can retrieve lineages from three classifications, and <code>compare_sources()</code> measures how much the distances among a set of taxa change from one classification to another.</p>
+<p>A taxonomic distance is a property of the classification it is computed from. Since version 1.1.0, <code>taxodist</code> can retrieve lineages from other classifications than The Taxonomicon, and <code>compare_sources()</code> measures how much the distances among a set of taxa change from one classification to another. Version 1.1.0 supports three sources; version 1.2.0 supports thirteen, and reaches many more checklists through the Catalogue of Life source (see <a href="#more-checklists-through-checklistbank">More checklists through ChecklistBank</a>).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Version 1.2.0">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Version 1.2.0
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>gbif</code>, <code>col</code>, <code>worms</code>, <code>itis</code>, <code>inat</code>, <code>pbdb</code>, <code>gtdb</code>, <code>irmng</code>, <code>bold</code>, and <code>wikidata</code> are new in version 1.2.0; <code>taxodist 1.1.0</code> knows <code>taxonomicon</code>, <code>ott</code>, and <code>ncbi</code> only. The same holds for <code>taxo_checklists()</code>, the short checklist names, <code>taxo_clean_names()</code>, the <code>clean</code> and <code>fuzzy</code> arguments of <code>taxo_resolve()</code>, and the offline NCBI taxdump.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled" title="Code on this page">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -498,19 +526,15 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Chunks that need the internet are shown without output. The only executed chunk is <code>taxo_sources()</code>, which works offline.</p>
+<p>Chunks that need the internet are shown without output. <code>taxo_sources()</code> works offline; its output is not shown here because it depends on the installed version.</p>
 </div>
 </div>
-<section id="the-three-sources" class="level2">
-<h2 class="anchored" data-anchor-id="the-three-sources">The three sources</h2>
+<section id="the-thirteen-sources" class="level2">
+<h2 class="anchored" data-anchor-id="the-thirteen-sources">The thirteen sources</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(taxodist)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_sources</span>()[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"name"</span>, <span class="st">"id_prefix"</span>)]</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            id               name id_prefix</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 taxonomicon    The Taxonomicon          </span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2         ott Open Tree Taxonomy      ott:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3        ncbi      NCBI Taxonomy     ncbi:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_sources</span>()[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"name"</span>, <span class="st">"id_prefix"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <table class="caption-top table">
 <thead>
@@ -520,6 +544,7 @@ window.Quarto = {
 <th>Identifiers</th>
 <th>Root of every lineage</th>
 <th>Retrieved from</th>
+<th>Since</th>
 </tr>
 </thead>
 <tbody>
@@ -529,6 +554,7 @@ window.Quarto = {
 <td>numeric, without prefix (<code>"50841"</code>)</td>
 <td><code>"Biota"</code></td>
 <td>its web pages</td>
+<td>0.1.0</td>
 </tr>
 <tr class="even">
 <td><code>"ott"</code></td>
@@ -536,6 +562,7 @@ window.Quarto = {
 <td><code>"ott:770309"</code></td>
 <td><code>"life"</code></td>
 <td>the Open Tree of Life API</td>
+<td>1.1.0</td>
 </tr>
 <tr class="odd">
 <td><code>"ncbi"</code></td>
@@ -543,19 +570,196 @@ window.Quarto = {
 <td><code>"ncbi:9606"</code></td>
 <td><code>"cellular organisms"</code></td>
 <td>the NCBI E-utilities</td>
+<td>1.1.0</td>
+</tr>
+<tr class="even">
+<td><code>"gbif"</code></td>
+<td><a href="https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c">GBIF Backbone Taxonomy</a> (GBIF Secretariat 2023)</td>
+<td><code>"gbif:5219404"</code></td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the GBIF API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="odd">
+<td><code>"col"</code></td>
+<td><a href="https://www.catalogueoflife.org">Catalogue of Life</a> (Banki et al.)</td>
+<td><code>"col:4CGXP"</code> (alphanumeric)</td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the ChecklistBank API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td><code>"worms"</code></td>
+<td><a href="https://www.marinespecies.org">World Register of Marine Species</a> (WoRMS Editorial Board)</td>
+<td><code>"worms:137094"</code></td>
+<td><code>"Biota"</code></td>
+<td>the WoRMS REST API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="odd">
+<td><code>"itis"</code></td>
+<td><a href="https://www.itis.gov">Integrated Taxonomic Information System</a></td>
+<td><code>"itis:180092"</code></td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the ITIS Solr service</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td><code>"inat"</code></td>
+<td><a href="https://www.inaturalist.org/taxa">iNaturalist taxonomy</a></td>
+<td><code>"inat:43584"</code></td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the iNaturalist API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="odd">
+<td><code>"pbdb"</code></td>
+<td><a href="https://paleobiodb.org">Paleobiology Database</a></td>
+<td><code>"pbdb:38613"</code></td>
+<td><code>"Biota"</code> (synthetic; replaces PBDB’s own <code>"Life"</code>)</td>
+<td>the PBDB data service</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td><code>"gtdb"</code></td>
+<td><a href="https://gtdb.ecogenomic.org">Genome Taxonomy Database</a> (Parks et al.&nbsp;2022)</td>
+<td><code>"gtdb:g__Escherichia"</code> (rank-prefixed name; always prefixed)</td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the GTDB API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="odd">
+<td><code>"irmng"</code></td>
+<td><a href="https://www.irmng.org">Interim Register of Marine and Nonmarine Genera</a> (Rees)</td>
+<td><code>"irmng:1206683"</code></td>
+<td><code>"Biota"</code></td>
+<td>the IRMNG REST API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td><code>"bold"</code></td>
+<td><a href="https://boldsystems.org">Barcode of Life Data System</a> (Ratnasingham and Hebert 2007)</td>
+<td><code>"bold:4523"</code></td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the BOLD v4 taxonomy API</td>
+<td>1.2.0</td>
+</tr>
+<tr class="odd">
+<td><code>"wikidata"</code></td>
+<td><a href="https://www.wikidata.org">Wikidata</a> taxon items</td>
+<td><code>"wikidata:Q35255"</code> (always prefixed)</td>
+<td><code>"Biota"</code> (synthetic)</td>
+<td>the Wikidata Query Service</td>
+<td>1.2.0</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>The Taxonomicon</strong> is a single curated classification with very deep lineages, many unranked clades, and extensive fossil coverage. It remains the default, and every name-based function (<code>get_lineage()</code>, <code>taxo_distance()</code>, <code>distance_matrix()</code> on names, and so on) looks names up there.</li>
-<li><strong>The Open Tree Taxonomy</strong> synthesizes NCBI, GBIF, WoRMS, IRMNG, and other taxonomies.</li>
-<li><strong>The NCBI Taxonomy</strong> covers organisms with sequence data.</li>
+<li><p><strong>The Taxonomicon</strong> is a single curated classification with very deep lineages, many unranked clades, and extensive fossil coverage. It remains the default, and every name-based function (<code>get_lineage()</code>, <code>taxo_distance()</code>, <code>distance_matrix()</code> on names, and so on) looks names up there.</p></li>
+<li><p><strong>The Open Tree Taxonomy</strong> synthesizes NCBI, GBIF, WoRMS, IRMNG, and other taxonomies.</p></li>
+<li><p><strong>The NCBI Taxonomy</strong> covers organisms with sequence data.</p></li>
+<li><p><strong>The GBIF Backbone Taxonomy</strong> is the taxonomy behind GBIF occurrence data. Names are matched exactly (case-insensitively), and synonyms resolve to their accepted taxon. GBIF has no root above the kingdoms, so lineages start at a synthetic <code>"Biota"</code> node. The backbone publication date is recorded in the resolution and its bundles.</p></li>
+<li><p><strong>The Catalogue of Life</strong> is the consolidated global species checklist, retrieved through the ChecklistBank API. Its identifiers are alphanumeric and must keep their <code>"col:"</code> prefix (otherwise the input is read as a name). Lineages start at a synthetic <code>"Biota"</code> node, and the release is recorded in the resolution and its bundles (see <a href="#pinning-a-catalogue-of-life-release">Pinning a Catalogue of Life release</a>).</p></li>
+<li><p><strong>WoRMS</strong> covers marine and many non-marine taxa, with an authoritative classification rooted at <code>"Biota"</code>. Synonyms resolve to their accepted taxon.</p></li>
+<li><p><strong>ITIS</strong> is the authoritative classification of the United States government and is strong for North American taxa. It is queried through its Solr service, which matches whole names, so only exact matches of the scientific name are considered (the ITIS web service matches by prefix and answers megabytes for a genus). Synonyms resolve to their accepted taxon, and lineages start at a synthetic <code>"Biota"</code> node above the kingdoms.</p></li>
+<li><p><strong>iNaturalist</strong> is the classification used by the iNaturalist community. Its API is meant for light use: requests are spaced by at least one second, as iNaturalist asks. Inactive taxa resolve to the taxa that replaced them. Its licence for taxonomy data is not stated; see the iNaturalist terms of use before reusing it. The taxonomy changes continually, so record the retrieval date.</p></li>
+<li><p><strong>The Paleobiology Database</strong> has extensive coverage of fossil and extinct taxa. Its classification keeps unranked clades, synonyms resolve to their accepted taxon, and its own root, <code>"Life"</code>, is replaced by the synthetic <code>"Biota"</code> node.</p></li>
+<li><p><strong>GTDB</strong>, the Genome Taxonomy Database, is the phylogenomic classification of Bacteria and Archaea; eukaryotes are not in it. Its own search is by substring and incomplete, so each name is looked up directly as a genus, family, order, class, phylum, or domain (a name with a space is looked up as a species), with the first letter in upper case. GTDB’s own suffixes are part of the name (<code>Escherichia coli_E</code>). Identifiers are the GTDB names with their rank prefix (<code>"gtdb:g__Escherichia"</code>) and must keep the <code>"gtdb:"</code> prefix, otherwise the input is read as a name.</p></li>
+<li><p><strong>IRMNG</strong>, the Interim Register of Marine and Nonmarine Genera, catalogues genera (and many species) of living and extinct, marine and non-marine organisms, which makes it the broadest source for genera of fossil and non-marine groups. It runs on the same platform as WoRMS (the two share one implementation), and synonyms resolve to their accepted taxon.</p></li>
+<li><p><strong>BOLD</strong>, the Barcode of Life Data System, holds the taxa with DNA barcodes. It is read from its v4 taxonomy API, which classifies from the phylum down: the division of the taxon (<code>"Animalia"</code>, <code>"Plantae"</code>, <code>"Fungi"</code>, and so on) is added above it, without a rank, below a synthetic <code>"Biota"</code> node. BOLD plans to replace this service with a new portal, so it may be withdrawn.</p></li>
+<li><p><strong>Wikidata</strong> is the free knowledge base whose taxon items (scientific name, parent taxon, and rank) form a very deep classification with many unranked clades. It is read with the Wikidata Query Service, with requests spaced by at least one second. Names are matched exactly (the genus is capitalised); items without a parent taxon, mostly synonyms, are not candidates, and where a taxon has several parents the one with the lowest item number is followed. Identifiers are item numbers (<code>"wikidata:Q35255"</code>) and must keep their prefix.</p></li>
 </ul>
+<p>Unranked nodes (<code>"unranked"</code>) of the new sources have no rank in the resolution.</p>
 <p><code>taxo_sources()</code> also returns the URL, licence, and preferred citation of every source. Cite the source your lineages come from (see <a href="./about.html#citation">About</a>).</p>
+<section id="licences" class="level3">
+<h3 class="anchored" data-anchor-id="licences">Licences</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>source</code></th>
+<th>Licence, as reported by <code>taxo_sources()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"taxonomicon"</code></td>
+<td>All rights reserved; cite the source</td>
+</tr>
+<tr class="even">
+<td><code>"ott"</code></td>
+<td>CC0 (Open Tree of Life); underlying sources keep their terms</td>
+</tr>
+<tr class="odd">
+<td><code>"ncbi"</code></td>
+<td>Public domain (US government work)</td>
+</tr>
+<tr class="even">
+<td><code>"gbif"</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="odd">
+<td><code>"col"</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="even">
+<td><code>"worms"</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="odd">
+<td><code>"itis"</code></td>
+<td>Public domain (US government work)</td>
+</tr>
+<tr class="even">
+<td><code>"inat"</code></td>
+<td>Not stated: see the iNaturalist Terms of Use; the API is meant for light use</td>
+</tr>
+<tr class="odd">
+<td><code>"pbdb"</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="even">
+<td><code>"gtdb"</code></td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr class="odd">
+<td><code>"irmng"</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="even">
+<td><code>"bold"</code></td>
+<td>See the BOLD data use policy; cite the database and the date of retrieval</td>
+</tr>
+<tr class="odd">
+<td><code>"wikidata"</code></td>
+<td>CC0</td>
+</tr>
+</tbody>
+</table>
+<p>The licence column is a summary for orientation, not legal advice. Check the terms of the source before redistributing data derived from it.</p>
+</section>
+<section id="which-source-for-which-question" class="level3">
+<h3 class="anchored" data-anchor-id="which-source-for-which-question">Which source for which question?</h3>
+<ul>
+<li>Fossil and extinct taxa: <code>"taxonomicon"</code> or <code>"pbdb"</code>.</li>
+<li>Marine organisms: <code>"worms"</code>.</li>
+<li>Taxa with sequence data: <code>"ncbi"</code>.</li>
+<li>Occurrence data from GBIF: <code>"gbif"</code>, whose classification is the one used there.</li>
+<li>North American taxa: <code>"itis"</code>.</li>
+<li>Bacteria and Archaea, with a genome-based classification: <code>"gtdb"</code>.</li>
+<li>Genera of fossil and non-marine groups: <code>"irmng"</code>.</li>
+<li>Taxa with DNA barcodes: <code>"bold"</code>.</li>
+<li>Specific groups (plants, fungi, birds, mammals, spiders, and so on): a ChecklistBank checklist through <code>"col"</code> (see below).</li>
+</ul>
+<p>These are starting points, not recommendations; the coverage and the depth of lineages differ by group, and <code>compare_sources()</code> shows how much the choice matters for your taxa.</p>
+</section>
 </section>
 <section id="choosing-a-source" class="level2">
 <h2 class="anchored" data-anchor-id="choosing-a-source">Choosing a source</h2>
-<p>The other sources are selected with the <code>source</code> argument of <code>taxo_resolve()</code> and <code>taxo_bundle()</code>:</p>
+<p>The other sources are selected with the <code>source</code> argument of <code>taxo_resolve()</code> and <code>taxo_bundle()</code>; the examples use <code>"ott"</code> and <code>"ncbi"</code>, and any of the identifiers in the table above works the same way (since 1.2.0 for the ten newer ones):</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content" data-group="language">
@@ -605,29 +809,284 @@ window.Quarto = {
 <p>A resolution from any source works with every function that accepts a resolution: <code>distance_matrix()</code>, <code>cross_distances()</code>, <code>taxo_tree()</code>, <code>taxo_bundle()</code>, and, through the matrix, <code>taxo_distinctness()</code>, <code>taxo_dissimilarity()</code>, and <code>taxo_ses()</code>. <code>taxo_bundle()</code> with <code>source</code> resolves the names and builds the bundle in one step.</p>
 <section id="identifiers" class="level3">
 <h3 class="anchored" data-anchor-id="identifiers">Identifiers</h3>
-<p>Identifiers stored in resolutions and bundles carry a source prefix: <code>"ott:770309"</code> for an Open Tree Taxonomy identifier and <code>"ncbi:9606"</code> for an NCBI identifier. Taxonomicon identifiers have no prefix. When <code>source</code> is set, an identifier can be passed with or without its prefix (<code>taxo_resolve("9606", source = "ncbi")</code> and <code>taxo_resolve("ncbi:9606", source = "ncbi")</code> are equivalent). Identifiers are specific to one source.</p>
+<p>Identifiers stored in resolutions and bundles carry a source prefix: <code>"ott:770309"</code> for an Open Tree Taxonomy identifier, <code>"ncbi:9606"</code> for an NCBI identifier, and, since 1.2.0, <code>"gbif:"</code>, <code>"col:"</code>, <code>"worms:"</code>, <code>"itis:"</code>, <code>"inat:"</code>, <code>"pbdb:"</code>, <code>"gtdb:"</code>, <code>"irmng:"</code>, <code>"bold:"</code>, and <code>"wikidata:"</code>. Taxonomicon identifiers have no prefix. When <code>source</code> is set, an identifier can be passed with or without its prefix (<code>taxo_resolve("9606", source = "ncbi")</code> and <code>taxo_resolve("ncbi:9606", source = "ncbi")</code> are equivalent). The exceptions are the Catalogue of Life, whose identifiers are alphanumeric and must keep <code>"col:"</code>, GTDB (<code>"gtdb:"</code>), and Wikidata (<code>"wikidata:"</code>); otherwise the input is read as a name. Identifiers are specific to one source.</p>
 </section>
+<section id="pinning-a-catalogue-of-life-release" class="level3">
+<h3 class="anchored" data-anchor-id="pinning-a-catalogue-of-life-release">Pinning a Catalogue of Life release</h3>
+<p>The Catalogue of Life is published in releases. The resolution records the release it used, and bundles copy it, so the lineages can be traced to a release. To pin a release instead of using the default one, set the option or environment variable below (the key must be alphanumeric):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python</th>
+<th>Julia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Release key</td>
+<td><code>options(taxodist.col_dataset = "...")</code> or <code>TAXODIST_COL_DATASET</code></td>
+<td><code>taxodist.sources.COL_DATASET</code> or <code>TAXODIST_COL_DATASET</code></td>
+<td><code>Taxodist.COL_DATASET[]</code> or <code>TAXODIST_COL_DATASET</code></td>
+</tr>
+</tbody>
+</table>
+<p>The environment variable is checked first, then the option or module setting, then the default, <code>"3LR"</code>. The R documentation gives <code>"317052"</code> as an example of a release key.</p>
+</section>
+</section>
+<section id="more-checklists-through-checklistbank" class="level2">
+<h2 class="anchored" data-anchor-id="more-checklists-through-checklistbank">More checklists through ChecklistBank</h2>
+<p><code>source = "col"</code> is not limited to the Catalogue of Life. <a href="https://www.checklistbank.org">ChecklistBank</a>, which serves it, holds hundreds of other taxonomic checklists, and any of them can be a taxonomic source: set the release key to the key of the checklist you want and resolve names as usual. <code>taxo_checklists()</code> finds checklists by search text in their title and description (or lists the largest ones when called without a query) and returns their <code>key</code>, <code>title</code>, <code>alias</code>, <code>version</code>, <code>issued</code>, <code>size</code> (number of names), <code>type</code>, <code>license</code>, and <code>doi</code>. It needs the internet.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_checklists</span>(<span class="st">"fungorum"</span>)          <span class="co"># search ChecklistBank</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_checklists</span>(<span class="at">limit =</span> <span class="dv">50</span>)          <span class="co"># or list the largest checklists</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Resolve names in the World Flora Online Plant List</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">taxodist.col_dataset =</span> <span class="st">"wfo"</span>)   <span class="co"># or Sys.setenv(TAXODIST_COL_DATASET = "wfo")</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="st">"Quercus robur"</span>, <span class="at">source =</span> <span class="st">"col"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">taxodist.col_dataset =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist <span class="im">as</span> td</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist.sources</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>td.taxo_checklists(<span class="st">"fungorum"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>taxodist.sources.COL_DATASET <span class="op">=</span> <span class="st">"wfo"</span>    <span class="co"># or TAXODIST_COL_DATASET=wfo</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Quercus robur"</span>], source<span class="op">=</span><span class="st">"col"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Taxodist</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_checklists</span>(<span class="st">"fungorum"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Taxodist.COL_DATASET[] <span class="op">=</span> <span class="st">"wfo"</span>          <span class="co"># or ENV["TAXODIST_COL_DATASET"] = "wfo"</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Quercus robur"</span>]; source<span class="op">=</span><span class="st">"col"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Instead of the key, the setting accepts a short name (case-insensitive) for 22 well-known checklists:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Short name</th>
+<th>Checklist</th>
+<th>ChecklistBank key</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"wfo"</code></td>
+<td>World Flora Online Plant List</td>
+<td>2004</td>
+</tr>
+<tr class="even">
+<td><code>"fungorum"</code></td>
+<td>Species Fungorum Plus</td>
+<td>2073</td>
+</tr>
+<tr class="odd">
+<td><code>"lpsn"</code></td>
+<td>List of Prokaryotic names with Standing in Nomenclature (LPSN)</td>
+<td>2015</td>
+</tr>
+<tr class="even">
+<td><code>"unite"</code></td>
+<td>UNITE (DNA-based fungal species; CC BY)</td>
+<td>30477</td>
+</tr>
+<tr class="odd">
+<td><code>"algaebase"</code></td>
+<td>AlgaeBase (2021 release; CC BY-NC)</td>
+<td>304756</td>
+</tr>
+<tr class="even">
+<td><code>"ioc"</code></td>
+<td>IOC World Bird List</td>
+<td>2036</td>
+</tr>
+<tr class="odd">
+<td><code>"clements"</code></td>
+<td>eBird/Clements checklist of birds</td>
+<td>2013</td>
+</tr>
+<tr class="even">
+<td><code>"mdd"</code></td>
+<td>Mammal Diversity Database</td>
+<td>9802</td>
+</tr>
+<tr class="odd">
+<td><code>"reptiles"</code></td>
+<td>The Reptile Database</td>
+<td>1008</td>
+</tr>
+<tr class="even">
+<td><code>"fishbase"</code></td>
+<td>FishBase</td>
+<td>1010</td>
+</tr>
+<tr class="odd">
+<td><code>"eschmeyer"</code></td>
+<td>Eschmeyer’s Catalog of Fishes</td>
+<td>316854</td>
+</tr>
+<tr class="even">
+<td><code>"ictv"</code></td>
+<td>ICTV virus master species list</td>
+<td>1014</td>
+</tr>
+<tr class="odd">
+<td><code>"osf"</code></td>
+<td>Orthoptera Species File</td>
+<td>1021</td>
+</tr>
+<tr class="even">
+<td><code>"nemys"</code></td>
+<td>Nemys (nematodes)</td>
+<td>2302</td>
+</tr>
+<tr class="odd">
+<td><code>"spiders"</code></td>
+<td>World Spider Catalog</td>
+<td>56185</td>
+</tr>
+<tr class="even">
+<td><code>"ants"</code></td>
+<td>AntCat</td>
+<td>54937</td>
+</tr>
+<tr class="odd">
+<td><code>"odonata"</code></td>
+<td>Global Species Database of Odonata</td>
+<td>1020</td>
+</tr>
+<tr class="even">
+<td><code>"collembola"</code></td>
+<td>Collembola (Janssens)</td>
+<td>316842</td>
+</tr>
+<tr class="odd">
+<td><code>"forams"</code></td>
+<td>World Foraminifera Database</td>
+<td>1157</td>
+</tr>
+<tr class="even">
+<td><code>"ostracoda"</code></td>
+<td>World Ostracoda Database</td>
+<td>1175</td>
+</tr>
+<tr class="odd">
+<td><code>"plecoptera"</code></td>
+<td>Plecoptera Species File</td>
+<td>1065</td>
+</tr>
+<tr class="even">
+<td><code>"mollusca"</code></td>
+<td>MolluscaBase</td>
+<td>1130</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Keys are ChecklistBank's, and checklists change">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Keys are ChecklistBank’s, and checklists change
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The keys and the short names point to datasets of ChecklistBank, not to <code>taxodist</code>. Checklists are revised, re-published, or replaced, and a key can start answering with another version or stop answering, so check a checklist with <code>taxo_checklists()</code> before relying on it and record the version. The resolution records the title and version (or DOI) of the checklist it used, and bundles copy it. Lineages are those of the chosen checklist, and, like the Catalogue of Life, they start at a synthetic <code>"Biota"</code> node, so distances differ between checklists and are comparable only within one. Check the licence of each checklist (<code>license</code> in the result of <code>taxo_checklists()</code>) before redistributing derived data.</p>
+</div>
+</div>
+</section>
+<section id="offline-ncbi-taxdump" class="level2">
+<h2 class="anchored" data-anchor-id="offline-ncbi-taxdump">Offline NCBI taxdump</h2>
+<p>For large sets of taxa, or without network, <code>source = "ncbi"</code> can be answered from an <a href="https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/">NCBI taxdump</a> instead of the E-utilities: either a directory with <code>nodes.dmp</code>, <code>names.dmp</code>, and <code>merged.dmp</code>, or the archive <code>taxdump.tar.gz</code> or <code>taxdump.zip</code>. Names, lineages (starting at <code>"cellular organisms"</code>), ranks, and merged identifiers reproduce the online results, there is no rate limit, and the source name in the resolution records the date of the dump. The complete dump is read once per session (about ten seconds in R, 13 to 18 in Python, and 6 to 7 in Julia on the machine used for development); names are then looked up by binary search.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python</th>
+<th>Julia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Taxdump location</td>
+<td><code>options(taxodist.ncbi_taxdump = "...")</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>taxodist.sources.NCBI_TAXDUMP</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>Taxodist.NCBI_TAXDUMP[]</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+</tr>
+</tbody>
+</table>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">taxodist.ncbi_taxdump =</span> <span class="st">"/data/taxdump"</span>)   <span class="co"># directory, taxdump.tar.gz or taxdump.zip</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="fu">c</span>(<span class="st">"Homo sapiens"</span>, <span class="st">"Quercus"</span>), <span class="at">source =</span> <span class="st">"ncbi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist <span class="im">as</span> td</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist.sources</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>taxodist.sources.NCBI_TAXDUMP <span class="op">=</span> <span class="st">"/data/taxdump"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Homo sapiens"</span>, <span class="st">"Quercus"</span>], source<span class="op">=</span><span class="st">"ncbi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Taxodist</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Taxodist.NCBI_TAXDUMP[] <span class="op">=</span> <span class="st">"/data/taxdump"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Homo sapiens"</span>, <span class="st">"Quercus"</span>]; source<span class="op">=</span><span class="st">"ncbi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>An offline taxdump also lets <code>fuzzy</code> match misspelled names by itself (see <a href="#dirty-names">Dirty names and misspellings</a>).</p>
 <section id="ranks-and-provenance" class="level3">
 <h3 class="anchored" data-anchor-id="ranks-and-provenance">Ranks and provenance</h3>
 <p>Ranks are recorded in the same form as for The Taxonomicon (the <code>ranks</code> column of the resolution). The resolution records the name and URL of its source; for the Open Tree Taxonomy, the name includes the version of the taxonomy served by the API at the time of retrieval. Bundles copy this into their <code>source</code> field, so a bundle documents which classification, and which version of it, its distances were computed from. See <a href="./bundle-format.html">Bundle Format</a>.</p>
 </section>
 <section id="clade-names-and-within" class="level3">
 <h3 class="anchored" data-anchor-id="clade-names-and-within">Clade names and <code>within</code></h3>
-<p>Clade names differ between classifications, which matters for the <code>within</code> argument: animals are <code>"Animalia"</code> in The Taxonomicon but <code>"Metazoa"</code> in the Open Tree and NCBI taxonomies.</p>
+<p>Clade names differ between classifications, which matters for the <code>within</code> argument: animals are <code>"Animalia"</code> in The Taxonomicon, GBIF, the Catalogue of Life, and WoRMS, and in ITIS, iNaturalist, and the Paleobiology Database as well, but <code>"Metazoa"</code> in the Open Tree and NCBI taxonomies only. Only scientific names are matched, except in NCBI, which also matches common names.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Julia</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="st">"Nereis"</span>, <span class="at">within =</span> <span class="st">"Animalia"</span>)                  <span class="co"># The Taxonomicon</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="st">"Nereis"</span>, <span class="at">within =</span> <span class="st">"Metazoa"</span>, <span class="at">source =</span> <span class="st">"ncbi"</span>)  <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="st">"Nereis"</span>, <span class="at">within =</span> <span class="st">"Animalia"</span>)                  <span class="co"># The Taxonomicon</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>(<span class="st">"Nereis"</span>, <span class="at">within =</span> <span class="st">"Metazoa"</span>, <span class="at">source =</span> <span class="st">"ncbi"</span>)  <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Nereis"</span>], within<span class="op">=</span><span class="st">"Animalia"</span>)                 <span class="co"># The Taxonomicon</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Nereis"</span>], within<span class="op">=</span><span class="st">"Metazoa"</span>, source<span class="op">=</span><span class="st">"ncbi"</span>)   <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Nereis"</span>], within<span class="op">=</span><span class="st">"Animalia"</span>)                 <span class="co"># The Taxonomicon</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>td.taxo_resolve([<span class="st">"Nereis"</span>], within<span class="op">=</span><span class="st">"Metazoa"</span>, source<span class="op">=</span><span class="st">"ncbi"</span>)   <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Nereis"</span>]; within<span class="op">=</span><span class="st">"Animalia"</span>)                  <span class="co"># The Taxonomicon</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Nereis"</span>]; within<span class="op">=</span><span class="st">"Metazoa"</span>, source<span class="op">=</span><span class="st">"ncbi"</span>)    <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Nereis"</span>]; within<span class="op">=</span><span class="st">"Animalia"</span>)                  <span class="co"># The Taxonomicon</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_resolve</span>([<span class="st">"Nereis"</span>]; within<span class="op">=</span><span class="st">"Metazoa"</span>, source<span class="op">=</span><span class="st">"ncbi"</span>)    <span class="co"># NCBI Taxonomy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -636,22 +1095,22 @@ window.Quarto = {
 </section>
 <section id="request-limits-and-the-ncbi-api-key" class="level2">
 <h2 class="anchored" data-anchor-id="request-limits-and-the-ncbi-api-key">Request limits and the NCBI API key</h2>
-<p>Requests to each source are spaced independently, by at least the minimum interval (0.25 s by default; see <a href="./reference.html#settings">Settings</a>). The NCBI E-utilities allow three requests per second without an API key and ten with one, so NCBI requests are spaced by at least 0.4 s, or 0.12 s with a key. Refused requests (HTTP 429) are retried after a pause.</p>
+<p>Requests to each source are spaced independently, by at least the minimum interval (0.25 s by default; see <a href="./reference.html#settings">Settings</a>). The NCBI E-utilities allow three requests per second without an API key and ten with one, so NCBI requests are spaced by at least 0.4 s, or 0.12 s with a key. Refused requests (HTTP 429) are retried after a pause. iNaturalist asks for light use, so <code>"inat"</code> requests are spaced by at least one second, and large lists of names are correspondingly slow.</p>
 <p>An <a href="https://www.ncbi.nlm.nih.gov/books/NBK25497/">NCBI API key</a> is free with an NCBI account. Set it in the <code>NCBI_API_KEY</code> environment variable, which the three implementations read, or in the session:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Julia</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">NCBI_API_KEY =</span> <span class="st">"your-key"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># or</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">taxodist.ncbi_api_key =</span> <span class="st">"your-key"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">NCBI_API_KEY =</span> <span class="st">"your-key"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># or</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">taxodist.ncbi_api_key =</span> <span class="st">"your-key"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist.sources</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>taxodist.sources.NCBI_API_KEY <span class="op">=</span> <span class="st">"your-key"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist.sources</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>taxodist.sources.NCBI_API_KEY <span class="op">=</span> <span class="st">"your-key"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Taxodist.NCBI_API_KEY[] <span class="op">=</span> <span class="st">"your-key"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Taxodist.NCBI_API_KEY[] <span class="op">=</span> <span class="st">"your-key"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -661,38 +1120,38 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="compare-sources">How much does the classification matter?</h2>
 <p><code>compare_sources()</code> resolves the same names in several sources and reports how deep each lineage is in each one, and how well their distance matrices agree:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Julia</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-3" role="tab" aria-controls="tabset-6-3" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">compare_sources</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>),</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sources =</span> <span class="fu">c</span>(<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>cmp            <span class="co"># summary</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">compare_sources</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sources =</span> <span class="fu">c</span>(<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>cmp            <span class="co"># summary</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span> <span class="op">=</span> td.compare_sources(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>],</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    sources<span class="op">=</span>[<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>],</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    seed<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">cmp</span>)     <span class="co"># summary</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span>.taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span>.agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span> <span class="op">=</span> td.compare_sources(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>],</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    sources<span class="op">=</span>[<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>],</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    seed<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">cmp</span>)     <span class="co"># summary</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span>.taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cmp</span>.agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>cmp <span class="op">=</span> <span class="fu">compare_sources</span>(</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>];</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    sources<span class="op">=</span>[<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>],</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    rng<span class="op">=</span><span class="fu">Xoshiro</span>(<span class="fl">1</span>),</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>cmp            <span class="co"># summary (REPL display)</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>cmp.taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>cmp.agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-6-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>cmp <span class="op">=</span> <span class="fu">compare_sources</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Homo"</span>, <span class="st">"Pan"</span>, <span class="st">"Mus"</span>, <span class="st">"Gallus"</span>, <span class="st">"Danio"</span>, <span class="st">"Drosophila"</span>, <span class="st">"Quercus"</span>];</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    sources<span class="op">=</span>[<span class="st">"taxonomicon"</span>, <span class="st">"ott"</span>, <span class="st">"ncbi"</span>],</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    rng<span class="op">=</span><span class="fu">Xoshiro</span>(<span class="fl">1</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>cmp            <span class="co"># summary (REPL display)</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>cmp.taxa       <span class="co"># status, identifier, and lineage depth in each source</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>cmp.agreement  <span class="co"># one row per pair of sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -713,11 +1172,108 @@ window.Quarto = {
 <p>A name can match several taxa. Since version 1.1.0, a candidate nested in another candidate of the same name is not counted as a homonym: the nominotypical subgenus <em>Mus (Mus)</em> lies inside the genus <em>Mus</em>, so <code>"Mus"</code> resolves to the genus with <code>status = "resolved"</code> instead of <code>"ambiguous"</code>, and no homonym warning is emitted. The same applies to names such as <code>"Oncorhynchus"</code> or <code>"Leishmania"</code>, and to subspecies with the same name as their species. The lineage is unchanged, since it was already truncated at the queried name. The rule applies in every source, in <code>taxo_resolve()</code>, and in the name-based functions.</p>
 <p>True homonyms, such as <em>Drosophila</em> (a fly and a fungus in the NCBI Taxonomy) or <em>Nereis</em> (a polychaete and a butterfly in The Taxonomicon), remain <code>"ambiguous"</code>. Restrict them with <code>within</code> or pass an identifier.</p>
 </section>
+<section id="dirty-names" class="level2">
+<h2 class="anchored" data-anchor-id="dirty-names">Dirty names and misspellings</h2>
+<p>Names in real data rarely arrive ready for a taxonomic database: authorship (<code>Quercus robur L.</code>), years (<code>Panthera leo (Linnaeus, 1758)</code>), open nomenclature (<code>Carex sp.</code>, <code>Rana cf. temporaria</code>), rank markers (<code>Salix alba var. vitellina</code>), hybrid signs, underscores (<code>Homo_sapiens</code>), wrong capitalisation, and typos. Three tools cover this, all new in version 1.2.0.</p>
+<section id="cleaning-names" class="level3">
+<h3 class="anchored" data-anchor-id="cleaning-names">Cleaning names</h3>
+<p><code>taxo_clean_names()</code> works offline, in plain text, and does not check that a name exists. It reduces each name to the part the sources can resolve and says what it changed. The <code>level</code> argument sets what is kept: <code>"species"</code> (default) is the genus and the specific epithet, <code>"genus"</code> only the genus, and <code>"infraspecific"</code> also keeps a subspecies, variety, or form (without the rank marker). Names in open nomenclature (<code>sp.</code>, <code>spp.</code>, <code>indet.</code>) and names with only a genus are reduced to the genus; qualifiers (<code>cf.</code>, <code>aff.</code>, <code>nr.</code>, <code>?</code>) are dropped and the name is kept; a hybrid sign is dropped; anything after the epithets that is not an epithet (an author, a year, a parenthesised subgenus) is dropped. The result is a data frame with one row per name and the columns <code>input</code>, <code>name</code> (the clean name), <code>rank</code> (<code>"genus"</code>, <code>"species"</code>, <code>"infraspecific"</code>, or missing), <code>changed</code>, and <code>note</code> (what was done).</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_clean_names</span>(<span class="fu">c</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Panthera leo (Linnaeus, 1758)"</span>, <span class="st">"Quercus robur L."</span>, <span class="st">"Carex sp."</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Rana cf. temporaria"</span>, <span class="st">"homo_sapiens"</span>, <span class="st">"Salix alba var. vitellina"</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_clean_names</span>(<span class="st">"Salix alba var. vitellina"</span>, <span class="at">level =</span> <span class="st">"infraspecific"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> taxodist <span class="im">as</span> td</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>td.taxo_clean_names([</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Panthera leo (Linnaeus, 1758)"</span>, <span class="st">"Quercus robur L."</span>, <span class="st">"Carex sp."</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rana cf. temporaria"</span>, <span class="st">"homo_sapiens"</span>, <span class="st">"Salix alba var. vitellina"</span>,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>td.taxo_clean_names([<span class="st">"Salix alba var. vitellina"</span>], level<span class="op">=</span><span class="st">"infraspecific"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Taxodist</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_clean_names</span>([<span class="st">"Panthera leo (Linnaeus, 1758)"</span>, <span class="st">"Carex sp."</span>, <span class="st">"homo_sapiens"</span>])</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">taxo_clean_names</span>(<span class="st">"Salix alba var. vitellina"</span>; level<span class="op">=</span><span class="st">"infraspecific"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>With <code>clean = TRUE</code> (<code>clean=True</code> in Python, <code>clean=true</code> in Julia), <code>taxo_resolve()</code> does this before the lookup: the cleaned names are searched, identifiers are not touched, a name that cannot be cleaned is searched as written, and the result keeps the original inputs as labels. The table of changes is the <code>cleaning</code> attribute of the result in R (<code>resolution.cleaning</code> in Python and Julia).</p>
+</section>
+<section id="misspelled-names" class="level3">
+<h3 class="anchored" data-anchor-id="misspelled-names">Misspelled names</h3>
+<p>With <code>fuzzy = TRUE</code> (<code>fuzzy=True</code> in Python, <code>fuzzy=true</code> in Julia), names that the source does not know are matched approximately, so that <code>Homo sapiem</code> resolves. It is available for every source but The Taxonomicon:</p>
+<ul>
+<li><code>"ott"</code>, <code>"gbif"</code>, <code>"worms"</code>, and <code>"irmng"</code> match approximately through their own services.</li>
+<li>For every other source, the GBIF Backbone proposes the corrected name (so GBIF must be reachable), and the source then looks that name up exactly.</li>
+<li>With an <a href="#offline-ncbi-taxdump">offline NCBI taxdump</a>, <code>source = "ncbi"</code> matches approximately by itself, among the names that start with the same letter. The first use builds an index of the names (about 11 s and 260 MB for the full dump in R); later ones take under a second.</li>
+</ul>
+<p>A match is accepted only within <code>max_distance</code> edits (insertions, deletions, and substitutions, ignoring case; default 2) of the name, which keeps out the higher taxa and unrelated names that the services also answer with. Every approximate match is listed in the <code>fuzzy</code> attribute of the result in R (<code>res.fuzzy</code> in Python and Julia) with the columns <code>input</code>, <code>matched</code>, and <code>distance</code>; every other name is matched exactly, as without <code>fuzzy</code>. Review the listed matches: a close spelling can be a different organism.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">taxo_resolve</span>(<span class="fu">c</span>(<span class="st">"Homo sapiem"</span>, <span class="st">"Panthera leoo"</span>), <span class="at">source =</span> <span class="st">"gbif"</span>,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">clean =</span> <span class="cn">TRUE</span>, <span class="at">fuzzy =</span> <span class="cn">TRUE</span>, <span class="at">max_distance =</span> <span class="dv">2</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(res, <span class="st">"fuzzy"</span>)      <span class="co"># input, matched, distance</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(res, <span class="st">"cleaning"</span>)   <span class="co"># what clean = TRUE changed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> td.taxo_resolve([<span class="st">"Homo sapiem"</span>, <span class="st">"Delphinus delfis"</span>], source<span class="op">=</span><span class="st">"gbif"</span>,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>                      clean<span class="op">=</span><span class="va">True</span>, fuzzy<span class="op">=</span><span class="va">True</span>, max_distance<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>res.fuzzy      <span class="co"># input, matched, distance</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>res.cleaning   <span class="co"># what clean=True changed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">taxo_resolve</span>([<span class="st">"Homo sapiem"</span>, <span class="st">"Quercus roburr"</span>]; source<span class="op">=</span><span class="st">"gbif"</span>,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>                   clean<span class="op">=</span><span class="cn">true</span>, fuzzy<span class="op">=</span><span class="cn">true</span>, max_distance<span class="op">=</span><span class="fl">2</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>res.fuzzy      <span class="co"># input, matched, distance (nothing when fuzzy=false)</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>res.cleaning   <span class="co"># nothing when clean=false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>In <code>"worms"</code> and <code>"irmng"</code>, the distance is measured against the name that was matched (a synonym), not only against the accepted name, so a misspelled synonym is not lost; among approximate matches only the closest are kept, and a name that exists but lies outside <code>within</code> is not retried as a misspelling.</p>
+</section>
+</section>
+<section id="reading-the-diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-diagnostics">Reading the diagnostics</h2>
+<p>Malformed or unexpected answers from a source (a wrong type, or a missing name or parent) count as a failed request: the taxon gets the status <code>"retrieval_error"</code> and no error is raised. All diagnostic messages are written to standard error, so printed results can be redirected cleanly. The three implementations share fixtures of recorded responses that check this behaviour.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Opt-in live tests (for contributors)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Opt-in live tests (for contributors)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The default test runs of the three packages are offline: requests are answered from recorded fixtures. Live integration tests ask every source for a few well-known taxa and check the structure of the answers; they need network access and run only when the environment variable <code>TAXODIST_LIVE_TESTS=1</code> is set (R: <code>tests/testthat/test-live.R</code>; Python: <code>TAXODIST_LIVE_TESTS=1 pytest tests/test_live.py</code>; Julia: <code>ENV["TAXODIST_LIVE_TESTS"] = "1"</code> before <code>Pkg.test()</code>). In Python and Julia, <code>TAXODIST_LIVE_SOURCES</code> (for example <code>gbif,worms</code>) restricts them to some sources. They are never part of the default run.</p>
+</div>
+</div>
+</section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <p>Brands, S.J. (1989 onwards). <em>Systema Naturae 2000</em>. Amsterdam, The Netherlands. Retrieved from The Taxonomicon, <a href="http://taxonomicon.taxonomy.nl" class="uri">http://taxonomicon.taxonomy.nl</a>.</p>
 <p>Rees, J.A. &amp; Cranston, K. (2017). Automated assembly of a reference taxonomy for phylogenetic data synthesis. <em>Biodiversity Data Journal</em> 5, e12581. <a href="https://doi.org/10.3897/BDJ.5.e12581" class="uri">https://doi.org/10.3897/BDJ.5.e12581</a></p>
 <p>Schoch, C.L. et al.&nbsp;(2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. <em>Database</em> 2020, baaa062. <a href="https://doi.org/10.1093/database/baaa062" class="uri">https://doi.org/10.1093/database/baaa062</a></p>
+<p>GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset. <a href="https://doi.org/10.15468/39omei" class="uri">https://doi.org/10.15468/39omei</a></p>
+<p>Banki, O. et al.&nbsp;Catalogue of Life. Catalogue of Life Foundation, Amsterdam, Netherlands. <a href="https://www.catalogueoflife.org" class="uri">https://www.catalogueoflife.org</a> (cite the release DOI recorded in the resolution).</p>
+<p>WoRMS Editorial Board. World Register of Marine Species. <a href="https://www.marinespecies.org" class="uri">https://www.marinespecies.org</a>, <a href="https://doi.org/10.14284/170" class="uri">https://doi.org/10.14284/170</a></p>
+<p>Integrated Taxonomic Information System (ITIS). <a href="https://www.itis.gov" class="uri">https://www.itis.gov</a>, <a href="https://doi.org/10.5066/F7KH0KBK" class="uri">https://doi.org/10.5066/F7KH0KBK</a></p>
+<p>iNaturalist. Taxonomy. <a href="https://www.inaturalist.org/taxa" class="uri">https://www.inaturalist.org/taxa</a> (cite the date of retrieval; the taxonomy changes continually).</p>
+<p>The Paleobiology Database. <a href="https://paleobiodb.org" class="uri">https://paleobiodb.org</a> (cite the date of retrieval and the contributors of the data used).</p>
+<p>Parks, D.H. et al.&nbsp;(2022). GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy. <em>Nucleic Acids Research</em> 50, D785-D794. <a href="https://doi.org/10.1093/nar/gkab776" class="uri">https://doi.org/10.1093/nar/gkab776</a></p>
+<p>Rees, T. (ed.) Interim Register of Marine and Nonmarine Genera (IRMNG). <a href="https://www.irmng.org" class="uri">https://www.irmng.org</a>, <a href="https://doi.org/10.14284/350" class="uri">https://doi.org/10.14284/350</a></p>
+<p>Ratnasingham, S. &amp; Hebert, P.D.N. (2007). BOLD: The Barcode of Life Data System. <em>Molecular Ecology Notes</em> 7, 355-364 (cite the date of retrieval).</p>
+<p>Wikidata contributors. Wikidata. <a href="https://www.wikidata.org" class="uri">https://www.wikidata.org</a> (cite the date of retrieval; the data change continually).</p>
 
 
 </section>
@@ -1140,7 +1696,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

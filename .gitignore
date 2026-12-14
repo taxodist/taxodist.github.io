@@ -1,0 +1,19 @@
+# R session files
+.RData
+.Rhistory
+.Rproj.user/
+.Ruserdata
+
+# Quarto build cache (the rendered _site/ is deliberately not ignored,
+# since it may be what gets deployed)
+.quarto/
+/.quarto/
+*_files/libs/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+**/*.quarto_ipynb

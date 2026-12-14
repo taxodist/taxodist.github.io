@@ -4,7 +4,7 @@ subtitle: "A browser interface to taxodist for exploring lineages and distances 
 description: "A browser interface to taxodist for exploring lineages and distances without writing code."
 ---
 
-The [taxodist web application](https://3w6g1b-rodrigo-villa.shinyapps.io/taxodist_app/) is a [Shiny](https://shiny.posit.co/) front end to the R package. It runs the CRAN release of `taxodist` (1.1.0), so its results follow the same lineage parser and distance definitions as the packages. Lineages come from The Taxonomicon by default, or from the Open Tree Taxonomy or the NCBI Taxonomy, chosen in the settings bar (see [Taxonomic sources](sources.qmd)). The interface is available in English, Portuguese, Spanish, French, and German.
+The [taxodist web application](https://3w6g1b-rodrigo-villa.shinyapps.io/taxodist_app/) is a [Shiny](https://shiny.posit.co/) front end to the R package. It runs the CRAN release of `taxodist` (1.2.0), so its results follow the same lineage parser and distance definitions as the packages. Lineages come from The Taxonomicon by default, or from any of the other twelve sources (the Open Tree Taxonomy, the NCBI Taxonomy, GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata), chosen in the settings bar (see [Taxonomic sources](sources.qmd)). The interface is available in English, Portuguese, Spanish, French, and German.
 
 [Open the web app](https://3w6g1b-rodrigo-villa.shinyapps.io/taxodist_app/){.btn .btn-primary role="button"}
 
@@ -20,7 +20,7 @@ The app is organized in tabs, each corresponding to a common task:
 | Closest Relative | Candidates ranked by taxonomic proximity to a query taxon |
 | Distinctness | Taxonomic diversity and distinctness indices of Clarke and Warwick for one or more samples |
 | Community analyses | Taxonomic dissimilarity between samples (Γ+, Θ+) and standardized effect sizes (NRI, NTI); see [Community analyses](community-analyses.qmd) |
-| Compare sources | How much the distances among a set of taxa change between The Taxonomicon, the Open Tree Taxonomy, and the NCBI Taxonomy; see [Taxonomic sources](sources.qmd) |
+| Compare sources | How much the distances among a set of taxa change between the selected taxonomic sources; see [Taxonomic sources](sources.qmd) |
 | Lineage Explorer | Full lineage of a taxon, with node ranks and clade membership checks |
 | Search Database | Candidate records and numeric identifiers from The Taxonomicon |
 | Coverage Check | Which names in a list are found in the selected source |

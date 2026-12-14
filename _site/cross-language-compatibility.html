@@ -465,6 +465,7 @@ window.Quarto = {
   <li><a href="#compare-in-python" id="toc-compare-in-python" class="nav-link" data-scroll-target="#compare-in-python">Compare in Python</a></li>
   <li><a href="#compare-in-julia" id="toc-compare-in-julia" class="nav-link" data-scroll-target="#compare-in-julia">Compare in Julia</a></li>
   </ul></li>
+  <li><a href="#version-1.2.0-validation" id="toc-version-1.2.0-validation" class="nav-link" data-scroll-target="#version-1.2.0-validation">Version 1.2.0 validation</a></li>
   <li><a href="#version-1.1.0-validation" id="toc-version-1.1.0-validation" class="nav-link" data-scroll-target="#version-1.1.0-validation">Version 1.1.0 validation</a></li>
   <li><a href="#version-1.0.0-validation" id="toc-version-1.0.0-validation" class="nav-link" data-scroll-target="#version-1.0.0-validation">Version 1.0.0 validation</a></li>
   <li><a href="#cache-compatibility" id="toc-cache-compatibility" class="nav-link" data-scroll-target="#cache-compatibility">Cache compatibility</a></li>
@@ -505,7 +506,7 @@ window.Quarto = {
 
 <section id="compatibility-contract" class="level2">
 <h2 class="anchored" data-anchor-id="compatibility-contract">Compatibility contract</h2>
-<p>The R, Python, and Julia packages are separate implementations of the same taxonomic hierarchy distance. Version 1.0.0, the first stable release, was published simultaneously in all three, as is version 1.1.0, and their shared behavioral contract states that:</p>
+<p>The R, Python, and Julia packages are separate implementations of the same taxonomic hierarchy distance. Version 1.0.0, the first stable release, was published simultaneously in all three, as were versions 1.1.0 and 1.2.0, and their shared behavioral contract states that:</p>
 <ul>
 <li>lineages and node ranks are read by the same structured parser, checked against the same trimmed copies of real Taxonomicon pages and their expected lineages;</li>
 <li>ordered lineages are compared through their continuous common prefix;</li>
@@ -523,7 +524,9 @@ window.Quarto = {
 <li>portable bundles use the same schema version 1.1 and matrix encoding, and all three still read schema 1.0;</li>
 <li>classification trees use the same topology rules and branch lengths, so their patristic distances equal the distance matrix in every implementation;</li>
 <li>taxonomic diversity and distinctness indices are computed from the same formulas and agree with <code>vegan::taxondive()</code>;</li>
-<li>resolutions from the Open Tree and NCBI taxonomies are built by the same rules (candidate selection, homonym handling, identifier prefixes, lineages, and ranks), checked against shared fixtures of real API responses;</li>
+<li>resolutions from every supported source (the Open Tree and NCBI taxonomies since 1.1.0, and, since 1.2.0, GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata, thirteen sources in all) are built by the same rules (candidate selection, homonym handling, identifier prefixes, lineages, and ranks), checked against shared fixtures of real API responses;</li>
+<li>since 1.2.0, <code>taxo_clean_names()</code>, <code>taxo_checklists()</code>, and the <code>clean</code>, <code>fuzzy</code>, and <code>max_distance</code> arguments of <code>taxo_resolve()</code> exist in the three languages, with the same cleaning levels (<code>"species"</code>, <code>"genus"</code>, <code>"infraspecific"</code>), the same approximate-matching rules, and the same short names for ChecklistBank checklists;</li>
+<li>since 1.2.0, malformed or unexpected responses from a source are treated as failed requests (status <code>"retrieval_error"</code>) in the three languages, and all diagnostic output goes to standard error;</li>
 <li>the taxonomic dissimilarities Γ+ and Θ+ and the observed MPD and MNTD of <code>taxo_ses()</code> are computed from the same formulas and checked against a shared fixture;</li>
 <li>deterministic results are identical in the three languages, while results that depend on random draws (null models and permutation tests) are reproducible within one language but differ slightly between languages.</li>
 </ul>
@@ -734,6 +737,30 @@ window.Quarto = {
 <td><code>Taxodist.RANK_LEVELS[]</code></td>
 </tr>
 <tr class="even">
+<td>Catalogue of Life release or other ChecklistBank checklist, by key or short name (since 1.2.0; default <code>"3LR"</code>; see <code>taxo_checklists()</code>)</td>
+<td><code>options(taxodist.col_dataset = ...)</code> or <code>TAXODIST_COL_DATASET</code></td>
+<td><code>taxodist.sources.COL_DATASET</code> or <code>TAXODIST_COL_DATASET</code></td>
+<td><code>Taxodist.COL_DATASET[]</code> or <code>TAXODIST_COL_DATASET</code></td>
+</tr>
+<tr class="odd">
+<td>Offline NCBI taxdump (since 1.2.0)</td>
+<td><code>options(taxodist.ncbi_taxdump = ...)</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>taxodist.sources.NCBI_TAXDUMP</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>Taxodist.NCBI_TAXDUMP[]</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+</tr>
+<tr class="even">
+<td>Opt-in live tests (since 1.2.0; for contributors)</td>
+<td><code>TAXODIST_LIVE_TESTS=1</code></td>
+<td><code>TAXODIST_LIVE_TESTS=1</code> (and <code>TAXODIST_LIVE_SOURCES</code>)</td>
+<td><code>TAXODIST_LIVE_TESTS=1</code> (and <code>TAXODIST_LIVE_SOURCES</code>)</td>
+</tr>
+<tr class="odd">
+<td>Compiled pairwise kernel (since 1.2.0)</td>
+<td>Compiled with the package</td>
+<td>Optional C extension; <code>TAXODIST_NO_EXTENSION=1</code> forces NumPy</td>
+<td>Faster pure-Julia implementation</td>
+</tr>
+<tr class="even">
 <td>NCBI API key</td>
 <td><code>options(taxodist.ncbi_api_key = ...)</code> or <code>NCBI_API_KEY</code></td>
 <td><code>taxodist.sources.NCBI_API_KEY</code> or <code>NCBI_API_KEY</code></td>
@@ -880,7 +907,7 @@ window.Quarto = {
 <td>Clustering</td>
 <td><code>hclust</code> inside <code>taxodist_cluster</code></td>
 <td>SciPy linkage matrix inside a dictionary</td>
-<td>Clustering result inside a named tuple</td>
+<td><code>Taxodist.Hclust</code> (<code>Clustering.Hclust</code> before 1.2.0) inside a named tuple</td>
 </tr>
 <tr class="odd">
 <td>Ordination coordinates</td>
@@ -1049,7 +1076,7 @@ Julia:  result.mrca</code></pre>
 <p>The analysis results are semantically aligned but use different numerical ecosystems.</p>
 <section id="clustering" class="level3">
 <h3 class="anchored" data-anchor-id="clustering">Clustering</h3>
-<p>R delegates to <code>stats::hclust()</code>. Since version 1.1.0, Python and Julia use ports of the Fortran routines of <code>stats::hclust()</code>, so merges, heights, and leaf order equal R’s for every method, also when distances are tied. The results are still returned in each ecosystem’s structure: a SciPy linkage matrix in Python (alongside R’s <code>merge</code>, <code>height</code>, and <code>order</code>) and a <code>Clustering.Hclust</code> in Julia; plotting defaults differ.</p>
+<p>R delegates to <code>stats::hclust()</code>. Since version 1.1.0, Python and Julia use ports of the Fortran routines of <code>stats::hclust()</code>, so merges, heights, and leaf order equal R’s for every method, also when distances are tied. The results are still returned in each ecosystem’s structure: a SciPy linkage matrix in Python (alongside R’s <code>merge</code>, <code>height</code>, and <code>order</code>) and a <code>Taxodist.Hclust</code> in Julia (a <code>Clustering.Hclust</code> before 1.2.0; the fields are the same, and it converts to <code>Clustering.Hclust</code> when Clustering.jl is loaded); plotting defaults differ.</p>
 </section>
 <section id="ordination" class="level3">
 <h3 class="anchored" data-anchor-id="ordination">Ordination</h3>
@@ -1165,6 +1192,15 @@ Julia:  result.mrca</code></pre>
 <span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This checks labels, order, and numerical values without depending on language-specific serialization.</p>
 </section>
+</section>
+<section id="version-1.2.0-validation" class="level2">
+<h2 class="anchored" data-anchor-id="version-1.2.0-validation">Version 1.2.0 validation</h2>
+<ul>
+<li><strong>Sources.</strong> The shared fixtures of recorded API responses now also cover GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, and the Paleobiology Database, and check R, Python, and Julia. GTDB, IRMNG, BOLD, and Wikidata follow the same rules in the three languages, as do the cleaning (<code>taxo_clean_names()</code>) and approximate matching (<code>fuzzy</code>) of names. The opt-in live tests (<code>TAXODIST_LIVE_TESTS=1</code>) ask each source for well-known taxa and are never part of the default offline run.</li>
+<li><strong>Malformed responses.</strong> The three implementations share the handling of unexpected response shapes: a wrong type or a missing required field is a failed request (<code>"retrieval_error"</code>), not an exception.</li>
+<li><strong>Pairwise kernels.</strong> The compiled kernel of Python reproduces the NumPy results bit for bit, and the R and Julia changes give identical values. Results that depend on random draws still differ between languages.</li>
+<li><strong>Coverage.</strong> Each implementation keeps complete line coverage: the R tests, the 839 Python tests, and the 15,518 Julia tests cover every line of their package.</li>
+</ul>
 </section>
 <section id="version-1.1.0-validation" class="level2">
 <h2 class="anchored" data-anchor-id="version-1.1.0-validation">Version 1.1.0 validation</h2>
@@ -1685,7 +1721,7 @@ Julia:  result.mrca</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

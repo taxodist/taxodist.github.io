@@ -349,7 +349,7 @@ A concise description may be adapted as follows:
 
 If another metric is used, replace the distance sentence with its definition, for example: "Distance was defined as half the number of steps between Linnaean rank levels (kingdom to species) separating the two taxa through their lowest shared rank (Clarke and Warwick, 1998)."
 
-If lineages were retrieved from another source, name it instead of The Taxonomicon (for the Open Tree Taxonomy, with the version recorded in the resolution or bundle) and cite it (see [Taxonomic sources](sources.qmd)).
+If lineages were retrieved from another source, name it instead of The Taxonomicon (for the Open Tree Taxonomy, the GBIF backbone, and the Catalogue of Life, with the version or release recorded in the resolution or bundle) and cite it (see [Taxonomic sources](sources.qmd)).
 
 Report retrieval dates, unresolved taxa, and downstream analysis details separately.
 

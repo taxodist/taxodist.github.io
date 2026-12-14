@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Public API for taxodist 1.1.0 in R, Python, and Julia.">
+<meta name="description" content="Public API for taxodist 1.2.0 in R, Python, and Julia.">
 
 <title>Function Reference – taxodist</title>
 <style>
@@ -112,10 +112,10 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Function Reference – taxodist">
-<meta property="og:description" content="Public API for taxodist 1.1.0 in R, Python, and Julia.">
+<meta property="og:description" content="Public API for taxodist 1.2.0 in R, Python, and Julia.">
 <meta property="og:site_name" content="taxodist">
 <meta name="twitter:title" content="Function Reference – taxodist">
-<meta name="twitter:description" content="Public API for taxodist 1.1.0 in R, Python, and Julia.">
+<meta name="twitter:description" content="Public API for taxodist 1.2.0 in R, Python, and Julia.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -415,6 +415,7 @@ window.Quarto = {
   <li><a href="#get_lineage" id="toc-get_lineage" class="nav-link" data-scroll-target="#get_lineage"><code>get_lineage()</code></a></li>
   <li><a href="#lineage_ranks" id="toc-lineage_ranks" class="nav-link" data-scroll-target="#lineage_ranks"><code>lineage_ranks()</code></a></li>
   <li><a href="#taxo_search" id="toc-taxo_search" class="nav-link" data-scroll-target="#taxo_search"><code>taxo_search()</code></a></li>
+  <li><a href="#taxo_clean_names" id="toc-taxo_clean_names" class="nav-link" data-scroll-target="#taxo_clean_names"><code>taxo_clean_names()</code></a></li>
   </ul></li>
   <li><a href="#auditable-resolution-and-portable-bundles" id="toc-auditable-resolution-and-portable-bundles" class="nav-link" data-scroll-target="#auditable-resolution-and-portable-bundles">Auditable resolution and portable bundles</a>
   <ul class="collapse">
@@ -427,6 +428,7 @@ window.Quarto = {
   <li><a href="#taxonomic-sources" id="toc-taxonomic-sources" class="nav-link" data-scroll-target="#taxonomic-sources">Taxonomic sources</a>
   <ul class="collapse">
   <li><a href="#taxo_sources" id="toc-taxo_sources" class="nav-link" data-scroll-target="#taxo_sources"><code>taxo_sources()</code></a></li>
+  <li><a href="#taxo_checklists" id="toc-taxo_checklists" class="nav-link" data-scroll-target="#taxo_checklists"><code>taxo_checklists()</code></a></li>
   <li><a href="#compare_sources" id="toc-compare_sources" class="nav-link" data-scroll-target="#compare_sources"><code>compare_sources()</code></a></li>
   </ul></li>
   <li><a href="#distance-computation" id="toc-distance-computation" class="nav-link" data-scroll-target="#distance-computation">Distance computation</a>
@@ -487,12 +489,12 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Function Reference</h1>
-<p class="subtitle lead">Public API for taxodist 1.1.0 in R, Python, and Julia.</p>
+<p class="subtitle lead">Public API for taxodist 1.2.0 in R, Python, and Julia.</p>
 </div>
 
 <div>
   <div class="description">
-    Public API for taxodist 1.1.0 in R, Python, and Julia.
+    Public API for taxodist 1.2.0 in R, Python, and Julia.
   </div>
 </div>
 
@@ -557,13 +559,6 @@ window.Quarto = {
 <section id="settings" class="level3">
 <h3 class="anchored" data-anchor-id="settings">Settings</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Setting</th>
@@ -589,20 +584,41 @@ window.Quarto = {
 <td><code>Taxodist.MIN_INTERVAL[] = s</code></td>
 </tr>
 <tr class="odd">
+<td>Catalogue of Life release or other ChecklistBank checklist (since 1.2.0), by key or short name (see <a href="#taxo_checklists"><code>taxo_checklists()</code></a>); checked in this order: environment variable, option or module setting, default</td>
+<td><code>"3LR"</code></td>
+<td><code>TAXODIST_COL_DATASET</code> or <code>options(taxodist.col_dataset = "...")</code></td>
+<td><code>TAXODIST_COL_DATASET</code> or <code>taxodist.sources.COL_DATASET = "..."</code></td>
+<td><code>TAXODIST_COL_DATASET</code> or <code>Taxodist.COL_DATASET[] = "..."</code></td>
+</tr>
+<tr class="even">
+<td>Compiled pairwise kernel (since 1.2.0; Python only)</td>
+<td>used when built</td>
+<td>compiled in; no setting</td>
+<td><code>TAXODIST_NO_EXTENSION=1</code> forces NumPy; <code>taxodist.distance.extension_available()</code></td>
+<td>no setting</td>
+</tr>
+<tr class="odd">
+<td>Offline NCBI taxdump (since 1.2.0): directory, <code>taxdump.tar.gz</code>, or <code>taxdump.zip</code>; answers <code>source = "ncbi"</code> without network</td>
+<td>not set</td>
+<td><code>options(taxodist.ncbi_taxdump = "...")</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>taxodist.sources.NCBI_TAXDUMP = "..."</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+<td><code>Taxodist.NCBI_TAXDUMP[] = "..."</code> or <code>TAXODIST_NCBI_TAXDUMP</code></td>
+</tr>
+<tr class="even">
 <td>NCBI API key (raises NCBI’s limit from three to ten requests per second)</td>
 <td><code>NCBI_API_KEY</code> environment variable</td>
 <td><code>options(taxodist.ncbi_api_key = "...")</code></td>
 <td><code>taxodist.sources.NCBI_API_KEY = "..."</code></td>
 <td><code>Taxodist.NCBI_API_KEY[] = "..."</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Rank levels used by <code>metric = "ranked"</code></td>
 <td>kingdom, phylum, class, order, family, genus, species</td>
 <td><code>options(taxodist.rank_levels = ...)</code></td>
 <td><code>taxodist.distance.RANK_LEVELS = [...]</code></td>
 <td><code>Taxodist.RANK_LEVELS[] = [...]</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Persistent cache directory</td>
 <td>per-user cache directory</td>
 <td><code>tools::R_user_dir("taxodist", "cache")</code></td>
@@ -676,20 +692,33 @@ Julia:  taxo_search(taxon; verbose=false)</code></pre>
 </div>
 </div>
 </section>
+<section id="taxo_clean_names" class="level3">
+<h3 class="anchored" data-anchor-id="taxo_clean_names"><code>taxo_clean_names()</code></h3>
+<pre class="text"><code>R:      taxo_clean_names(x, level = c("species", "genus", "infraspecific"))
+Python: taxo_clean_names(x, level="species")
+Julia:  taxo_clean_names(x; level="species")</code></pre>
+<p>New in 1.2.0. Reduces dirty names (authorship, years, open nomenclature such as <code>sp.</code> and <code>cf.</code>, rank markers, hybrid signs, underscores, wrong capitalisation) to a name the sources can resolve, and says what it changed. It works offline, in plain text, and does not check that the name exists. <code>level</code> sets what is kept: <code>"species"</code> (default) is the genus and the specific epithet (<code>Panthera leo</code>), <code>"genus"</code> only the genus, and <code>"infraspecific"</code> also keeps a subspecies, variety, or form, without the rank marker (<code>Salix alba vitellina</code>). Names in open nomenclature (<code>sp.</code>, <code>spp.</code>, <code>indet.</code>) and names with only a genus are reduced to the genus; qualifiers (<code>cf.</code>, <code>aff.</code>, <code>nr.</code>, <code>?</code>) and hybrid signs are dropped; anything after the epithets that is not an epithet (an author, a year, a parenthesised subgenus or author) is dropped. Missing and blank values give a missing name. <code>taxo_resolve(clean = TRUE)</code> applies it before the lookup.</p>
+<p><strong>Returns:</strong> a data frame with one row per name and columns <code>input</code>, <code>name</code> (the clean name), <code>rank</code> (<code>"genus"</code>, <code>"species"</code>, <code>"infraspecific"</code>, or missing), <code>changed</code> (whether <code>name</code> differs from <code>input</code>), and <code>note</code> (what was done, separated by <code>"; "</code>; empty when nothing was).</p>
+</section>
 </section>
 <section id="auditable-resolution-and-portable-bundles" class="level2">
 <h2 class="anchored" data-anchor-id="auditable-resolution-and-portable-bundles">Auditable resolution and portable bundles</h2>
 <section id="taxo_resolve" class="level3">
 <h3 class="anchored" data-anchor-id="taxo_resolve"><code>taxo_resolve()</code></h3>
 <pre class="text"><code>R:      taxo_resolve(taxa, ambiguity = "warn", verbose = FALSE,
-                     progress = TRUE, within = NULL, source = "taxonomicon")
+                     progress = TRUE, within = NULL, source = "taxonomicon",
+                     clean = FALSE, fuzzy = FALSE, max_distance = 2)
 Python: taxo_resolve(taxa, ambiguity="warn", verbose=False,
-                     progress=True, within=None, source="taxonomicon")
+                     progress=True, within=None, source="taxonomicon",
+                     clean=False, fuzzy=False, max_distance=2)
 Julia:  taxo_resolve(taxa; ambiguity="warn", verbose=false,
-                     progress=true, within=nothing, source="taxonomicon")</code></pre>
+                     progress=true, within=nothing, source="taxonomicon",
+                     clean=false, fuzzy=false, max_distance=2)</code></pre>
 <p>Resolves a complete input vector before analysis. Repeated names, including spellings that differ only in whitespace, retain their original positions but are retrieved only once. Numeric identifiers bypass name search. Selected lineages are truncated exactly as in <code>get_lineage()</code>.</p>
-<p><code>ambiguity</code> accepts <code>"warn"</code>, <code>"first"</code>, or <code>"error"</code>. Ambiguous rows retain <code>status = "ambiguous"</code> even when the first candidate is selected. Candidates marked as invalid, rejected, nude, or illegitimate names (<code>nom. inval.</code>, <code>nom. rej.</code>, <code>nom. nud.</code>, <code>nom. illeg.</code>) are considered only after the others. A candidate nested in another candidate of the same name (for example the nominotypical subgenus <em>Mus (Mus)</em> inside the genus <em>Mus</em>) is not counted as a homonym. <code>within</code> optionally names a clade; only candidates whose lineage contains it (exact, case-insensitive match) are considered, and names without such a candidate are <code>unresolved</code>. Clade names depend on the source (animals are <code>"Animalia"</code> in The Taxonomicon and <code>"Metazoa"</code> in the Open Tree and NCBI taxonomies).</p>
-<p><code>source</code> (new in 1.1.0) selects the classification: <code>"taxonomicon"</code> (default), <code>"ott"</code> (Open Tree Taxonomy), or <code>"ncbi"</code> (NCBI Taxonomy); see <a href="#taxo_sources"><code>taxo_sources()</code></a> and <a href="./sources.html">Taxonomic sources</a>. Identifiers of the other sources carry a prefix (<code>"ott:770309"</code>, <code>"ncbi:9606"</code>), which may be omitted in the input when <code>source</code> is set. The resolution records the source and, for the Open Tree Taxonomy, its version.</p>
+<p><code>ambiguity</code> accepts <code>"warn"</code>, <code>"first"</code>, or <code>"error"</code>. Ambiguous rows retain <code>status = "ambiguous"</code> even when the first candidate is selected. Candidates marked as invalid, rejected, nude, or illegitimate names (<code>nom. inval.</code>, <code>nom. rej.</code>, <code>nom. nud.</code>, <code>nom. illeg.</code>) are considered only after the others. A candidate nested in another candidate of the same name (for example the nominotypical subgenus <em>Mus (Mus)</em> inside the genus <em>Mus</em>) is not counted as a homonym. <code>within</code> optionally names a clade; only candidates whose lineage contains it (exact, case-insensitive match) are considered, and names without such a candidate are <code>unresolved</code>. Clade names depend on the source (animals are <code>"Metazoa"</code> in the Open Tree and NCBI taxonomies and <code>"Animalia"</code> in all the others).</p>
+<p><code>source</code> (new in 1.1.0) selects the classification: <code>"taxonomicon"</code> (default), <code>"ott"</code> (Open Tree Taxonomy), or <code>"ncbi"</code> (NCBI Taxonomy); version 1.2.0 adds <code>"gbif"</code> (GBIF Backbone Taxonomy), <code>"col"</code> (Catalogue of Life, or another ChecklistBank checklist; see <a href="#taxo_checklists"><code>taxo_checklists()</code></a>), <code>"worms"</code> (WoRMS), <code>"itis"</code> (ITIS; exact names only), <code>"inat"</code> (iNaturalist; requests spaced by at least one second), <code>"pbdb"</code> (Paleobiology Database), <code>"gtdb"</code> (Genome Taxonomy Database), <code>"irmng"</code> (IRMNG), <code>"bold"</code> (BOLD, v4 taxonomy API), and <code>"wikidata"</code> (Wikidata), thirteen sources in total. See <a href="#taxo_sources"><code>taxo_sources()</code></a> and <a href="./sources.html">Taxonomic sources</a>. Identifiers of the other sources carry a prefix (<code>"ott:770309"</code>, <code>"ncbi:9606"</code>, and <code>"gbif:"</code>, <code>"col:"</code>, <code>"worms:"</code>, <code>"itis:"</code>, <code>"inat:"</code>, <code>"pbdb:"</code>, <code>"gtdb:"</code>, <code>"irmng:"</code>, <code>"bold:"</code>, <code>"wikidata:"</code>), which may be omitted in the input when <code>source</code> is set, except for the alphanumeric Catalogue of Life identifiers, the GTDB names, and the Wikidata items, which must keep <code>"col:"</code>, <code>"gtdb:"</code>, and <code>"wikidata:"</code>. The resolution records the source and, for the Open Tree Taxonomy, the GBIF backbone, and the Catalogue of Life, its version or release. Synonyms resolve to their accepted taxon in the sources that have them, and inactive iNaturalist taxa resolve to their replacements.</p>
+<p><code>clean</code> (new in 1.2.0) reduces the names with <a href="#taxo_clean_names"><code>taxo_clean_names()</code></a> before they are searched (authorship, <code>cf.</code>, <code>sp.</code>, rank markers, underscores, capitalisation); identifiers are not touched, and a name that cannot be cleaned is searched as written. The result keeps the original input as the label, and the table of changes is its <code>cleaning</code> attribute in R and its <code>cleaning</code> field in Python and Julia (<code>NULL</code>, <code>None</code>, or <code>nothing</code> without <code>clean</code>).</p>
+<p><code>fuzzy</code> (new in 1.2.0) matches approximately the names that the source does not know, so that misspelled names (<code>Homo sapiem</code>) resolve. It is available for every source but <code>"taxonomicon"</code>: <code>"ott"</code>, <code>"gbif"</code>, <code>"worms"</code>, and <code>"irmng"</code> match through their own services, and for the other sources the GBIF Backbone proposes the corrected name, which the source then looks up exactly (GBIF must be reachable). With an offline NCBI taxdump, <code>"ncbi"</code> matches approximately by itself, among the names that start with the same letter. A match is accepted only within <code>max_distance</code> edits (insertions, deletions, and substitutions, ignoring case; default 2). Every approximate match is listed in the <code>fuzzy</code> attribute (R) or field (Python, Julia), with the columns <code>input</code>, <code>matched</code>, and <code>distance</code>; every other name is matched exactly.</p>
 <p><strong>Returns:</strong> a <code>taxodist_resolution</code> data frame in R, <code>TaxodistResolution</code> in Python, or <code>TaxodistResolution</code> wrapping a Julia <code>DataFrame</code>. Each input has:</p>
 <table class="caption-top table">
 <colgroup>
@@ -764,7 +793,7 @@ Python: taxo_bundle(taxa, ambiguity="warn", verbose=False,
 Julia:  taxo_bundle(taxa; ambiguity="warn", verbose=false,
                     progress=true, within=nothing, metric="reciprocal",
                     source="taxonomicon")</code></pre>
-<p>Combines a resolution object, its distance matrix under <code>metric</code>, source metadata, software metadata, and the metric definition. <code>taxa</code> may be raw names or an existing resolution; the remaining arguments, including <code>source</code> (new in 1.1.0), are passed to <code>taxo_resolve()</code> for names. The bundle records the source of the resolution (with the Open Tree Taxonomy version); a resolution without a recorded source is labelled as coming from The Taxonomicon.</p>
+<p>Combines a resolution object, its distance matrix under <code>metric</code>, source metadata, software metadata, and the metric definition. <code>taxa</code> may be raw names or an existing resolution; the remaining arguments, including <code>source</code> (new in 1.1.0), are passed to <code>taxo_resolve()</code> for names. The bundle records the source of the resolution (with the Open Tree Taxonomy version, the GBIF backbone date, or the Catalogue of Life release); a resolution without a recorded source is labelled as coming from The Taxonomicon.</p>
 <p><strong>Returns:</strong> <code>taxodist_bundle</code> in R or <code>TaxodistBundle</code> in Python and Julia.</p>
 </section>
 <section id="write_taxodist_bundle-read_taxodist_bundle" class="level3">
@@ -789,14 +818,22 @@ Julia:  compare_bundles(old, new; tolerance=sqrt(eps(Float64)))</code></pre>
 </section>
 <section id="taxonomic-sources" class="level2">
 <h2 class="anchored" data-anchor-id="taxonomic-sources">Taxonomic sources</h2>
-<p>New in 1.1.0. See <a href="./sources.html">Taxonomic sources</a> for a guide.</p>
+<p>New in 1.1.0; ten more sources (<code>"gbif"</code>, <code>"col"</code>, <code>"worms"</code>, <code>"itis"</code>, <code>"inat"</code>, <code>"pbdb"</code>, <code>"gtdb"</code>, <code>"irmng"</code>, <code>"bold"</code>, <code>"wikidata"</code>), <code>taxo_checklists()</code>, and an offline NCBI taxdump are new in 1.2.0. See <a href="./sources.html">Taxonomic sources</a> for a guide.</p>
 <section id="taxo_sources" class="level3">
 <h3 class="anchored" data-anchor-id="taxo_sources"><code>taxo_sources()</code></h3>
 <pre class="text"><code>R:      taxo_sources()
 Python: taxo_sources()
 Julia:  taxo_sources()</code></pre>
-<p>Describes the classifications from which <code>taxo_resolve()</code> and <code>taxo_bundle()</code> can retrieve lineages: The Taxonomicon (<code>"taxonomicon"</code>, the default), the Open Tree of Life reference taxonomy (<code>"ott"</code>), and the NCBI Taxonomy (<code>"ncbi"</code>). Lineages are ordered from the root of each source (<code>"Biota"</code>, <code>"life"</code>, and <code>"cellular organisms"</code> respectively) to the taxon. Distances are only comparable within one source.</p>
-<p><strong>Returns:</strong> a data frame (<code>pandas.DataFrame</code> in Python, <code>DataFrame</code> in Julia) with one row per source and columns <code>id</code> (the value accepted by <code>source</code>), <code>name</code>, <code>url</code>, <code>id_prefix</code> (<code>""</code>, <code>"ott:"</code>, <code>"ncbi:"</code>), <code>ranks</code>, <code>licence</code>, and <code>citation</code>.</p>
+<p>Describes the classifications from which <code>taxo_resolve()</code> and <code>taxo_bundle()</code> can retrieve lineages: The Taxonomicon (<code>"taxonomicon"</code>, the default), the Open Tree of Life reference taxonomy (<code>"ott"</code>), and the NCBI Taxonomy (<code>"ncbi"</code>) since 1.1.0, plus, since 1.2.0, the GBIF Backbone Taxonomy (<code>"gbif"</code>), the Catalogue of Life (<code>"col"</code>), the World Register of Marine Species (<code>"worms"</code>), ITIS (<code>"itis"</code>), iNaturalist (<code>"inat"</code>), the Paleobiology Database (<code>"pbdb"</code>), the Genome Taxonomy Database (<code>"gtdb"</code>), IRMNG (<code>"irmng"</code>), BOLD (<code>"bold"</code>), and Wikidata (<code>"wikidata"</code>), thirteen in total. Lineages are ordered from the root of each source (<code>"Biota"</code> for The Taxonomicon, <code>"life"</code> for Open Tree, and <code>"cellular organisms"</code> for NCBI; <code>"Biota"</code>, synthetic for most of them, for the others) to the taxon. Distances are only comparable within one source.</p>
+<p><strong>Returns:</strong> a data frame (<code>pandas.DataFrame</code> in Python, <code>DataFrame</code> in Julia) with one row per source and columns <code>id</code> (the value accepted by <code>source</code>), <code>name</code>, <code>url</code>, <code>id_prefix</code> (<code>""</code>, <code>"ott:"</code>, <code>"ncbi:"</code>, and in 1.2.0 <code>"gbif:"</code>, <code>"col:"</code>, <code>"worms:"</code>, <code>"itis:"</code>, <code>"inat:"</code>, <code>"pbdb:"</code>, <code>"gtdb:"</code>, <code>"irmng:"</code>, <code>"bold:"</code>, <code>"wikidata:"</code>), <code>ranks</code>, <code>licence</code>, and <code>citation</code>.</p>
+</section>
+<section id="taxo_checklists" class="level3">
+<h3 class="anchored" data-anchor-id="taxo_checklists"><code>taxo_checklists()</code></h3>
+<pre class="text"><code>R:      taxo_checklists(query = NULL, limit = 20L)
+Python: taxo_checklists(query=None, limit=20)
+Julia:  taxo_checklists(query=nothing; limit=20)</code></pre>
+<p>New in 1.2.0. Searches the checklists of ChecklistBank, which serves the Catalogue of Life and holds hundreds of other taxonomic checklists (the World Flora Online Plant List, Species Fungorum, LPSN, and so on). <code>query</code> is text to look for in the title and description of the checklists, or <code>NULL</code> for the largest ones; <code>limit</code> is the maximum number of checklists returned. Pass the <code>key</code> of one to the Catalogue of Life setting (see <a href="#settings">Settings</a>) to resolve names in it with <code>source = "col"</code>; 22 checklists also have a short name (<code>"wfo"</code>, <code>"fungorum"</code>, <code>"lpsn"</code>, <code>"unite"</code>, <code>"algaebase"</code>, <code>"ioc"</code>, <code>"clements"</code>, <code>"mdd"</code>, <code>"reptiles"</code>, <code>"fishbase"</code>, <code>"eschmeyer"</code>, <code>"ictv"</code>, <code>"osf"</code>, <code>"nemys"</code>, <code>"spiders"</code>, <code>"ants"</code>, <code>"odonata"</code>, <code>"collembola"</code>, <code>"forams"</code>, <code>"ostracoda"</code>, <code>"plecoptera"</code>, <code>"mollusca"</code>) that works in place of the key; see <a href="./sources.html#more-checklists-through-checklistbank">More checklists through ChecklistBank</a> for the keys. It needs the internet, and checklists change.</p>
+<p><strong>Returns:</strong> a data frame with one row per checklist and columns <code>key</code> (the value for the setting), <code>title</code>, <code>alias</code>, <code>version</code>, <code>issued</code>, <code>size</code> (number of names), <code>type</code>, <code>license</code>, and <code>doi</code>.</p>
 </section>
 <section id="compare_sources" class="level3">
 <h3 class="anchored" data-anchor-id="compare_sources"><code>compare_sources()</code></h3>
@@ -924,7 +961,7 @@ Python: distance_matrix(taxa, verbose=False, progress=True,
                         metric="reciprocal")
 Julia:  distance_matrix(taxa; verbose=false, progress=true,
                         metric="reciprocal")</code></pre>
-<p>Retrieves each lineage once and computes all pairwise distances under <code>metric</code>. Input order and labels are preserved. Unresolved taxa receive missing off-diagonal comparisons; the diagonal is zero.</p>
+<p>Retrieves each lineage once and computes all pairwise distances under <code>metric</code>. Since version 1.2.0, the pairwise step uses a compiled C kernel in R, an optional one in Python (NumPy fallback, same values), and a faster implementation in Julia. Input order and labels are preserved. Unresolved taxa receive missing off-diagonal comparisons; the diagonal is zero.</p>
 <p><strong>Returns:</strong> a <code>dist</code> object in R, symmetric <code>pandas.DataFrame</code> in Python, or labeled <code>TaxonomicDistanceMatrix</code> in Julia. The metric is recorded in the <code>"method"</code> attribute of the <code>dist</code> object (which <code>stats::hclust()</code> reports), in <code>attrs["metric"]</code> in Python, and in the <code>metric</code> field in Julia. Empty input returns a correctly shaped empty object.</p>
 <p><code>taxa</code> may also be a resolution, whose stored lineages (and ranks) are reused, or a bundle, whose stored matrix is returned. Distances are computed from integer identifiers of each node’s complete path from the root, which gives the same values as <code>taxo_distance()</code> for every pair.</p>
 </section>
@@ -1113,7 +1150,7 @@ Julia:  taxo_cluster(taxa; method="average", kwargs...)</code></pre>
 <ul>
 <li>R: a <code>taxodist_cluster</code> list with <code>hclust</code> and <code>dist</code>;</li>
 <li>Python: a dictionary with <code>hclust</code> (SciPy linkage matrix), <code>dist</code>, <code>method</code>, and, since 1.1.0, R’s <code>merge</code>, <code>height</code>, <code>order</code>, and <code>labels</code>;</li>
-<li>Julia: a named tuple with <code>hclust</code> (<code>Clustering.Hclust</code>), <code>dist</code>, and <code>method</code>.</li>
+<li>Julia: a named tuple with <code>hclust</code> (<code>Taxodist.Hclust</code>, with fields <code>merges</code>, <code>heights</code>, <code>order</code>, and <code>linkage</code>; before 1.2.0, a <code>Clustering.Hclust</code>), <code>dist</code>, and <code>method</code>. Since 1.2.0, with Clustering.jl loaded, <code>Clustering.Hclust(h)</code> or <code>convert(Clustering.Hclust, h)</code> converts it, and <code>Taxodist.cutree(h; k=, h=)</code> cuts it like R’s <code>cutree()</code>.</li>
 </ul>
 <p>Since 1.1.0, Python and Julia cluster with ports of the routines of R’s <code>stats::hclust()</code>, so merges, heights, and leaf order equal R’s for all methods (<code>"average"</code>, <code>"complete"</code>, <code>"single"</code>, <code>"ward.D"</code>, <code>"ward.D2"</code>, <code>"mcquitty"</code>, <code>"median"</code>, <code>"centroid"</code>), also when distances are tied.</p>
 <p>If the matrix contains missing or infinite values, or represents fewer than two taxa, clustering is skipped and <code>hclust</code> is <code>NULL</code>/<code>None</code>.</p>
@@ -1135,7 +1172,7 @@ Python: taxo_heatmap(taxa, verbose=False, progress=True,
 Julia:  taxo_heatmap(taxa; display_plot=true, verbose=false,
                      progress=true, metric="reciprocal", kwargs...)</code></pre>
 <p>Plots the distance matrix with clustered rows and columns. Additional arguments are passed only to the plotting function: <code>stats::heatmap()</code> in R, <code>seaborn.clustermap()</code> in Python (overriding the defaults <code>cmap</code> and <code>annot</code>), and <code>Plots.heatmap()</code> in Julia. <code>verbose</code>, <code>progress</code>, and <code>metric</code> control the computation of the matrix when names are supplied.</p>
-<p>Plotting in Python requires the optional dependencies (<code>pip install "taxodist[plot]"</code>); in Julia, plotting is enabled by <code>using Plots</code>.</p>
+<p>Plotting in Python requires the optional dependencies (<code>pip install "taxodist[plot]"</code>, which includes SciPy for dendrograms since 1.2.0); in Julia, plotting is enabled by <code>using Plots</code>.</p>
 <p><strong>Returns:</strong> the underlying <code>dist</code> object invisibly in R, <code>pandas.DataFrame</code> in Python, or <code>TaxonomicDistanceMatrix</code> in Julia. Plotting is skipped for incomplete, infinite, or undersized matrices.</p>
 </section>
 <section id="taxo_tree" class="level3">
@@ -1638,7 +1675,7 @@ Julia:  taxobase = load_taxobase()</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

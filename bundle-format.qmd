@@ -19,9 +19,9 @@ A `taxodist` bundle is a single JSON file that stores a complete analysis: how e
 | Schema | Written by | Notes |
 |---|---|---|
 | `1.0` | taxodist 0.8.0 and 0.9.0 | Reciprocal metric only; no ranks |
-| `1.1` | taxodist 1.0.0 and 1.1.0 | Adds the metric choice (and, for `"ranked"`, its rank levels) and `lineage_ranks` |
+| `1.1` | taxodist 1.0.0, 1.1.0, and 1.2.0 | Adds the metric choice (and, for `"ranked"`, its rank levels) and `lineage_ranks` |
 
-- Versions 1.0.0 and 1.1.0 write schema **1.1**; version 1.1.0 did not change the format.
+- Versions 1.0.0, 1.1.0, and 1.2.0 write schema **1.1**; versions 1.1.0 and 1.2.0 did not change the format.
 - Every 1.x release reads schema **1.0 and 1.1**. A schema 1.0 bundle must use the reciprocal metric (`inverse_mrca_depth`).
 - The bundle format and the metric definitions are stable for the 1.x series: later 1.x releases continue to read bundles written by 1.0.0. A file whose `schema_version` is not `1.0` or `1.1` is rejected.
 
@@ -44,7 +44,7 @@ All top-level fields are required, and no other fields are allowed.
 
 | Field | Type | Content |
 |---|---|---|
-| `name` | string | `"The Taxonomicon"` for live retrievals from the default source; since 1.1.0, the name of the Open Tree Taxonomy (including its version) or `"NCBI Taxonomy"` for resolutions made with `source = "ott"` or `"ncbi"` (see [Taxonomic sources](sources.qmd)); or the `source` given to `taxo_from_lineages()` (default `"user-supplied"`) |
+| `name` | string | `"The Taxonomicon"` for live retrievals from the default source; since 1.1.0, the name of the Open Tree Taxonomy (including its version) or `"NCBI Taxonomy"` for resolutions made with `source = "ott"` or `"ncbi"`; since 1.2.0, the names of the other sources, with the GBIF backbone date or the Catalogue of Life release (see [Taxonomic sources](sources.qmd)); or the `source` given to `taxo_from_lineages()` (default `"user-supplied"`) |
 | `url` | string or null | Source URL, `null` for user-supplied lineages |
 | `retrieved_at` | string or null | Retrieval time |
 

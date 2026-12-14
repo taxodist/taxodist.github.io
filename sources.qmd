@@ -1,38 +1,100 @@
 ---
 title: "Taxonomic Sources"
-subtitle: "Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification."
-description: "Retrieving lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, and measuring how much an analysis depends on the classification."
+subtitle: "Retrieving lineages from thirteen classifications, from The Taxonomicon to GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata, and measuring how much an analysis depends on the classification."
+description: "Retrieving lineages from thirteen classifications (The Taxonomicon, Open Tree, NCBI, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB, GTDB, IRMNG, BOLD, Wikidata), reaching more checklists through ChecklistBank, cleaning and fuzzy-matching dirty names, and measuring how much an analysis depends on the classification."
 ---
 
-A taxonomic distance is a property of the classification it is computed from. Since version 1.1.0, `taxodist` can retrieve lineages from three classifications, and `compare_sources()` measures how much the distances among a set of taxa change from one classification to another.
+A taxonomic distance is a property of the classification it is computed from. Since version 1.1.0, `taxodist` can retrieve lineages from other classifications than The Taxonomicon, and `compare_sources()` measures how much the distances among a set of taxa change from one classification to another. Version 1.1.0 supports three sources; version 1.2.0 supports thirteen, and reaches many more checklists through the Catalogue of Life source (see [More checklists through ChecklistBank](#more-checklists-through-checklistbank)).
 
-::: {.callout-note title="Code on this page"}
-Chunks that need the internet are shown without output. The only executed chunk is `taxo_sources()`, which works offline.
+::: {.callout-note title="Version 1.2.0"}
+`gbif`, `col`, `worms`, `itis`, `inat`, `pbdb`, `gtdb`, `irmng`, `bold`, and `wikidata` are new in version 1.2.0; `taxodist 1.1.0` knows `taxonomicon`, `ott`, and `ncbi` only. The same holds for `taxo_checklists()`, the short checklist names, `taxo_clean_names()`, the `clean` and `fuzzy` arguments of `taxo_resolve()`, and the offline NCBI taxdump.
 :::
 
-## The three sources
+::: {.callout-note title="Code on this page"}
+Chunks that need the internet are shown without output. `taxo_sources()` works offline; its output is not shown here because it depends on the installed version.
+:::
+
+## The thirteen sources
 
 ```{r}
+#| eval: false
 library(taxodist)
 
 taxo_sources()[, c("id", "name", "id_prefix")]
 ```
 
-| `source` | Classification | Identifiers | Root of every lineage | Retrieved from |
-|---|---|---|---|---|
-| `"taxonomicon"` (default) | [The Taxonomicon](http://taxonomicon.taxonomy.nl) (Brands 1989 onwards), based on *Systema Naturae 2000* | numeric, without prefix (`"50841"`) | `"Biota"` | its web pages |
-| `"ott"` | [Open Tree of Life reference taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version) (Rees and Cranston 2017) | `"ott:770309"` | `"life"` | the Open Tree of Life API |
-| `"ncbi"` | [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (Schoch et al. 2020) | `"ncbi:9606"` | `"cellular organisms"` | the NCBI E-utilities |
+| `source` | Classification | Identifiers | Root of every lineage | Retrieved from | Since |
+|---|---|---|---|---|---|
+| `"taxonomicon"` (default) | [The Taxonomicon](http://taxonomicon.taxonomy.nl) (Brands 1989 onwards), based on *Systema Naturae 2000* | numeric, without prefix (`"50841"`) | `"Biota"` | its web pages | 0.1.0 |
+| `"ott"` | [Open Tree of Life reference taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version) (Rees and Cranston 2017) | `"ott:770309"` | `"life"` | the Open Tree of Life API | 1.1.0 |
+| `"ncbi"` | [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (Schoch et al. 2020) | `"ncbi:9606"` | `"cellular organisms"` | the NCBI E-utilities | 1.1.0 |
+| `"gbif"` | [GBIF Backbone Taxonomy](https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c) (GBIF Secretariat 2023) | `"gbif:5219404"` | `"Biota"` (synthetic) | the GBIF API | 1.2.0 |
+| `"col"` | [Catalogue of Life](https://www.catalogueoflife.org) (Banki et al.) | `"col:4CGXP"` (alphanumeric) | `"Biota"` (synthetic) | the ChecklistBank API | 1.2.0 |
+| `"worms"` | [World Register of Marine Species](https://www.marinespecies.org) (WoRMS Editorial Board) | `"worms:137094"` | `"Biota"` | the WoRMS REST API | 1.2.0 |
+| `"itis"` | [Integrated Taxonomic Information System](https://www.itis.gov) | `"itis:180092"` | `"Biota"` (synthetic) | the ITIS Solr service | 1.2.0 |
+| `"inat"` | [iNaturalist taxonomy](https://www.inaturalist.org/taxa) | `"inat:43584"` | `"Biota"` (synthetic) | the iNaturalist API | 1.2.0 |
+| `"pbdb"` | [Paleobiology Database](https://paleobiodb.org) | `"pbdb:38613"` | `"Biota"` (synthetic; replaces PBDB's own `"Life"`) | the PBDB data service | 1.2.0 |
+| `"gtdb"` | [Genome Taxonomy Database](https://gtdb.ecogenomic.org) (Parks et al. 2022) | `"gtdb:g__Escherichia"` (rank-prefixed name; always prefixed) | `"Biota"` (synthetic) | the GTDB API | 1.2.0 |
+| `"irmng"` | [Interim Register of Marine and Nonmarine Genera](https://www.irmng.org) (Rees) | `"irmng:1206683"` | `"Biota"` | the IRMNG REST API | 1.2.0 |
+| `"bold"` | [Barcode of Life Data System](https://boldsystems.org) (Ratnasingham and Hebert 2007) | `"bold:4523"` | `"Biota"` (synthetic) | the BOLD v4 taxonomy API | 1.2.0 |
+| `"wikidata"` | [Wikidata](https://www.wikidata.org) taxon items | `"wikidata:Q35255"` (always prefixed) | `"Biota"` (synthetic) | the Wikidata Query Service | 1.2.0 |
 
 - **The Taxonomicon** is a single curated classification with very deep lineages, many unranked clades, and extensive fossil coverage. It remains the default, and every name-based function (`get_lineage()`, `taxo_distance()`, `distance_matrix()` on names, and so on) looks names up there.
 - **The Open Tree Taxonomy** synthesizes NCBI, GBIF, WoRMS, IRMNG, and other taxonomies.
 - **The NCBI Taxonomy** covers organisms with sequence data.
+- **The GBIF Backbone Taxonomy** is the taxonomy behind GBIF occurrence data. Names are matched exactly (case-insensitively), and synonyms resolve to their accepted taxon. GBIF has no root above the kingdoms, so lineages start at a synthetic `"Biota"` node. The backbone publication date is recorded in the resolution and its bundles.
+- **The Catalogue of Life** is the consolidated global species checklist, retrieved through the ChecklistBank API. Its identifiers are alphanumeric and must keep their `"col:"` prefix (otherwise the input is read as a name). Lineages start at a synthetic `"Biota"` node, and the release is recorded in the resolution and its bundles (see [Pinning a Catalogue of Life release](#pinning-a-catalogue-of-life-release)).
+- **WoRMS** covers marine and many non-marine taxa, with an authoritative classification rooted at `"Biota"`. Synonyms resolve to their accepted taxon.
+- **ITIS** is the authoritative classification of the United States government and is strong for North American taxa. It is queried through its Solr service, which matches whole names, so only exact matches of the scientific name are considered (the ITIS web service matches by prefix and answers megabytes for a genus). Synonyms resolve to their accepted taxon, and lineages start at a synthetic `"Biota"` node above the kingdoms.
+- **iNaturalist** is the classification used by the iNaturalist community. Its API is meant for light use: requests are spaced by at least one second, as iNaturalist asks. Inactive taxa resolve to the taxa that replaced them. Its licence for taxonomy data is not stated; see the iNaturalist terms of use before reusing it. The taxonomy changes continually, so record the retrieval date.
+- **The Paleobiology Database** has extensive coverage of fossil and extinct taxa. Its classification keeps unranked clades, synonyms resolve to their accepted taxon, and its own root, `"Life"`, is replaced by the synthetic `"Biota"` node.
+
+- **GTDB**, the Genome Taxonomy Database, is the phylogenomic classification of Bacteria and Archaea; eukaryotes are not in it. Its own search is by substring and incomplete, so each name is looked up directly as a genus, family, order, class, phylum, or domain (a name with a space is looked up as a species), with the first letter in upper case. GTDB's own suffixes are part of the name (`Escherichia coli_E`). Identifiers are the GTDB names with their rank prefix (`"gtdb:g__Escherichia"`) and must keep the `"gtdb:"` prefix, otherwise the input is read as a name.
+- **IRMNG**, the Interim Register of Marine and Nonmarine Genera, catalogues genera (and many species) of living and extinct, marine and non-marine organisms, which makes it the broadest source for genera of fossil and non-marine groups. It runs on the same platform as WoRMS (the two share one implementation), and synonyms resolve to their accepted taxon.
+- **BOLD**, the Barcode of Life Data System, holds the taxa with DNA barcodes. It is read from its v4 taxonomy API, which classifies from the phylum down: the division of the taxon (`"Animalia"`, `"Plantae"`, `"Fungi"`, and so on) is added above it, without a rank, below a synthetic `"Biota"` node. BOLD plans to replace this service with a new portal, so it may be withdrawn.
+- **Wikidata** is the free knowledge base whose taxon items (scientific name, parent taxon, and rank) form a very deep classification with many unranked clades. It is read with the Wikidata Query Service, with requests spaced by at least one second. Names are matched exactly (the genus is capitalised); items without a parent taxon, mostly synonyms, are not candidates, and where a taxon has several parents the one with the lowest item number is followed. Identifiers are item numbers (`"wikidata:Q35255"`) and must keep their prefix.
+
+Unranked nodes (`"unranked"`) of the new sources have no rank in the resolution.
 
 `taxo_sources()` also returns the URL, licence, and preferred citation of every source. Cite the source your lineages come from (see [About](about.qmd#citation)).
 
+### Licences
+
+| `source` | Licence, as reported by `taxo_sources()` |
+|---|---|
+| `"taxonomicon"` | All rights reserved; cite the source |
+| `"ott"` | CC0 (Open Tree of Life); underlying sources keep their terms |
+| `"ncbi"` | Public domain (US government work) |
+| `"gbif"` | CC BY 4.0 |
+| `"col"` | CC BY 4.0 |
+| `"worms"` | CC BY 4.0 |
+| `"itis"` | Public domain (US government work) |
+| `"inat"` | Not stated: see the iNaturalist Terms of Use; the API is meant for light use |
+| `"pbdb"` | CC BY 4.0 |
+| `"gtdb"` | CC BY-SA 4.0 |
+| `"irmng"` | CC BY 4.0 |
+| `"bold"` | See the BOLD data use policy; cite the database and the date of retrieval |
+| `"wikidata"` | CC0 |
+
+The licence column is a summary for orientation, not legal advice. Check the terms of the source before redistributing data derived from it.
+
+### Which source for which question?
+
+- Fossil and extinct taxa: `"taxonomicon"` or `"pbdb"`.
+- Marine organisms: `"worms"`.
+- Taxa with sequence data: `"ncbi"`.
+- Occurrence data from GBIF: `"gbif"`, whose classification is the one used there.
+- North American taxa: `"itis"`.
+- Bacteria and Archaea, with a genome-based classification: `"gtdb"`.
+- Genera of fossil and non-marine groups: `"irmng"`.
+- Taxa with DNA barcodes: `"bold"`.
+- Specific groups (plants, fungi, birds, mammals, spiders, and so on): a ChecklistBank checklist through `"col"` (see below).
+
+These are starting points, not recommendations; the coverage and the depth of lineages differ by group, and `compare_sources()` shows how much the choice matters for your taxa.
+
 ## Choosing a source
 
-The other sources are selected with the `source` argument of `taxo_resolve()` and `taxo_bundle()`:
+The other sources are selected with the `source` argument of `taxo_resolve()` and `taxo_bundle()`; the examples use `"ott"` and `"ncbi"`, and any of the identifiers in the table above works the same way (since 1.2.0 for the ten newer ones):
 
 ::: {.panel-tabset group="language"}
 
@@ -92,7 +154,131 @@ A resolution from any source works with every function that accepts a resolution
 
 ### Identifiers
 
-Identifiers stored in resolutions and bundles carry a source prefix: `"ott:770309"` for an Open Tree Taxonomy identifier and `"ncbi:9606"` for an NCBI identifier. Taxonomicon identifiers have no prefix. When `source` is set, an identifier can be passed with or without its prefix (`taxo_resolve("9606", source = "ncbi")` and `taxo_resolve("ncbi:9606", source = "ncbi")` are equivalent). Identifiers are specific to one source.
+Identifiers stored in resolutions and bundles carry a source prefix: `"ott:770309"` for an Open Tree Taxonomy identifier, `"ncbi:9606"` for an NCBI identifier, and, since 1.2.0, `"gbif:"`, `"col:"`, `"worms:"`, `"itis:"`, `"inat:"`, `"pbdb:"`, `"gtdb:"`, `"irmng:"`, `"bold:"`, and `"wikidata:"`. Taxonomicon identifiers have no prefix. When `source` is set, an identifier can be passed with or without its prefix (`taxo_resolve("9606", source = "ncbi")` and `taxo_resolve("ncbi:9606", source = "ncbi")` are equivalent). The exceptions are the Catalogue of Life, whose identifiers are alphanumeric and must keep `"col:"`, GTDB (`"gtdb:"`), and Wikidata (`"wikidata:"`); otherwise the input is read as a name. Identifiers are specific to one source.
+
+### Pinning a Catalogue of Life release
+
+The Catalogue of Life is published in releases. The resolution records the release it used, and bundles copy it, so the lineages can be traced to a release. To pin a release instead of using the default one, set the option or environment variable below (the key must be alphanumeric):
+
+| | R | Python | Julia |
+|---|---|---|---|
+| Release key | `options(taxodist.col_dataset = "...")` or `TAXODIST_COL_DATASET` | `taxodist.sources.COL_DATASET` or `TAXODIST_COL_DATASET` | `Taxodist.COL_DATASET[]` or `TAXODIST_COL_DATASET` |
+
+The environment variable is checked first, then the option or module setting, then the default, `"3LR"`. The R documentation gives `"317052"` as an example of a release key.
+
+## More checklists through ChecklistBank {#more-checklists-through-checklistbank}
+
+`source = "col"` is not limited to the Catalogue of Life. [ChecklistBank](https://www.checklistbank.org), which serves it, holds hundreds of other taxonomic checklists, and any of them can be a taxonomic source: set the release key to the key of the checklist you want and resolve names as usual. `taxo_checklists()` finds checklists by search text in their title and description (or lists the largest ones when called without a query) and returns their `key`, `title`, `alias`, `version`, `issued`, `size` (number of names), `type`, `license`, and `doi`. It needs the internet.
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```r
+taxo_checklists("fungorum")          # search ChecklistBank
+taxo_checklists(limit = 50)          # or list the largest checklists
+
+# Resolve names in the World Flora Online Plant List
+options(taxodist.col_dataset = "wfo")   # or Sys.setenv(TAXODIST_COL_DATASET = "wfo")
+taxo_resolve("Quercus robur", source = "col")
+options(taxodist.col_dataset = NULL)
+```
+
+### Python
+
+```python
+import taxodist as td
+import taxodist.sources
+
+td.taxo_checklists("fungorum")
+
+taxodist.sources.COL_DATASET = "wfo"    # or TAXODIST_COL_DATASET=wfo
+td.taxo_resolve(["Quercus robur"], source="col")
+```
+
+### Julia
+
+```julia
+using Taxodist
+
+taxo_checklists("fungorum")
+
+Taxodist.COL_DATASET[] = "wfo"          # or ENV["TAXODIST_COL_DATASET"] = "wfo"
+taxo_resolve(["Quercus robur"]; source="col")
+```
+
+:::
+
+Instead of the key, the setting accepts a short name (case-insensitive) for 22 well-known checklists:
+
+| Short name | Checklist | ChecklistBank key |
+|---|---|---|
+| `"wfo"` | World Flora Online Plant List | 2004 |
+| `"fungorum"` | Species Fungorum Plus | 2073 |
+| `"lpsn"` | List of Prokaryotic names with Standing in Nomenclature (LPSN) | 2015 |
+| `"unite"` | UNITE (DNA-based fungal species; CC BY) | 30477 |
+| `"algaebase"` | AlgaeBase (2021 release; CC BY-NC) | 304756 |
+| `"ioc"` | IOC World Bird List | 2036 |
+| `"clements"` | eBird/Clements checklist of birds | 2013 |
+| `"mdd"` | Mammal Diversity Database | 9802 |
+| `"reptiles"` | The Reptile Database | 1008 |
+| `"fishbase"` | FishBase | 1010 |
+| `"eschmeyer"` | Eschmeyer's Catalog of Fishes | 316854 |
+| `"ictv"` | ICTV virus master species list | 1014 |
+| `"osf"` | Orthoptera Species File | 1021 |
+| `"nemys"` | Nemys (nematodes) | 2302 |
+| `"spiders"` | World Spider Catalog | 56185 |
+| `"ants"` | AntCat | 54937 |
+| `"odonata"` | Global Species Database of Odonata | 1020 |
+| `"collembola"` | Collembola (Janssens) | 316842 |
+| `"forams"` | World Foraminifera Database | 1157 |
+| `"ostracoda"` | World Ostracoda Database | 1175 |
+| `"plecoptera"` | Plecoptera Species File | 1065 |
+| `"mollusca"` | MolluscaBase | 1130 |
+
+::: {.callout-warning title="Keys are ChecklistBank's, and checklists change"}
+The keys and the short names point to datasets of ChecklistBank, not to `taxodist`. Checklists are revised, re-published, or replaced, and a key can start answering with another version or stop answering, so check a checklist with `taxo_checklists()` before relying on it and record the version. The resolution records the title and version (or DOI) of the checklist it used, and bundles copy it. Lineages are those of the chosen checklist, and, like the Catalogue of Life, they start at a synthetic `"Biota"` node, so distances differ between checklists and are comparable only within one. Check the licence of each checklist (`license` in the result of `taxo_checklists()`) before redistributing derived data.
+:::
+
+## Offline NCBI taxdump {#offline-ncbi-taxdump}
+
+For large sets of taxa, or without network, `source = "ncbi"` can be answered from an [NCBI taxdump](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/) instead of the E-utilities: either a directory with `nodes.dmp`, `names.dmp`, and `merged.dmp`, or the archive `taxdump.tar.gz` or `taxdump.zip`. Names, lineages (starting at `"cellular organisms"`), ranks, and merged identifiers reproduce the online results, there is no rate limit, and the source name in the resolution records the date of the dump. The complete dump is read once per session (about ten seconds in R, 13 to 18 in Python, and 6 to 7 in Julia on the machine used for development); names are then looked up by binary search.
+
+| | R | Python | Julia |
+|---|---|---|---|
+| Taxdump location | `options(taxodist.ncbi_taxdump = "...")` or `TAXODIST_NCBI_TAXDUMP` | `taxodist.sources.NCBI_TAXDUMP` or `TAXODIST_NCBI_TAXDUMP` | `Taxodist.NCBI_TAXDUMP[]` or `TAXODIST_NCBI_TAXDUMP` |
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```r
+options(taxodist.ncbi_taxdump = "/data/taxdump")   # directory, taxdump.tar.gz or taxdump.zip
+taxo_resolve(c("Homo sapiens", "Quercus"), source = "ncbi")
+```
+
+### Python
+
+```python
+import taxodist as td
+import taxodist.sources
+
+taxodist.sources.NCBI_TAXDUMP = "/data/taxdump"
+td.taxo_resolve(["Homo sapiens", "Quercus"], source="ncbi")
+```
+
+### Julia
+
+```julia
+using Taxodist
+
+Taxodist.NCBI_TAXDUMP[] = "/data/taxdump"
+taxo_resolve(["Homo sapiens", "Quercus"]; source="ncbi")
+```
+
+:::
+
+An offline taxdump also lets `fuzzy` match misspelled names by itself (see [Dirty names and misspellings](#dirty-names)).
 
 ### Ranks and provenance
 
@@ -100,7 +286,7 @@ Ranks are recorded in the same form as for The Taxonomicon (the `ranks` column o
 
 ### Clade names and `within`
 
-Clade names differ between classifications, which matters for the `within` argument: animals are `"Animalia"` in The Taxonomicon but `"Metazoa"` in the Open Tree and NCBI taxonomies.
+Clade names differ between classifications, which matters for the `within` argument: animals are `"Animalia"` in The Taxonomicon, GBIF, the Catalogue of Life, and WoRMS, and in ITIS, iNaturalist, and the Paleobiology Database as well, but `"Metazoa"` in the Open Tree and NCBI taxonomies only. Only scientific names are matched, except in NCBI, which also matches common names.
 
 ::: {.panel-tabset group="language"}
 
@@ -131,7 +317,7 @@ taxo_resolve(["Nereis"]; within="Metazoa", source="ncbi")    # NCBI Taxonomy
 
 ## Request limits and the NCBI API key
 
-Requests to each source are spaced independently, by at least the minimum interval (0.25 s by default; see [Settings](reference.qmd#settings)). The NCBI E-utilities allow three requests per second without an API key and ten with one, so NCBI requests are spaced by at least 0.4 s, or 0.12 s with a key. Refused requests (HTTP 429) are retried after a pause.
+Requests to each source are spaced independently, by at least the minimum interval (0.25 s by default; see [Settings](reference.qmd#settings)). The NCBI E-utilities allow three requests per second without an API key and ten with one, so NCBI requests are spaced by at least 0.4 s, or 0.12 s with a key. Refused requests (HTTP 429) are retried after a pause. iNaturalist asks for light use, so `"inat"` requests are spaced by at least one second, and large lists of names are correspondingly slow.
 
 An [NCBI API key](https://www.ncbi.nlm.nih.gov/books/NBK25497/) is free with an NCBI account. Set it in the `NCBI_API_KEY` environment variable, which the three implementations read, or in the session:
 
@@ -228,6 +414,102 @@ A name can match several taxa. Since version 1.1.0, a candidate nested in anothe
 
 True homonyms, such as *Drosophila* (a fly and a fungus in the NCBI Taxonomy) or *Nereis* (a polychaete and a butterfly in The Taxonomicon), remain `"ambiguous"`. Restrict them with `within` or pass an identifier.
 
+## Dirty names and misspellings {#dirty-names}
+
+Names in real data rarely arrive ready for a taxonomic database: authorship (`Quercus robur L.`), years (`Panthera leo (Linnaeus, 1758)`), open nomenclature (`Carex sp.`, `Rana cf. temporaria`), rank markers (`Salix alba var. vitellina`), hybrid signs, underscores (`Homo_sapiens`), wrong capitalisation, and typos. Three tools cover this, all new in version 1.2.0.
+
+### Cleaning names
+
+`taxo_clean_names()` works offline, in plain text, and does not check that a name exists. It reduces each name to the part the sources can resolve and says what it changed. The `level` argument sets what is kept: `"species"` (default) is the genus and the specific epithet, `"genus"` only the genus, and `"infraspecific"` also keeps a subspecies, variety, or form (without the rank marker). Names in open nomenclature (`sp.`, `spp.`, `indet.`) and names with only a genus are reduced to the genus; qualifiers (`cf.`, `aff.`, `nr.`, `?`) are dropped and the name is kept; a hybrid sign is dropped; anything after the epithets that is not an epithet (an author, a year, a parenthesised subgenus) is dropped. The result is a data frame with one row per name and the columns `input`, `name` (the clean name), `rank` (`"genus"`, `"species"`, `"infraspecific"`, or missing), `changed`, and `note` (what was done).
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```r
+taxo_clean_names(c(
+  "Panthera leo (Linnaeus, 1758)", "Quercus robur L.", "Carex sp.",
+  "Rana cf. temporaria", "homo_sapiens", "Salix alba var. vitellina"
+))
+taxo_clean_names("Salix alba var. vitellina", level = "infraspecific")
+```
+
+### Python
+
+```python
+import taxodist as td
+
+td.taxo_clean_names([
+    "Panthera leo (Linnaeus, 1758)", "Quercus robur L.", "Carex sp.",
+    "Rana cf. temporaria", "homo_sapiens", "Salix alba var. vitellina",
+])
+td.taxo_clean_names(["Salix alba var. vitellina"], level="infraspecific")
+```
+
+### Julia
+
+```julia
+using Taxodist
+
+taxo_clean_names(["Panthera leo (Linnaeus, 1758)", "Carex sp.", "homo_sapiens"])
+taxo_clean_names("Salix alba var. vitellina"; level="infraspecific")
+```
+
+:::
+
+With `clean = TRUE` (`clean=True` in Python, `clean=true` in Julia), `taxo_resolve()` does this before the lookup: the cleaned names are searched, identifiers are not touched, a name that cannot be cleaned is searched as written, and the result keeps the original inputs as labels. The table of changes is the `cleaning` attribute of the result in R (`resolution.cleaning` in Python and Julia).
+
+### Misspelled names
+
+With `fuzzy = TRUE` (`fuzzy=True` in Python, `fuzzy=true` in Julia), names that the source does not know are matched approximately, so that `Homo sapiem` resolves. It is available for every source but The Taxonomicon:
+
+- `"ott"`, `"gbif"`, `"worms"`, and `"irmng"` match approximately through their own services.
+- For every other source, the GBIF Backbone proposes the corrected name (so GBIF must be reachable), and the source then looks that name up exactly.
+- With an [offline NCBI taxdump](#offline-ncbi-taxdump), `source = "ncbi"` matches approximately by itself, among the names that start with the same letter. The first use builds an index of the names (about 11 s and 260 MB for the full dump in R); later ones take under a second.
+
+A match is accepted only within `max_distance` edits (insertions, deletions, and substitutions, ignoring case; default 2) of the name, which keeps out the higher taxa and unrelated names that the services also answer with. Every approximate match is listed in the `fuzzy` attribute of the result in R (`res.fuzzy` in Python and Julia) with the columns `input`, `matched`, and `distance`; every other name is matched exactly, as without `fuzzy`. Review the listed matches: a close spelling can be a different organism.
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```r
+res <- taxo_resolve(c("Homo sapiem", "Panthera leoo"), source = "gbif",
+                    clean = TRUE, fuzzy = TRUE, max_distance = 2)
+attr(res, "fuzzy")      # input, matched, distance
+attr(res, "cleaning")   # what clean = TRUE changed
+```
+
+### Python
+
+```python
+res = td.taxo_resolve(["Homo sapiem", "Delphinus delfis"], source="gbif",
+                      clean=True, fuzzy=True, max_distance=2)
+res.fuzzy      # input, matched, distance
+res.cleaning   # what clean=True changed
+```
+
+### Julia
+
+```julia
+res = taxo_resolve(["Homo sapiem", "Quercus roburr"]; source="gbif",
+                   clean=true, fuzzy=true, max_distance=2)
+res.fuzzy      # input, matched, distance (nothing when fuzzy=false)
+res.cleaning   # nothing when clean=false
+```
+
+:::
+
+In `"worms"` and `"irmng"`, the distance is measured against the name that was matched (a synonym), not only against the accepted name, so a misspelled synonym is not lost; among approximate matches only the closest are kept, and a name that exists but lies outside `within` is not retried as a misspelling.
+
+## Reading the diagnostics
+
+Malformed or unexpected answers from a source (a wrong type, or a missing name or parent) count as a failed request: the taxon gets the status `"retrieval_error"` and no error is raised. All diagnostic messages are written to standard error, so printed results can be redirected cleanly. The three implementations share fixtures of recorded responses that check this behaviour.
+
+::: {.callout-note title="Opt-in live tests (for contributors)"}
+The default test runs of the three packages are offline: requests are answered from recorded fixtures. Live integration tests ask every source for a few well-known taxa and check the structure of the answers; they need network access and run only when the environment variable `TAXODIST_LIVE_TESTS=1` is set (R: `tests/testthat/test-live.R`; Python: `TAXODIST_LIVE_TESTS=1 pytest tests/test_live.py`; Julia: `ENV["TAXODIST_LIVE_TESTS"] = "1"` before `Pkg.test()`). In Python and Julia, `TAXODIST_LIVE_SOURCES` (for example `gbif,worms`) restricts them to some sources. They are never part of the default run.
+:::
+
 ## References
 
 Brands, S.J. (1989 onwards). *Systema Naturae 2000*. Amsterdam, The Netherlands. Retrieved from The Taxonomicon, <http://taxonomicon.taxonomy.nl>.
@@ -235,3 +517,23 @@ Brands, S.J. (1989 onwards). *Systema Naturae 2000*. Amsterdam, The Netherlands.
 Rees, J.A. & Cranston, K. (2017). Automated assembly of a reference taxonomy for phylogenetic data synthesis. *Biodiversity Data Journal* 5, e12581. <https://doi.org/10.3897/BDJ.5.e12581>
 
 Schoch, C.L. et al. (2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. *Database* 2020, baaa062. <https://doi.org/10.1093/database/baaa062>
+
+GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset. <https://doi.org/10.15468/39omei>
+
+Banki, O. et al. Catalogue of Life. Catalogue of Life Foundation, Amsterdam, Netherlands. <https://www.catalogueoflife.org> (cite the release DOI recorded in the resolution).
+
+WoRMS Editorial Board. World Register of Marine Species. <https://www.marinespecies.org>, <https://doi.org/10.14284/170>
+
+Integrated Taxonomic Information System (ITIS). <https://www.itis.gov>, <https://doi.org/10.5066/F7KH0KBK>
+
+iNaturalist. Taxonomy. <https://www.inaturalist.org/taxa> (cite the date of retrieval; the taxonomy changes continually).
+
+The Paleobiology Database. <https://paleobiodb.org> (cite the date of retrieval and the contributors of the data used).
+
+Parks, D.H. et al. (2022). GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy. *Nucleic Acids Research* 50, D785-D794. <https://doi.org/10.1093/nar/gkab776>
+
+Rees, T. (ed.) Interim Register of Marine and Nonmarine Genera (IRMNG). <https://www.irmng.org>, <https://doi.org/10.14284/350>
+
+Ratnasingham, S. & Hebert, P.D.N. (2007). BOLD: The Barcode of Life Data System. *Molecular Ecology Notes* 7, 355-364 (cite the date of retrieval).
+
+Wikidata contributors. Wikidata. <https://www.wikidata.org> (cite the date of retrieval; the data change continually).

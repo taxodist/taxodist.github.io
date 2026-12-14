@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, with taxonomic distinctness, dissimilarity, and community analyses.">
+<meta name="description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, or ten further sources, with taxonomic distinctness, dissimilarity, and community analyses.">
 
 <title>taxodist: taxonomic hierarchy distances in R, Python, and Julia – taxodist</title>
 <style>
@@ -147,14 +147,14 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="taxodist: taxonomic hierarchy distances in R, Python, and Julia">
-<meta property="og:description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, with taxonomic distinctness, dissimilarity, and community analyses.">
+<meta property="og:description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, or ten further sources, with taxonomic distinctness, dissimilarity, and community analyses.">
 <meta property="og:image" content="https://taxodist.github.io/images/taxodist_sepia.png">
 <meta property="og:site_name" content="taxodist">
 <meta property="og:image:alt" content="taxodist logo">
 <meta property="og:image:height" content="1640">
 <meta property="og:image:width" content="1417">
 <meta name="twitter:title" content="taxodist: taxonomic hierarchy distances in R, Python, and Julia">
-<meta name="twitter:description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, with taxonomic distinctness, dissimilarity, and community analyses.">
+<meta name="twitter:description" content="Open-source R, Python, and Julia packages that compute distances between taxa from the depth of their most recent common ancestor in The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, or ten further sources, with taxonomic distinctness, dissimilarity, and community analyses.">
 <meta name="twitter:image" content="https://taxodist.github.io/images/taxodist_sepia.png">
 <meta name="twitter:image:alt" content="taxodist logo">
 <meta name="twitter:image-height" content="1640">
@@ -457,12 +457,12 @@ window.Quarto = {
 <section id="taxodist" class="level1">
 <h1>taxodist</h1>
 <p><strong>Taxonomic hierarchy distances and lineage analysis in R, Python, and Julia</strong></p>
-<p><code>taxodist</code> retrieves ordered taxonomic lineages and the ranks of their nodes from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy, documents name-resolution decisions, and computes distances from the depth of the most recent common ancestor in the continuous shared lineage prefix. Path-length, Wu–Palmer, and rank-based distances and the taxonomic distinctness indices of Clarke and Warwick are also available.</p>
+<p><code>taxodist</code> retrieves ordered taxonomic lineages and the ranks of their nodes from The Taxonomicon, the Open Tree Taxonomy, the NCBI Taxonomy, GBIF, the Catalogue of Life and other ChecklistBank checklists, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, or Wikidata, documents name-resolution decisions, and computes distances from the depth of the most recent common ancestor in the continuous shared lineage prefix. Path-length, Wu–Palmer, and rank-based distances and the taxonomic distinctness indices of Clarke and Warwick are also available.</p>
 <p><a href="./getting-started.html">Introduction and usage</a> · <a href="./methodology.html">Methodology</a> · <a href="./reference.html">Function reference</a> · <a href="./app.html">Web application</a></p>
 </section>
 </div>
 <div class="release-meta">
-<p><strong>Current coordinated release: 1.1.0</strong> (R, Python, and Julia) — taxonomic sources and community analyses</p>
+<p><strong>Current coordinated release: 1.2.0</strong> (R, Python, and Julia) — thirteen taxonomic sources, dirty and misspelled names, and faster matrices.</p>
 <p><a href="https://cran.r-project.org/package=taxodist"><img src="https://img.shields.io/cran/v/taxodist?color=2f855a.png" class="img-fluid" alt="CRAN status"></a> <a href="https://pypi.org/project/taxodist"><img src="https://img.shields.io/pypi/v/taxodist?color=2f855a.png" class="img-fluid" alt="PyPI version"></a> <a href="https://platform.juliahub.com/ui/Packages/General/Taxodist/"><img src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Frodrigosqrt3%2FTaxodist.jl%2Fmain%2FProject.toml&amp;query=%24.version&amp;prefix=v&amp;label=julia&amp;color=2f855a" class="img-fluid" alt="Julia version"></a></p>
 </div>
 <section id="what-does-taxodist-measure" class="level2">
@@ -490,6 +490,19 @@ d(A,B)=
 </div>
 </div>
 <p><a href="./methodology.html">Detailed definition and assumptions</a></p>
+</section>
+<section id="version-1.2.0" class="level2">
+<h2 class="anchored" data-anchor-id="version-1.2.0">Version 1.2.0</h2>
+<p>Version 1.2.0, for R, Python, and Julia, adds ten taxonomic sources and tools for dirty and misspelled names. The distance metrics and the bundle format are unchanged. The three packages add:</p>
+<ul>
+<li><strong>Ten more taxonomic sources.</strong> GBIF (<code>"gbif"</code>), the Catalogue of Life (<code>"col"</code>, with a pinnable release), WoRMS (<code>"worms"</code>), ITIS (<code>"itis"</code>), iNaturalist (<code>"inat"</code>), the Paleobiology Database (<code>"pbdb"</code>), GTDB (<code>"gtdb"</code>), IRMNG (<code>"irmng"</code>), BOLD (<code>"bold"</code>), and Wikidata (<code>"wikidata"</code>), for thirteen sources in total. <a href="./sources.html">Taxonomic sources</a></li>
+<li><strong>More checklists through ChecklistBank.</strong> <code>taxo_checklists()</code> finds the other checklists served by ChecklistBank, and any of them (or one of 22 short names such as <code>"wfo"</code>, <code>"fungorum"</code>, <code>"lpsn"</code>, <code>"ioc"</code>, <code>"mdd"</code>, <code>"spiders"</code>, or <code>"mollusca"</code>) can be set as the Catalogue of Life release to resolve names in it. <a href="./sources.html#more-checklists-through-checklistbank">More checklists</a></li>
+<li><strong>Dirty names and misspellings.</strong> <code>taxo_clean_names()</code> reduces names with authorship, <code>sp.</code>, <code>cf.</code>, or underscores to a name the sources can resolve, and <code>taxo_resolve()</code> gains <code>clean</code>, <code>fuzzy</code>, and <code>max_distance</code> to clean names and match misspelled ones. <a href="./sources.html#dirty-names">Dirty names</a></li>
+<li><strong>Offline NCBI taxdump.</strong> <code>source = "ncbi"</code> can be answered from a local NCBI taxdump, with no network and no rate limit. <a href="./sources.html#offline-ncbi-taxdump">Offline taxdump</a></li>
+<li><strong>Faster matrices.</strong> R computes pairwise distances in a compiled C kernel, faster than <code>vegan::taxa2dist()</code> at every size for the matrix step (about 117 ms against 3 s for 4000 taxa). Python has an optional C accelerator (about 5 times faster for 1000 taxa or more, with a NumPy fallback), and Julia fills the matrix about twice as fast.</li>
+<li><strong>Fewer dependencies.</strong> R imports only cli, curl, jsonlite, and xml2; Python no longer needs BeautifulSoup, and SciPy is optional; Julia no longer depends on Clustering.jl (a package extension supports it).</li>
+</ul>
+<p>See the <a href="./news.html">changelog</a> for details.</p>
 </section>
 <section id="version-1.1.0" class="level2">
 <h2 class="anchored" data-anchor-id="version-1.1.0">Version 1.1.0</h2>
@@ -605,25 +618,29 @@ d(A,B)=
 </tr>
 <tr class="odd">
 <td>Choose and compare classifications</td>
-<td><code>taxo_resolve(source = ...)</code>, <code>taxo_sources()</code>, <code>compare_sources()</code></td>
+<td><code>taxo_resolve(source = ...)</code>, <code>taxo_sources()</code>, <code>compare_sources()</code>, <code>taxo_checklists()</code></td>
 </tr>
 <tr class="even">
+<td>Clean and match field names</td>
+<td><code>taxo_clean_names()</code>, <code>taxo_resolve(clean = , fuzzy = )</code></td>
+</tr>
+<tr class="odd">
 <td>Represent the hierarchy as a tree</td>
 <td><code>taxo_tree()</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Test membership</td>
 <td><code>is_member()</code>, <code>filter_clade()</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Analyze and visualize</td>
 <td><code>taxo_cluster()</code>, <code>taxo_ordinate()</code>, <code>taxo_heatmap()</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Preserve and compare analyses</td>
 <td><code>taxo_bundle()</code>, <code>write_taxodist_bundle()</code>, <code>read_taxodist_bundle()</code>, <code>compare_bundles()</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Work reproducibly offline</td>
 <td><code>taxo_from_lineages()</code>; bundled reference data via <code>data(taxobase)</code> in R and <code>load_taxobase()</code> in Python and Julia</td>
 </tr>
@@ -666,7 +683,7 @@ d(A,B)=
 </section>
 <section id="data-source-and-citation" class="level2">
 <h2 class="anchored" data-anchor-id="data-source-and-citation">Data source and citation</h2>
-<p>By default, live lineages originate from <strong>The Taxonomicon</strong>, based on <em>Systema Naturae 2000</em>; the <strong>Open Tree Taxonomy</strong> and the <strong>NCBI Taxonomy</strong> are available with <code>source = "ott"</code> and <code>source = "ncbi"</code>. Empirical work should record the package version, implementation, retrieval date, selected identifiers, unresolved taxa, and lineage source, and cite that source (<a href="./about.html#citation">citations</a>).</p>
+<p>By default, live lineages originate from <strong>The Taxonomicon</strong>, based on <em>Systema Naturae 2000</em>; the <strong>Open Tree Taxonomy</strong> and the <strong>NCBI Taxonomy</strong> are available with <code>source = "ott"</code> and <code>source = "ncbi"</code>, and GBIF, the Catalogue of Life (and other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata with <code>"gbif"</code>, <code>"col"</code>, <code>"worms"</code>, <code>"itis"</code>, <code>"inat"</code>, <code>"pbdb"</code>, <code>"gtdb"</code>, <code>"irmng"</code>, <code>"bold"</code>, and <code>"wikidata"</code>. Empirical work should record the package version, implementation, retrieval date, selected identifiers, unresolved taxa, and lineage source, and cite that source (<a href="./about.html#citation">citations</a>).</p>
 <blockquote class="blockquote">
 <p>Brands, S.J. (1989 onwards). <em>Systema Naturae 2000</em>. Amsterdam, The Netherlands. Retrieved from The Taxonomicon, <a href="http://taxonomicon.taxonomy.nl" class="uri">http://taxonomicon.taxonomy.nl</a>.</p>
 </blockquote>
@@ -1093,7 +1110,7 @@ d(A,B)=
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

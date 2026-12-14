@@ -13,7 +13,7 @@ library(taxodist)
 
 ## What is taxodist?
 
-`taxodist` compares taxa through their positions in a taxonomic classification. Given a scientific name or a Taxonomicon numeric ID, it retrieves the corresponding ordered lineage from [The Taxonomicon](http://taxonomicon.taxonomy.nl). Since version 1.1.0, lineages can also be retrieved from the Open Tree Taxonomy or the NCBI Taxonomy with the `source` argument of `taxo_resolve()` (see [Taxonomic sources](sources.qmd)).
+`taxodist` compares taxa through their positions in a taxonomic classification. Given a scientific name or a Taxonomicon numeric ID, it retrieves the corresponding ordered lineage from [The Taxonomicon](http://taxonomicon.taxonomy.nl). Since version 1.1.0, lineages can also be retrieved from the Open Tree Taxonomy or the NCBI Taxonomy with the `source` argument of `taxo_resolve()`, and version 1.2.0 adds GBIF, the Catalogue of Life (and, through it, many other ChecklistBank checklists), WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata, thirteen sources in all (see [Taxonomic sources](sources.qmd)).
 
 You can then use those lineages to:
 
@@ -79,9 +79,11 @@ Install the development version from GitHub:
 remotes::install_github("rodrigosqrt3/taxodist")
 ```
 
+Since version 1.2.0, the package includes a compiled kernel for pairwise distances, so installing it from source (including the development version) needs a C compiler (Rtools on Windows); the CRAN binaries for Windows and macOS do not. Version 1.2.0 imports only four non-base packages: cli, curl, jsonlite, and xml2 (httr, rvest, and stringr are no longer used).
+
 ### Python
 
-Install the released package from PyPI (Python 3.9 or later):
+Install the released package from PyPI (Python 3.10 or later):
 
 ```bash
 pip install taxodist
@@ -104,6 +106,8 @@ Install the development version from GitHub:
 ```bash
 pip install git+https://github.com/rodrigosqrt3/taxodist-py.git
 ```
+
+Since version 1.2.0, the package has an optional C accelerator for the pairwise step (about five times faster for 1,000 to 4,000 taxa). The PyPI wheel for Windows and Python 3.13 includes it; elsewhere pip builds the package from source, and the accelerator is compiled when a C compiler is available. Otherwise the installation still succeeds and NumPy is used, with the same values (`TAXODIST_NO_EXTENSION=1` forces NumPy, and `taxodist.distance.extension_available()` tells which one is in use). Version 1.2.0 parses The Taxonomicon with lxml instead of BeautifulSoup, and SciPy, now only needed for dendrogram plots and the tests, is installed with the `plot` extra.
 
 ### Julia
 
@@ -132,6 +136,8 @@ Install the development version from GitHub:
 using Pkg
 Pkg.add(url="https://github.com/rodrigosqrt3/Taxodist.jl")
 ```
+
+Since version 1.2.0, Clustering.jl is no longer a dependency: `taxo_cluster()` returns a `Taxodist.Hclust`, and loading Clustering.jl enables conversion to `Clustering.Hclust` through a package extension.
 
 :::
 
@@ -880,7 +886,7 @@ Each stored lineage is truncated at the queried taxon exactly as in `get_lineage
 
 ### Other taxonomic sources
 
-`source = "ott"` retrieves lineages from the Open Tree of Life reference taxonomy and `source = "ncbi"` from the NCBI Taxonomy. Identifiers then carry a prefix (`"ott:770309"`, `"ncbi:9606"`), the resolution records its source, and clade names for `within` follow the source (animals are `"Metazoa"` there). `compare_sources()` measures how much the distances among the same taxa differ between sources.
+`source = "ott"` retrieves lineages from the Open Tree of Life reference taxonomy and `source = "ncbi"` from the NCBI Taxonomy. Identifiers then carry a prefix (`"ott:770309"`, `"ncbi:9606"`), the resolution records its source, and clade names for `within` follow the source (animals are `"Metazoa"` there). Version 1.2.0 adds `"gbif"`, `"col"`, `"worms"`, `"itis"`, `"inat"`, `"pbdb"`, `"gtdb"`, `"irmng"`, `"bold"`, and `"wikidata"`, with prefixes `gbif:`, `col:`, `worms:`, `itis:`, `inat:`, `pbdb:`, `gtdb:`, `irmng:`, `bold:`, and `wikidata:`; animals are `"Animalia"` in those. `compare_sources()` measures how much the distances among the same taxa differ between sources.
 
 ::: {.panel-tabset group="language"}
 
@@ -907,7 +913,44 @@ distance_matrix(ncbi)
 
 :::
 
-See [Taxonomic sources](sources.qmd) for request limits, the NCBI API key, and how to interpret `compare_sources()`.
+See [Taxonomic sources](sources.qmd) for the list of sources, request limits, the NCBI API key, and how to interpret `compare_sources()`.
+
+### Dirty and misspelled names (1.2.0)
+
+Names from field data or spreadsheets often carry authorship, `sp.`, `cf.`, underscores, or typos. `taxo_clean_names()` cleans them offline and reports what it changed, and `taxo_resolve()` can clean (`clean`) and approximately match misspelled names (`fuzzy`, within `max_distance` edits, default 2) in every source but The Taxonomicon. The result keeps your original input as the label and lists the changes in its `cleaning` and `fuzzy` attributes (fields in Python and Julia).
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```r
+taxo_clean_names(c("Panthera leo (Linnaeus, 1758)", "Carex sp.", "homo_sapiens"))
+res <- taxo_resolve(c("Homo sapiem", "Panthera leo (Linnaeus, 1758)"),
+                    source = "gbif", clean = TRUE, fuzzy = TRUE)
+attr(res, "fuzzy")
+```
+
+### Python
+
+```python
+td.taxo_clean_names(["Panthera leo (Linnaeus, 1758)", "Carex sp.", "homo_sapiens"])
+res = td.taxo_resolve(["Homo sapiem", "Panthera leo (Linnaeus, 1758)"],
+                      source="gbif", clean=True, fuzzy=True)
+res.fuzzy
+```
+
+### Julia
+
+```julia
+taxo_clean_names(["Panthera leo (Linnaeus, 1758)", "Carex sp.", "homo_sapiens"])
+res = taxo_resolve(["Homo sapiem", "Panthera leo (Linnaeus, 1758)"];
+                   source="gbif", clean=true, fuzzy=true)
+res.fuzzy
+```
+
+:::
+
+See [Dirty names and misspellings](sources.qmd#dirty-names) for the details, [More checklists through ChecklistBank](sources.qmd#more-checklists-through-checklistbank) for `taxo_checklists()` and the short checklist names, and [Offline NCBI taxdump](sources.qmd#offline-ncbi-taxdump) for answering `source = "ncbi"` without network.
 
 ::: {.callout-tip title="Why resolve first?"}
 The resolution object separates absent names from retrieval failures, makes homonym choices inspectable, and reuses stored lineages in downstream matrix construction.
@@ -1126,6 +1169,6 @@ By default, live lineage data originate from The Taxonomicon, based on *Systema 
 
 > Brands, S.J. (1989 onwards). *Systema Naturae 2000*. Amsterdam, The Netherlands. Retrieved from The Taxonomicon, <http://taxonomicon.taxonomy.nl>.
 
-Published analyses should cite both the `taxodist` software and the classification source of their lineages; the citations of the Open Tree Taxonomy and the NCBI Taxonomy are listed on the [About](about.qmd#citation) page and returned by `taxo_sources()`.
+Published analyses should cite both the `taxodist` software and the classification source of their lineages; the citations of the other sources are listed on the [About](about.qmd#citation) page and returned by `taxo_sources()`.
 
 [Read the Methodology →](methodology.qmd){.btn .btn-outline-secondary role="button"} [Continue to Statistical Applications →](statistical-applications.qmd){.btn .btn-outline-primary role="button"}

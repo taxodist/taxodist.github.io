@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0.">
+<meta name="description" content="Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0.">
 
 <title>Changelog – taxodist</title>
 <style>
@@ -112,10 +112,10 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Changelog – taxodist">
-<meta property="og:description" content="Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0.">
+<meta property="og:description" content="Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0.">
 <meta property="og:site_name" content="taxodist">
 <meta name="twitter:title" content="Changelog – taxodist">
-<meta name="twitter:description" content="Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0.">
+<meta name="twitter:description" content="Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -406,12 +406,20 @@ window.Quarto = {
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#taxodist-1.1.0-latest" id="toc-taxodist-1.1.0-latest" class="nav-link active" data-scroll-target="#taxodist-1.1.0-latest">taxodist 1.1.0 <span class="badge bg-primary">Latest</span></a>
+  <li><a href="#taxodist-1.2.0-latest" id="toc-taxodist-1.2.0-latest" class="nav-link active" data-scroll-target="#taxodist-1.2.0-latest">taxodist 1.2.0 <span class="badge bg-primary">Latest</span></a>
   <ul class="collapse">
+  <li><a href="#new-functions-and-arguments" id="toc-new-functions-and-arguments" class="nav-link" data-scroll-target="#new-functions-and-arguments">New functions and arguments</a></li>
   <li><a href="#new-taxonomic-sources" id="toc-new-taxonomic-sources" class="nav-link" data-scroll-target="#new-taxonomic-sources">New taxonomic sources</a></li>
+  <li><a href="#performance" id="toc-performance" class="nav-link" data-scroll-target="#performance">Performance</a></li>
+  <li><a href="#dependencies" id="toc-dependencies" class="nav-link" data-scroll-target="#dependencies">Dependencies</a></li>
+  <li><a href="#standardization-across-the-three-languages" id="toc-standardization-across-the-three-languages" class="nav-link" data-scroll-target="#standardization-across-the-three-languages">Standardization across the three languages</a></li>
+  </ul></li>
+  <li><a href="#taxodist-1.1.0" id="toc-taxodist-1.1.0" class="nav-link" data-scroll-target="#taxodist-1.1.0">taxodist 1.1.0</a>
+  <ul class="collapse">
+  <li><a href="#new-taxonomic-sources-1" id="toc-new-taxonomic-sources-1" class="nav-link" data-scroll-target="#new-taxonomic-sources-1">New taxonomic sources</a></li>
   <li><a href="#community-analyses" id="toc-community-analyses" class="nav-link" data-scroll-target="#community-analyses">Community analyses</a></li>
   <li><a href="#name-resolution" id="toc-name-resolution" class="nav-link" data-scroll-target="#name-resolution">Name resolution</a></li>
-  <li><a href="#performance" id="toc-performance" class="nav-link" data-scroll-target="#performance">Performance</a></li>
+  <li><a href="#performance-1" id="toc-performance-1" class="nav-link" data-scroll-target="#performance-1">Performance</a></li>
   <li><a href="#corrections" id="toc-corrections" class="nav-link" data-scroll-target="#corrections">Corrections</a></li>
   <li><a href="#behavior-changes" id="toc-behavior-changes" class="nav-link" data-scroll-target="#behavior-changes">Behavior changes</a></li>
   <li><a href="#python-specific-changes" id="toc-python-specific-changes" class="nav-link" data-scroll-target="#python-specific-changes">Python-specific changes</a></li>
@@ -429,7 +437,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#corrections-2" id="toc-corrections-2" class="nav-link" data-scroll-target="#corrections-2">Corrections</a></li>
   <li><a href="#behavior-changes-1" id="toc-behavior-changes-1" class="nav-link" data-scroll-target="#behavior-changes-1">Behavior changes</a></li>
-  <li><a href="#new-functions-and-arguments" id="toc-new-functions-and-arguments" class="nav-link" data-scroll-target="#new-functions-and-arguments">New functions and arguments</a></li>
+  <li><a href="#new-functions-and-arguments-1" id="toc-new-functions-and-arguments-1" class="nav-link" data-scroll-target="#new-functions-and-arguments-1">New functions and arguments</a></li>
   <li><a href="#performance-and-network-handling" id="toc-performance-and-network-handling" class="nav-link" data-scroll-target="#performance-and-network-handling">Performance and network handling</a></li>
   <li><a href="#web-application" id="toc-web-application" class="nav-link" data-scroll-target="#web-application">Web application</a></li>
   </ul></li>
@@ -442,7 +450,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#taxodist-0.7.0" id="toc-taxodist-0.7.0" class="nav-link" data-scroll-target="#taxodist-0.7.0">taxodist 0.7.0</a>
   <ul class="collapse">
-  <li><a href="#performance-1" id="toc-performance-1" class="nav-link" data-scroll-target="#performance-1">Performance</a></li>
+  <li><a href="#performance-2" id="toc-performance-2" class="nav-link" data-scroll-target="#performance-2">Performance</a></li>
   <li><a href="#compatibility-and-validation" id="toc-compatibility-and-validation" class="nav-link" data-scroll-target="#compatibility-and-validation">Compatibility and validation</a></li>
   </ul></li>
   <li><a href="#taxodist-0.6.0" id="toc-taxodist-0.6.0" class="nav-link" data-scroll-target="#taxodist-0.6.0">taxodist 0.6.0</a>
@@ -488,12 +496,12 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Changelog</h1>
-<p class="subtitle lead">Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0.</p>
+<p class="subtitle lead">Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0.</p>
 </div>
 
 <div>
   <div class="description">
-    Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0.
+    Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0.
   </div>
 </div>
 
@@ -525,14 +533,74 @@ window.Quarto = {
 </div>
 </div>
 <p>Validation and benchmark notes for earlier releases are kept in the <a href="#archive-earlier-validation-and-performance-notes">archive</a> at the end of this page.</p>
-<section id="taxodist-1.1.0-latest" class="level2">
-<h2 class="anchored" data-anchor-id="taxodist-1.1.0-latest">taxodist 1.1.0 <span class="badge bg-primary">Latest</span></h2>
+<section id="taxodist-1.2.0-latest" class="level2">
+<h2 class="anchored" data-anchor-id="taxodist-1.2.0-latest">taxodist 1.2.0 <span class="badge bg-primary">Latest</span></h2>
+<p>Version 1.2.0 adds ten taxonomic sources (thirteen in total), access to many more checklists through ChecklistBank, tools for dirty and misspelled names, an offline NCBI taxdump, a compiled kernel for pairwise distances in R (and optional accelerators in Python and Julia), and a much lighter set of dependencies in R.</p>
+<div class="release-dates">
+<p><strong>Released</strong> — R: 2026-12-14 on <a href="https://cran.r-project.org/package=taxodist">CRAN</a> · Python: 2026-12-13 on <a href="https://pypi.org/project/taxodist/1.2.0/">PyPI</a> · Julia: registered in <a href="https://github.com/JuliaRegistries/General/tree/master/T/Taxodist">Julia General</a></p>
+</div>
+<section id="new-functions-and-arguments" class="level3">
+<h3 class="anchored" data-anchor-id="new-functions-and-arguments">New functions and arguments</h3>
+<ul>
+<li><code>taxo_clean_names()</code> reduces dirty names (authorship, years, <code>cf.</code>, <code>sp.</code>, rank markers, hybrid signs, underscores, capitalisation) to a name the sources can resolve, with a note of what changed. It works offline, at the level of species, genus, or infraspecific (<code>level</code>). Available in R, Python (<code>taxodist.taxo_clean_names</code>), and Julia.</li>
+<li><code>taxo_resolve()</code> gets <code>clean = TRUE</code>, which searches the names cleaned by <code>taxo_clean_names()</code> while keeping the original inputs as labels; the table of changes is the <code>cleaning</code> attribute of the result in R (<code>.cleaning</code> in Python, <code>.cleaning</code> field in Julia).</li>
+<li><code>taxo_resolve()</code> gets <code>fuzzy = TRUE</code> (and <code>max_distance</code>, default 2), which matches misspelled names (<code>Homo sapiem</code>) approximately in every source but The Taxonomicon: <code>"ott"</code>, <code>"gbif"</code>, <code>"worms"</code>, and <code>"irmng"</code> through their own services, the others by having the GBIF Backbone propose the corrected name, which the source then looks up exactly. With an offline NCBI taxdump, <code>source = "ncbi"</code> matches approximately by itself, among the names that start with the same letter (in R, the first use builds an index of the names, about 11 s and 260 MB for the full dump). A match is accepted only within <code>max_distance</code> edits, and every approximate match is listed in the <code>fuzzy</code> attribute of the result. In <code>"worms"</code> and <code>"irmng"</code>, the distance is measured against the matched name (a synonym) as well as the accepted name.</li>
+<li><code>taxo_checklists()</code> lists the datasets of ChecklistBank, by search text or the largest ones. With <code>source = "col"</code> and the <code>taxodist.col_dataset</code> option (<code>taxodist.sources.COL_DATASET</code> in Python, <code>Taxodist.COL_DATASET[]</code> in Julia, <code>TAXODIST_COL_DATASET</code> in all three), any of them is a taxonomic source. The setting also accepts 22 short names: <code>"wfo"</code>, <code>"fungorum"</code>, <code>"lpsn"</code>, <code>"unite"</code>, <code>"algaebase"</code>, <code>"ioc"</code>, <code>"clements"</code>, <code>"mdd"</code>, <code>"reptiles"</code>, <code>"fishbase"</code>, <code>"eschmeyer"</code>, <code>"ictv"</code>, <code>"osf"</code>, <code>"nemys"</code>, <code>"spiders"</code>, <code>"ants"</code>, <code>"odonata"</code>, <code>"collembola"</code>, <code>"forams"</code>, <code>"ostracoda"</code>, <code>"plecoptera"</code>, and <code>"mollusca"</code> (see <a href="./sources.html#more-checklists-through-checklistbank">More checklists through ChecklistBank</a>).</li>
+<li>Opt-in live integration tests ask every source for well-known taxa and check the structure of the answers; they run only with <code>TAXODIST_LIVE_TESTS=1</code>.</li>
+<li>R: a new vignette, “Dirty Names, Misspellings and More Checklists”, covers <code>taxo_clean_names()</code>, <code>fuzzy</code>, and the extra checklists.</li>
+</ul>
+</section>
+<section id="new-taxonomic-sources" class="level3">
+<h3 class="anchored" data-anchor-id="new-taxonomic-sources">New taxonomic sources</h3>
+<ul>
+<li><code>taxo_resolve()</code> and <code>taxo_bundle()</code> accept <code>source = "gbif"</code> (GBIF Backbone Taxonomy), <code>"col"</code> (Catalogue of Life, through the ChecklistBank API), <code>"worms"</code> (World Register of Marine Species), <code>"itis"</code> (Integrated Taxonomic Information System), <code>"inat"</code> (iNaturalist taxonomy), <code>"pbdb"</code> (Paleobiology Database, with fossil and extinct taxa), <code>"gtdb"</code> (Genome Taxonomy Database, the phylogenomic classification of Bacteria and Archaea; names are looked up exactly because the GTDB search is partial), <code>"irmng"</code> (Interim Register of Marine and Nonmarine Genera, living and extinct, marine and non-marine; it shares one implementation with WoRMS), <code>"bold"</code> (Barcode of Life Data System, from its v4 taxonomy API, which BOLD plans to replace), and <code>"wikidata"</code> (the taxon items of Wikidata, a very deep classification with many unranked clades, read with the Wikidata Query Service). <code>taxo_sources()</code> and <code>compare_sources()</code> know them: thirteen sources in total.</li>
+<li>Offline NCBI Taxonomy: with the option <code>taxodist.ncbi_taxdump</code> (<code>taxodist.sources.NCBI_TAXDUMP</code> in Python, <code>Taxodist.NCBI_TAXDUMP[]</code> in Julia, or the environment variable <code>TAXODIST_NCBI_TAXDUMP</code>) set to an NCBI taxdump (a directory, <code>taxdump.tar.gz</code>, or <code>taxdump.zip</code>), <code>source = "ncbi"</code> is answered from it, with no network and no rate limit. Names, lineages (starting at <code>"cellular organisms"</code>), ranks, and merged identifiers reproduce the online results recorded in the shared fixtures. The complete dump is read in about ten seconds in R, once per session.</li>
+<li>Synonyms resolve to their accepted taxon, and homonyms follow the rules of the other sources (<code>within</code>, nominotypical subgenera).</li>
+<li>Identifiers carry the prefixes <code>gbif:</code>, <code>col:</code>, <code>worms:</code>, <code>itis:</code>, <code>inat:</code>, <code>pbdb:</code>, <code>gtdb:</code>, <code>irmng:</code>, <code>bold:</code>, and <code>wikidata:</code>. Catalogue of Life, GTDB, and Wikidata identifiers must keep their prefix.</li>
+<li>ITIS is queried through its Solr service, which matches whole names (the web service matches by prefix and answers megabytes for a genus). Only exact names are considered.</li>
+<li>iNaturalist inactive taxa resolve to the taxa that replaced them, and requests are spaced by at least one second, as iNaturalist asks. Its licence for taxonomy data is not stated: see its terms of use.</li>
+<li>The Paleobiology Database keeps its unranked clades; its own root <code>"Life"</code> is replaced by the synthetic <code>"Biota"</code> node.</li>
+<li>GBIF and the Catalogue of Life have no root above the kingdoms, so their lineages start at a synthetic <code>"Biota"</code> node, as do ITIS, iNaturalist, PBDB, GTDB, BOLD, and Wikidata; WoRMS and IRMNG are rooted at <code>"Biota"</code>. Animals are <code>"Animalia"</code> in every source except the Open Tree and NCBI taxonomies (<code>"Metazoa"</code>).</li>
+<li>The GBIF backbone date and the Catalogue of Life release are recorded in the resolution and its bundles. A release is pinned with the option <code>taxodist.col_dataset</code> in R, <code>taxodist.sources.COL_DATASET</code> in Python, or <code>Taxodist.COL_DATASET[]</code> in Julia, or with the environment variable <code>TAXODIST_COL_DATASET</code> in all three.</li>
+<li>Unranked nodes (<code>"unranked"</code>) of the new sources have no rank.</li>
+<li>See <a href="./sources.html">Taxonomic sources</a>.</li>
+</ul>
+</section>
+<section id="performance" class="level3">
+<h3 class="anchored" data-anchor-id="performance">Performance</h3>
+<ul>
+<li>R: pairwise distances are computed by a compiled kernel (plain C, no new dependency) from the same sorted common-prefix index, with identical results. <code>distance_matrix()</code> takes about 10 ms for 1000 taxa and 0.1 s for 4000, and is faster than <code>vegan::taxa2dist()</code> at every size (about 20 times faster for 1000 taxa; about 0.4 ms against 0.7 ms at 50 taxa, and 117 ms against 3 s at 4000). The comparison concerns the matrix step: end to end, including the construction of the lineage structures, taxodist is faster from about 130 taxa (previously about 300), after <code>taxo_from_lineages()</code> stopped paying the fixed cost of <code>data.frame()</code>, <code>I()</code>, and <code>trimws()</code> (small inputs are 25-55% faster).</li>
+<li>R: <code>taxo_from_lineages()</code> is about 30 times faster for thousands of lineages.</li>
+<li>Python: the pairwise step has an optional compiled kernel (a plain C extension that reproduces the NumPy results bit for bit): about five times faster for 1,000 to 4,000 taxa (4,000 taxa: about 90 ms instead of 450 ms). It is built when a C compiler is available at installation time and used automatically; without it, or in a pure-Python wheel, the NumPy implementation gives the same values. Set <code>TAXODIST_NO_EXTENSION=1</code> to force NumPy. <code>taxo_from_lineages()</code> also validates distinct nodes once, and the NumPy fallback is about 25% faster.</li>
+<li>Julia: <code>distance_matrix()</code> is about twice as fast for 2000 to 4000 taxa, with identical values, and <code>taxo_from_lineages()</code> is about 3 times faster for 2000 lineages.</li>
+</ul>
+</section>
+<section id="dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="dependencies">Dependencies</h3>
+<ul>
+<li>R: rvest and stringr are no longer imported (The Taxonomicon pages are parsed with xml2 and base R only, with identical results on the recorded pages), which removes 12 packages from the installation, and httr is replaced by curl for all web requests, with the same retries, exponential backoff, and per-source throttling. taxodist now imports only four non-base packages: cli, curl, jsonlite, and xml2.</li>
+<li>Python: BeautifulSoup is no longer required (pages are parsed with lxml directly, with identical results), and SciPy is no longer required at run time; it remains optional, in the plotting extra and for the tests.</li>
+<li>Julia: Clustering.jl is no longer a dependency. <code>taxo_cluster()</code> returns <code>Taxodist.Hclust</code>, with the same fields (<code>merges</code>, <code>heights</code>, <code>order</code>, <code>linkage</code>). With Clustering.jl loaded (a weak dependency, through a package extension), <code>Clustering.Hclust(h)</code> and <code>convert(Clustering.Hclust, h)</code> convert a result, and <code>Clustering.cutree()</code> works on it. <code>Taxodist.cutree()</code> is not exported, to avoid a clash.</li>
+</ul>
+</section>
+<section id="standardization-across-the-three-languages" class="level3">
+<h3 class="anchored" data-anchor-id="standardization-across-the-three-languages">Standardization across the three languages</h3>
+<ul>
+<li>All diagnostic output (verbose and progress messages, cache notices, retrieval errors) goes to standard error; displays and results printed on purpose stay on standard output.</li>
+<li>Malformed or unexpected responses from a source are treated as failed requests (status <code>"retrieval_error"</code>) instead of raising errors, with shared fixtures checking the three implementations.</li>
+<li>The same HTTP user agent format is used: <code>taxodist/&lt;version&gt; (&lt;language&gt;; +https://taxodist.github.io)</code>.</li>
+<li>p-values of the permutation tests are still not reproducible across languages for the same seed, because the random number generators differ.</li>
+</ul>
+</section>
+</section>
+<section id="taxodist-1.1.0" class="level2">
+<h2 class="anchored" data-anchor-id="taxodist-1.1.0">taxodist 1.1.0</h2>
 <p>Lineages can now come from three classifications, the dependence of an analysis on the classification can be measured, and community analyses gain taxonomic dissimilarity between samples and standardized effect sizes. The distance metrics and the bundle format (schema 1.1) are unchanged: distances computed from The Taxonomicon are identical to version 1.0.0 (except for the rare pages without a structured hierarchy; see Corrections), and bundles written by either version are read by both.</p>
 <div class="release-dates">
 <p><strong>Released</strong> — R: 2026-11-26 on <a href="https://cran.r-project.org/package=taxodist">CRAN</a> · Python: 2026-11-25 on <a href="https://pypi.org/project/taxodist/1.1.0/">PyPI</a> · Julia: registered in <a href="https://github.com/JuliaRegistries/General/tree/master/T/Taxodist">Julia General</a></p>
 </div>
-<section id="new-taxonomic-sources" class="level3">
-<h3 class="anchored" data-anchor-id="new-taxonomic-sources">New taxonomic sources</h3>
+<section id="new-taxonomic-sources-1" class="level3">
+<h3 class="anchored" data-anchor-id="new-taxonomic-sources-1">New taxonomic sources</h3>
 <ul>
 <li><code>taxo_resolve()</code> and <code>taxo_bundle()</code> gain a <code>source</code> argument. Besides The Taxonomicon (<code>"taxonomicon"</code>, the default), lineages can be retrieved from the Open Tree of Life reference taxonomy (<code>"ott"</code>) and the NCBI Taxonomy (<code>"ncbi"</code>), through their public APIs. The resulting resolutions work with every function that accepts one: <code>distance_matrix()</code>, <code>cross_distances()</code>, <code>taxo_tree()</code>, <code>taxo_bundle()</code>, and, through the matrix, <code>taxo_distinctness()</code>. Identifiers carry a source prefix (<code>"ott:770309"</code>, <code>"ncbi:9606"</code>), ranks are recorded in the same form as for The Taxonomicon, and the resolution and its bundles record the source and, for the Open Tree Taxonomy, its version.</li>
 <li>Requests to each source are spaced independently. NCBI requests are spaced by at least 0.4 s, below its limit of three per second (0.12 s with an API key, set in the <code>NCBI_API_KEY</code> environment variable, or <code>options(taxodist.ncbi_api_key)</code> in R, <code>taxodist.sources.NCBI_API_KEY</code> in Python, <code>Taxodist.NCBI_API_KEY[]</code> in Julia), and refused requests (HTTP 429) are retried after a pause.</li>
@@ -555,8 +623,8 @@ window.Quarto = {
 <li>A candidate nested in another candidate of the same name, such as the nominotypical subgenus <em>Mus (Mus)</em> inside the genus <em>Mus</em>, is no longer counted as a homonym, in <code>taxo_resolve()</code> and in name-based functions. Names such as <code>"Mus"</code>, <code>"Oncorhynchus"</code>, or <code>"Leishmania"</code> are therefore resolved instead of ambiguous, and no homonym warning is emitted for them. The lineage is unchanged, since it was already truncated at the queried name.</li>
 </ul>
 </section>
-<section id="performance" class="level3">
-<h3 class="anchored" data-anchor-id="performance">Performance</h3>
+<section id="performance-1" class="level3">
+<h3 class="anchored" data-anchor-id="performance-1">Performance</h3>
 <ul>
 <li><code>distance_matrix()</code> and <code>cross_distances()</code>, and therefore <code>taxo_cluster()</code>, <code>taxo_ordinate()</code>, <code>taxo_heatmap()</code>, <code>taxo_bundle()</code>, and <code>taxo_distinctness()</code>, compute common-ancestor depths with a sorted index of the lineages: in lexicographic order, the common prefix of two lineages is the minimum of the common prefixes of the neighbouring lineages between them. The depths from one taxon to all others then take two cumulative minima instead of a node-by-node comparison of every pair. Results are identical. In R, a matrix of 2000 taxa is about 10 times faster (5000 taxa: 27 s to 2 s); in Python, a matrix of 5000 taxa is about 4 times faster (3.7 s to 0.9 s); in Julia, 5000 synthetic taxa take about 0.22–0.25 s instead of 0.41–0.65 s.</li>
 </ul>
@@ -707,8 +775,8 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 </div>
 </div>
 </section>
-<section id="new-functions-and-arguments" class="level3">
-<h3 class="anchored" data-anchor-id="new-functions-and-arguments">New functions and arguments</h3>
+<section id="new-functions-and-arguments-1" class="level3">
+<h3 class="anchored" data-anchor-id="new-functions-and-arguments-1">New functions and arguments</h3>
 <ul>
 <li><code>taxo_tree()</code> builds a tree directly from lineages. Internal nodes are the named clades at which the supplied taxa diverge; clades with a single descendant are collapsed. Branch lengths place a clade at depth <span class="math inline">\(h\)</span> at height <span class="math inline">\(1/(2h)\)</span>, so the tree is ultrametric and its patristic distances equal <code>distance_matrix()</code>. R returns an <code>ape</code>-compatible <code>phylo</code> object; Python and Julia return a <code>TaxodistTree</code> with Newick export.</li>
 <li><code>cross_distances(x, y)</code> computes the rectangular matrix between two sets of taxa.</li>
@@ -778,8 +846,8 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 <div class="release-dates">
 <p><strong>Released</strong> — R: 2026-08-29 (<a href="https://cran.r-project.org/src/contrib/Archive/taxodist/taxodist_0.7.0.tar.gz">CRAN archive</a>) · Python: 2026-08-28 on <a href="https://pypi.org/project/taxodist/0.7.0/">PyPI</a> · Julia: registered in <a href="https://github.com/JuliaRegistries/General/tree/master/T/Taxodist">Julia General</a></p>
 </div>
-<section id="performance-1" class="level3">
-<h3 class="anchored" data-anchor-id="performance-1">Performance</h3>
+<section id="performance-2" class="level3">
+<h3 class="anchored" data-anchor-id="performance-2">Performance</h3>
 <ul>
 <li>R now fills the compact lower-triangular <code>dist</code> representation directly instead of allocating a full square intermediate matrix.</li>
 <li>Python now reuses a persistent HTTP session across Taxonomicon requests, enabling connection pooling without changing public behavior.</li>
@@ -1469,7 +1537,7 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

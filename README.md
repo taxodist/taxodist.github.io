@@ -2,9 +2,9 @@
 
 Documentation website for [`taxodist`](https://taxodist.github.io/), an open-source project for taxonomic hierarchy distances and lineage analysis in R, Python, and Julia.
 
-The current coordinated release is **1.1.0**, which adds taxonomic sources and community analyses.
+The current coordinated release is **1.2.0**, which adds ten taxonomic sources (thirteen in total), tools for dirty and misspelled names, faster matrices, and fewer dependencies.
 
-The site documents how `taxodist` retrieves ordered lineages from [The Taxonomicon](http://taxonomicon.taxonomy.nl) (or, since 1.1.0, the Open Tree Taxonomy and the NCBI Taxonomy), compares taxa through the depth of their most recent common ancestor, and integrates the resulting distance objects with multivariate analysis workflows.
+The site documents how `taxodist` retrieves ordered lineages from [The Taxonomicon](http://taxonomicon.taxonomy.nl) (or the Open Tree Taxonomy, the NCBI Taxonomy, GBIF, the Catalogue of Life and other ChecklistBank checklists, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata), compares taxa through the depth of their most recent common ancestor, and integrates the resulting distance objects with multivariate analysis workflows.
 
 > `taxodist` measures separation within a recorded taxonomic classification. Its values are not evolutionary time, genetic distance, morphological divergence, or phylogenetic branch length.
 
@@ -16,7 +16,8 @@ The website includes:
 - the definition, properties, assumptions, and limitations of the distance measure and of the alternative path-length, Wu–Palmer, and rank-based metrics;
 - lineage node ranks and the taxonomic diversity and distinctness indices of Clarke and Warwick;
 - statistical applications using clustering, ordination, taxonomic distinctness, Mantel tests, and PERMANOVA;
-- the three taxonomic sources (The Taxonomicon, Open Tree Taxonomy, NCBI Taxonomy) and the comparison of analyses across them;
+- the thirteen taxonomic sources (The Taxonomicon, Open Tree Taxonomy, NCBI Taxonomy, GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata) and the comparison of analyses across them;
+- cleaning and approximate matching of dirty and misspelled names;
 - community analyses: taxonomic dissimilarity between samples (Γ+, Θ+) and standardized effect sizes (NRI, NTI);
 - a cross-language compatibility guide;
 - auditable name-resolution and fully offline lineage workflows;
@@ -54,7 +55,7 @@ Rendered files are written to `_site/`.
 
 ## Data source
 
-By default, lineage data retrieved by `taxodist` originate from **The Taxonomicon**, based on *Systema Naturae 2000* by S. J. Brands; the Open Tree Taxonomy (Rees & Cranston 2017) and the NCBI Taxonomy (Schoch et al. 2020) are optional sources. Published analyses should cite both the software and the underlying classification source.
+By default, lineage data retrieved by `taxodist` originate from **The Taxonomicon**, based on *Systema Naturae 2000* by S. J. Brands; the Open Tree Taxonomy (Rees & Cranston 2017) and the NCBI Taxonomy (Schoch et al. 2020) are optional sources, as are GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, GTDB, IRMNG, BOLD, and Wikidata (see `taxo_sources()` for licences and citations). Published analyses should cite both the software and the underlying classification source.
 
 ## License
 

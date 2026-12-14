@@ -1,7 +1,7 @@
 ---
 title: "Changelog"
-subtitle: "Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0."
-description: "Release history for taxodist, newest first, from version 1.1.0 back to version 0.1.0."
+subtitle: "Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0."
+description: "Release history for taxodist, newest first, from version 1.2.0 back to version 0.1.0."
 ---
 
 Releases are listed newest first. Dates are the publication dates on CRAN (R) and PyPI (Python); the Julia package is distributed through the [General registry](https://github.com/JuliaRegistries/General/tree/master/T/Taxodist) from version 0.6.0 onwards. The earliest Python release listed on PyPI is 0.3.0.
@@ -12,7 +12,58 @@ The R, Python, and Julia implementations follow the same distance semantics. The
 
 Validation and benchmark notes for earlier releases are kept in the [archive](#archive-earlier-validation-and-performance-notes) at the end of this page.
 
-## taxodist 1.1.0 [Latest]{.badge .bg-primary}
+## taxodist 1.2.0 [Latest]{.badge .bg-primary}
+
+Version 1.2.0 adds ten taxonomic sources (thirteen in total), access to many more checklists through ChecklistBank, tools for dirty and misspelled names, an offline NCBI taxdump, a compiled kernel for pairwise distances in R (and optional accelerators in Python and Julia), and a much lighter set of dependencies in R.
+
+::: {.release-dates}
+**Released** — R: 2026-12-14 on [CRAN](https://cran.r-project.org/package=taxodist) · Python: 2026-12-13 on [PyPI](https://pypi.org/project/taxodist/1.2.0/) · Julia: registered in [Julia General](https://github.com/JuliaRegistries/General/tree/master/T/Taxodist)
+:::
+
+### New functions and arguments
+
+- `taxo_clean_names()` reduces dirty names (authorship, years, `cf.`, `sp.`, rank markers, hybrid signs, underscores, capitalisation) to a name the sources can resolve, with a note of what changed. It works offline, at the level of species, genus, or infraspecific (`level`). Available in R, Python (`taxodist.taxo_clean_names`), and Julia.
+- `taxo_resolve()` gets `clean = TRUE`, which searches the names cleaned by `taxo_clean_names()` while keeping the original inputs as labels; the table of changes is the `cleaning` attribute of the result in R (`.cleaning` in Python, `.cleaning` field in Julia).
+- `taxo_resolve()` gets `fuzzy = TRUE` (and `max_distance`, default 2), which matches misspelled names (`Homo sapiem`) approximately in every source but The Taxonomicon: `"ott"`, `"gbif"`, `"worms"`, and `"irmng"` through their own services, the others by having the GBIF Backbone propose the corrected name, which the source then looks up exactly. With an offline NCBI taxdump, `source = "ncbi"` matches approximately by itself, among the names that start with the same letter (in R, the first use builds an index of the names, about 11 s and 260 MB for the full dump). A match is accepted only within `max_distance` edits, and every approximate match is listed in the `fuzzy` attribute of the result. In `"worms"` and `"irmng"`, the distance is measured against the matched name (a synonym) as well as the accepted name.
+- `taxo_checklists()` lists the datasets of ChecklistBank, by search text or the largest ones. With `source = "col"` and the `taxodist.col_dataset` option (`taxodist.sources.COL_DATASET` in Python, `Taxodist.COL_DATASET[]` in Julia, `TAXODIST_COL_DATASET` in all three), any of them is a taxonomic source. The setting also accepts 22 short names: `"wfo"`, `"fungorum"`, `"lpsn"`, `"unite"`, `"algaebase"`, `"ioc"`, `"clements"`, `"mdd"`, `"reptiles"`, `"fishbase"`, `"eschmeyer"`, `"ictv"`, `"osf"`, `"nemys"`, `"spiders"`, `"ants"`, `"odonata"`, `"collembola"`, `"forams"`, `"ostracoda"`, `"plecoptera"`, and `"mollusca"` (see [More checklists through ChecklistBank](sources.qmd#more-checklists-through-checklistbank)).
+- Opt-in live integration tests ask every source for well-known taxa and check the structure of the answers; they run only with `TAXODIST_LIVE_TESTS=1`.
+- R: a new vignette, "Dirty Names, Misspellings and More Checklists", covers `taxo_clean_names()`, `fuzzy`, and the extra checklists.
+
+### New taxonomic sources
+
+- `taxo_resolve()` and `taxo_bundle()` accept `source = "gbif"` (GBIF Backbone Taxonomy), `"col"` (Catalogue of Life, through the ChecklistBank API), `"worms"` (World Register of Marine Species), `"itis"` (Integrated Taxonomic Information System), `"inat"` (iNaturalist taxonomy), `"pbdb"` (Paleobiology Database, with fossil and extinct taxa), `"gtdb"` (Genome Taxonomy Database, the phylogenomic classification of Bacteria and Archaea; names are looked up exactly because the GTDB search is partial), `"irmng"` (Interim Register of Marine and Nonmarine Genera, living and extinct, marine and non-marine; it shares one implementation with WoRMS), `"bold"` (Barcode of Life Data System, from its v4 taxonomy API, which BOLD plans to replace), and `"wikidata"` (the taxon items of Wikidata, a very deep classification with many unranked clades, read with the Wikidata Query Service). `taxo_sources()` and `compare_sources()` know them: thirteen sources in total.
+- Offline NCBI Taxonomy: with the option `taxodist.ncbi_taxdump` (`taxodist.sources.NCBI_TAXDUMP` in Python, `Taxodist.NCBI_TAXDUMP[]` in Julia, or the environment variable `TAXODIST_NCBI_TAXDUMP`) set to an NCBI taxdump (a directory, `taxdump.tar.gz`, or `taxdump.zip`), `source = "ncbi"` is answered from it, with no network and no rate limit. Names, lineages (starting at `"cellular organisms"`), ranks, and merged identifiers reproduce the online results recorded in the shared fixtures. The complete dump is read in about ten seconds in R, once per session.
+- Synonyms resolve to their accepted taxon, and homonyms follow the rules of the other sources (`within`, nominotypical subgenera).
+- Identifiers carry the prefixes `gbif:`, `col:`, `worms:`, `itis:`, `inat:`, `pbdb:`, `gtdb:`, `irmng:`, `bold:`, and `wikidata:`. Catalogue of Life, GTDB, and Wikidata identifiers must keep their prefix.
+- ITIS is queried through its Solr service, which matches whole names (the web service matches by prefix and answers megabytes for a genus). Only exact names are considered.
+- iNaturalist inactive taxa resolve to the taxa that replaced them, and requests are spaced by at least one second, as iNaturalist asks. Its licence for taxonomy data is not stated: see its terms of use.
+- The Paleobiology Database keeps its unranked clades; its own root `"Life"` is replaced by the synthetic `"Biota"` node.
+- GBIF and the Catalogue of Life have no root above the kingdoms, so their lineages start at a synthetic `"Biota"` node, as do ITIS, iNaturalist, PBDB, GTDB, BOLD, and Wikidata; WoRMS and IRMNG are rooted at `"Biota"`. Animals are `"Animalia"` in every source except the Open Tree and NCBI taxonomies (`"Metazoa"`).
+- The GBIF backbone date and the Catalogue of Life release are recorded in the resolution and its bundles. A release is pinned with the option `taxodist.col_dataset` in R, `taxodist.sources.COL_DATASET` in Python, or `Taxodist.COL_DATASET[]` in Julia, or with the environment variable `TAXODIST_COL_DATASET` in all three.
+- Unranked nodes (`"unranked"`) of the new sources have no rank.
+- See [Taxonomic sources](sources.qmd).
+
+### Performance
+
+- R: pairwise distances are computed by a compiled kernel (plain C, no new dependency) from the same sorted common-prefix index, with identical results. `distance_matrix()` takes about 10 ms for 1000 taxa and 0.1 s for 4000, and is faster than `vegan::taxa2dist()` at every size (about 20 times faster for 1000 taxa; about 0.4 ms against 0.7 ms at 50 taxa, and 117 ms against 3 s at 4000). The comparison concerns the matrix step: end to end, including the construction of the lineage structures, taxodist is faster from about 130 taxa (previously about 300), after `taxo_from_lineages()` stopped paying the fixed cost of `data.frame()`, `I()`, and `trimws()` (small inputs are 25-55% faster).
+- R: `taxo_from_lineages()` is about 30 times faster for thousands of lineages.
+- Python: the pairwise step has an optional compiled kernel (a plain C extension that reproduces the NumPy results bit for bit): about five times faster for 1,000 to 4,000 taxa (4,000 taxa: about 90 ms instead of 450 ms). It is built when a C compiler is available at installation time and used automatically; without it, or in a pure-Python wheel, the NumPy implementation gives the same values. Set `TAXODIST_NO_EXTENSION=1` to force NumPy. `taxo_from_lineages()` also validates distinct nodes once, and the NumPy fallback is about 25% faster.
+- Julia: `distance_matrix()` is about twice as fast for 2000 to 4000 taxa, with identical values, and `taxo_from_lineages()` is about 3 times faster for 2000 lineages.
+
+### Dependencies
+
+- R: rvest and stringr are no longer imported (The Taxonomicon pages are parsed with xml2 and base R only, with identical results on the recorded pages), which removes 12 packages from the installation, and httr is replaced by curl for all web requests, with the same retries, exponential backoff, and per-source throttling. taxodist now imports only four non-base packages: cli, curl, jsonlite, and xml2.
+- Python: BeautifulSoup is no longer required (pages are parsed with lxml directly, with identical results), and SciPy is no longer required at run time; it remains optional, in the plotting extra and for the tests.
+- Julia: Clustering.jl is no longer a dependency. `taxo_cluster()` returns `Taxodist.Hclust`, with the same fields (`merges`, `heights`, `order`, `linkage`). With Clustering.jl loaded (a weak dependency, through a package extension), `Clustering.Hclust(h)` and `convert(Clustering.Hclust, h)` convert a result, and `Clustering.cutree()` works on it. `Taxodist.cutree()` is not exported, to avoid a clash.
+
+### Standardization across the three languages
+
+- All diagnostic output (verbose and progress messages, cache notices, retrieval errors) goes to standard error; displays and results printed on purpose stay on standard output.
+- Malformed or unexpected responses from a source are treated as failed requests (status `"retrieval_error"`) instead of raising errors, with shared fixtures checking the three implementations.
+- The same HTTP user agent format is used: `taxodist/<version> (<language>; +https://taxodist.github.io)`.
+- p-values of the permutation tests are still not reproducible across languages for the same seed, because the random number generators differ.
+
+## taxodist 1.1.0
 
 Lineages can now come from three classifications, the dependence of an analysis on the classification can be measured, and community analyses gain taxonomic dissimilarity between samples and standardized effect sizes. The distance metrics and the bundle format (schema 1.1) are unchanged: distances computed from The Taxonomicon are identical to version 1.0.0 (except for the rare pages without a structured hierarchy; see Corrections), and bundles written by either version are read by both.
 

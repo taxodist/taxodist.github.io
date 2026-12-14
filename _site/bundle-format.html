@@ -484,13 +484,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>1.1</code></td>
-<td>taxodist 1.0.0 and 1.1.0</td>
+<td>taxodist 1.0.0, 1.1.0, and 1.2.0</td>
 <td>Adds the metric choice (and, for <code>"ranked"</code>, its rank levels) and <code>lineage_ranks</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Versions 1.0.0 and 1.1.0 write schema <strong>1.1</strong>; version 1.1.0 did not change the format.</li>
+<li>Versions 1.0.0, 1.1.0, and 1.2.0 write schema <strong>1.1</strong>; versions 1.1.0 and 1.2.0 did not change the format.</li>
 <li>Every 1.x release reads schema <strong>1.0 and 1.1</strong>. A schema 1.0 bundle must use the reciprocal metric (<code>inverse_mrca_depth</code>).</li>
 <li>The bundle format and the metric definitions are stable for the 1.x series: later 1.x releases continue to read bundles written by 1.0.0. A file whose <code>schema_version</code> is not <code>1.0</code> or <code>1.1</code> is rejected.</li>
 </ul>
@@ -568,7 +568,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>name</code></td>
 <td>string</td>
-<td><code>"The Taxonomicon"</code> for live retrievals from the default source; since 1.1.0, the name of the Open Tree Taxonomy (including its version) or <code>"NCBI Taxonomy"</code> for resolutions made with <code>source = "ott"</code> or <code>"ncbi"</code> (see <a href="./sources.html">Taxonomic sources</a>); or the <code>source</code> given to <code>taxo_from_lineages()</code> (default <code>"user-supplied"</code>)</td>
+<td><code>"The Taxonomicon"</code> for live retrievals from the default source; since 1.1.0, the name of the Open Tree Taxonomy (including its version) or <code>"NCBI Taxonomy"</code> for resolutions made with <code>source = "ott"</code> or <code>"ncbi"</code>; since 1.2.0, the names of the other sources, with the GBIF backbone date or the Catalogue of Life release (see <a href="./sources.html">Taxonomic sources</a>); or the <code>source</code> given to <code>taxo_from_lineages()</code> (default <code>"user-supplied"</code>)</td>
 </tr>
 <tr class="even">
 <td><code>url</code></td>
@@ -774,7 +774,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── taxodist Bundle ──</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Schema: 1.1</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Created: 2026-11-25 19:02:06 UTC</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Created: 2026-12-13 14:56:34 UTC</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Taxa: 3</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Resolved: 3</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • Ambiguous: 0</span></span>
@@ -1293,7 +1293,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>taxodist 1.1.0</p>
+<p>taxodist 1.2.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
