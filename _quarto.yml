@@ -72,6 +72,8 @@ website:
         href: https://platform.juliahub.com/ui/Packages/General/Taxodist/
       - text: App
         href: https://3w6g1b-rodrigo-villa.shinyapps.io/taxodist_app/
+      - text: Cite
+        href: about.qmd#citation
 
 format:
   html:

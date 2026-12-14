@@ -437,7 +437,7 @@ This checks labels, order, and numerical values without depending on language-sp
 - **Reference data.** `taxobase` was rebuilt in R with the new parser and exported to the neutral JSON file loaded by Python and Julia.
 - **Coverage.** Each implementation reports complete line coverage under its language-specific coverage measure.
 
-Validation and performance notes for earlier releases (0.7.0 and 0.9.0) are kept in the [changelog archive](news.qmd#archive-earlier-validation-and-performance-notes).
+Validation and performance notes for earlier releases (0.7.0 and 0.9.0) are kept with those versions in the changelog ([0.9.0](news.qmd#taxodist-0.9.0) and [0.7.0](news.qmd#taxodist-0.7.0)).
 
 ## Cache compatibility
 

@@ -1,3 +1,6 @@
+/* Code font shared with the web app. An @import must come first. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");
+
 /* ── Theme variables ─────────────────────────────────────────── */
 .quarto-light {
   --bg:         #faf6ee;
@@ -64,6 +67,12 @@ mjx-container[display="true"],
   overflow-y: hidden;
 }
 
+/* Each page's description repeats its subtitle: keep it in the page
+   metadata (search results, link previews) but show it only once. */
+#title-block-header:has(.subtitle) .description {
+  display: none;
+}
+
 .quarto-title .subtitle,
 .description {
   color: var(--muted);
@@ -119,6 +128,12 @@ h3 {
   color: #e5d6c5 !important;
 }
 
+/* Current page: the same underline as the active tool in the web app. */
+.navbar .nav-link.active {
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 #e5c19d;
+}
+
 .nav-footer {
   border-top: 1px solid var(--rule);
   color: var(--muted);
@@ -158,6 +173,12 @@ button:focus-visible,
 }
 
 /* ── Code ────────────────────────────────────────────────────── */
+code,
+pre,
+kbd {
+  font-family: "DM Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 pre {
   background-color: var(--code-bg);
   border: 1px solid var(--rule);

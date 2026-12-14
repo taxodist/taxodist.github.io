@@ -440,6 +440,7 @@ window.Quarto = {
   <li><a href="#new-functions-and-arguments-1" id="toc-new-functions-and-arguments-1" class="nav-link" data-scroll-target="#new-functions-and-arguments-1">New functions and arguments</a></li>
   <li><a href="#performance-and-network-handling" id="toc-performance-and-network-handling" class="nav-link" data-scroll-target="#performance-and-network-handling">Performance and network handling</a></li>
   <li><a href="#web-application" id="toc-web-application" class="nav-link" data-scroll-target="#web-application">Web application</a></li>
+  <li><a href="#validation-and-performance" id="toc-validation-and-performance" class="nav-link" data-scroll-target="#validation-and-performance">Validation and performance</a></li>
   </ul></li>
   <li><a href="#taxodist-0.8.0" id="toc-taxodist-0.8.0" class="nav-link" data-scroll-target="#taxodist-0.8.0">taxodist 0.8.0</a>
   <ul class="collapse">
@@ -452,6 +453,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#performance-2" id="toc-performance-2" class="nav-link" data-scroll-target="#performance-2">Performance</a></li>
   <li><a href="#compatibility-and-validation" id="toc-compatibility-and-validation" class="nav-link" data-scroll-target="#compatibility-and-validation">Compatibility and validation</a></li>
+  <li><a href="#validation-and-performance-1" id="toc-validation-and-performance-1" class="nav-link" data-scroll-target="#validation-and-performance-1">Validation and performance</a></li>
   </ul></li>
   <li><a href="#taxodist-0.6.0" id="toc-taxodist-0.6.0" class="nav-link" data-scroll-target="#taxodist-0.6.0">taxodist 0.6.0</a>
   <ul class="collapse">
@@ -481,11 +483,6 @@ window.Quarto = {
   <li><a href="#corrections-4" id="toc-corrections-4" class="nav-link" data-scroll-target="#corrections-4">Corrections</a></li>
   </ul></li>
   <li><a href="#taxodist-0.1.0-initial-release" id="toc-taxodist-0.1.0-initial-release" class="nav-link" data-scroll-target="#taxodist-0.1.0-initial-release">taxodist 0.1.0 — Initial release</a></li>
-  <li><a href="#archive-earlier-validation-and-performance-notes" id="toc-archive-earlier-validation-and-performance-notes" class="nav-link" data-scroll-target="#archive-earlier-validation-and-performance-notes">Archive: earlier validation and performance notes</a>
-  <ul class="collapse">
-  <li><a href="#version-0.9.0-validation-and-performance" id="toc-version-0.9.0-validation-and-performance" class="nav-link" data-scroll-target="#version-0.9.0-validation-and-performance">Version 0.9.0 validation and performance</a></li>
-  <li><a href="#version-0.7.0-validation-and-performance" id="toc-version-0.7.0-validation-and-performance" class="nav-link" data-scroll-target="#version-0.7.0-validation-and-performance">Version 0.7.0 validation and performance</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -532,7 +529,7 @@ window.Quarto = {
 <p>The R, Python, and Julia implementations follow the same distance semantics. Their native containers differ: R uses <code>dist</code>, S3 objects, and <code>.rds</code> cache files; Python uses labeled <code>pandas</code> objects, dictionaries, and <code>.pkl</code> cache files; Julia uses <code>TaxonomicDistanceMatrix</code>, named tuples, <code>DataFrame</code> objects, and <code>.json</code> cache files.</p>
 </div>
 </div>
-<p>Validation and benchmark notes for earlier releases are kept in the <a href="#archive-earlier-validation-and-performance-notes">archive</a> at the end of this page.</p>
+<p>Validation and benchmark notes for earlier releases are kept with their versions (<a href="#taxodist-0.9.0">0.9.0</a> and <a href="#taxodist-0.7.0">0.7.0</a>).</p>
 <section id="taxodist-1.2.0-latest" class="level2">
 <h2 class="anchored" data-anchor-id="taxodist-1.2.0-latest">taxodist 1.2.0 <span class="badge bg-primary">Latest</span></h2>
 <p>Version 1.2.0 adds ten taxonomic sources (thirteen in total), access to many more checklists through ChecklistBank, tools for dirty and misspelled names, an offline NCBI taxdump, a compiled kernel for pairwise distances in R (and optional accelerators in Python and Julia), and a much lighter set of dependencies in R.</p>
@@ -799,6 +796,60 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 <li>Its bundled lineage cache was rebuilt; a cache produced by an earlier parser is no longer loaded.</li>
 </ul>
 </section>
+<section id="validation-and-performance" class="level3">
+<h3 class="anchored" data-anchor-id="validation-and-performance">Validation and performance</h3>
+<section id="bundle-interoperability" class="level4">
+<h4 class="anchored" data-anchor-id="bundle-interoperability">Bundle interoperability</h4>
+<p>Release 0.9.0 was checked with a common set of user-supplied lineages that included an ancestor–descendant pair, two inputs with identical lineages, and a lineage with a different root (infinite distances). Each implementation built a bundle with <code>taxo_from_lineages()</code> and <code>taxo_bundle()</code>, wrote it to JSON, and read the bundles written by the other two. In all six reader–writer combinations, <code>compare_bundles()</code> reported no changed taxa and no changed distances, and every matrix agreed with the R matrix to within <span class="math inline">\(10^{-12}\)</span>.</p>
+</section>
+<section id="matrix-construction" class="level4">
+<h4 class="anchored" data-anchor-id="matrix-construction">Matrix construction</h4>
+<p>Matrices are now computed from integer identifiers of each node’s complete path from the root. The table reports the time to build a matrix from lineages already in memory (no network access) for synthetic lineages of 31 nodes generated by random three-way branching, on a single Windows system. Each implementation is compared with its own 0.8.0 algorithm.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Taxa</th>
+<th style="text-align: right;">R 0.8.0</th>
+<th style="text-align: right;">R 0.9.0</th>
+<th style="text-align: right;">Python 0.8.0</th>
+<th style="text-align: right;">Python 0.9.0</th>
+<th style="text-align: right;">Julia 0.8.0</th>
+<th style="text-align: right;">Julia 0.9.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">4.86 s</td>
+<td style="text-align: right;">0.27 s</td>
+<td style="text-align: right;">0.18 s</td>
+<td style="text-align: right;">0.09 s</td>
+<td style="text-align: right;">0.01 s</td>
+<td style="text-align: right;">0.01 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.64 s</td>
+<td style="text-align: right;">1.20 s</td>
+<td style="text-align: right;">0.46 s</td>
+<td style="text-align: right;">0.12 s</td>
+<td style="text-align: right;">0.05 s</td>
+</tr>
+</tbody>
+</table>
+<p>In R, the default progress bar of 0.8.0 updated once per pair and roughly tripled these times (14.3 s for 800 taxa); in 0.9.0 it updates once per column. These are single measurements on one system and one synthetic design; relative values are more informative than absolute ones, and the times of different languages should not be read as general language benchmarks.</p>
+</section>
+</section>
 </section>
 <section id="taxodist-0.8.0" class="level2">
 <h2 class="anchored" data-anchor-id="taxodist-0.8.0">taxodist 0.8.0</h2>
@@ -863,6 +914,42 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 <li>Expanded deterministic and regression coverage; each implementation reports complete coverage under its language-specific coverage measure.</li>
 <li>Improved cache inspection and clearing in the R implementation by addressing the private cache environment explicitly.</li>
 </ul>
+</section>
+<section id="validation-and-performance-1" class="level3">
+<h3 class="anchored" data-anchor-id="validation-and-performance-1">Validation and performance</h3>
+<p>Release 0.7.0 was revalidated with the same 52-taxon reference set in three order-rotated runs. Across languages, all 468 lineage audit records, resolved identifiers, finite-pair counts, and matrix checksums agreed.</p>
+<p>Cached timings below are medians across the three runs; each timing summarizes 15 adaptively calibrated batches on the validation system.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cached operation, <span class="math inline">\(n=52\)</span></th>
+<th style="text-align: right;">R</th>
+<th style="text-align: right;">Python</th>
+<th style="text-align: right;">Julia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Distance matrix</td>
+<td style="text-align: right;">9.250 ms</td>
+<td style="text-align: right;">4.358 ms</td>
+<td style="text-align: right;"><strong>0.369 ms</strong></td>
+</tr>
+<tr class="even">
+<td>Clustering</td>
+<td style="text-align: right;">0.086 ms</td>
+<td style="text-align: right;">0.124 ms</td>
+<td style="text-align: right;"><strong>0.030 ms</strong></td>
+</tr>
+<tr class="odd">
+<td>Ordination</td>
+<td style="text-align: right;">0.633 ms</td>
+<td style="text-align: right;">0.675 ms</td>
+<td style="text-align: right;"><strong>0.398 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>At this size, Julia constructed the cached matrix 11.8 times faster than Python and 25.1 times faster than R. These values describe this implementation version, dataset, and validation system; they are not universal language benchmarks. Initial lineage retrieval was network-dominated and varied substantially between runs, so it should not be used to rank language performance.</p>
 </section>
 </section>
 <section id="taxodist-0.6.0" class="level2">
@@ -1021,102 +1108,8 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
 <li>Added session-level lineage caching to reduce repeated network requests.</li>
 <li>Initial functions: <code>taxo_distance()</code>, <code>mrca()</code>, <code>distance_matrix()</code>, <code>closest_relative()</code>, <code>compare_lineages()</code>, <code>shared_clades()</code>, <code>is_member()</code>, <code>filter_clade()</code>, <code>lineage_depth()</code>, <code>check_coverage()</code>, and <code>clear_cache()</code>.</li>
 </ul>
-</section>
-<section id="archive-earlier-validation-and-performance-notes" class="level2">
-<h2 class="anchored" data-anchor-id="archive-earlier-validation-and-performance-notes">Archive: earlier validation and performance notes</h2>
-<p>These notes describe validation and benchmarks of earlier releases. They are kept for the record and do not describe version 1.0.0; for current cross-language guarantees, see <a href="./cross-language-compatibility.html">Cross-language compatibility</a>.</p>
-<section id="version-0.9.0-validation-and-performance" class="level3">
-<h3 class="anchored" data-anchor-id="version-0.9.0-validation-and-performance">Version 0.9.0 validation and performance</h3>
-<section id="bundle-interoperability" class="level4">
-<h4 class="anchored" data-anchor-id="bundle-interoperability">Bundle interoperability</h4>
-<p>Release 0.9.0 was checked with a common set of user-supplied lineages that included an ancestor–descendant pair, two inputs with identical lineages, and a lineage with a different root (infinite distances). Each implementation built a bundle with <code>taxo_from_lineages()</code> and <code>taxo_bundle()</code>, wrote it to JSON, and read the bundles written by the other two. In all six reader–writer combinations, <code>compare_bundles()</code> reported no changed taxa and no changed distances, and every matrix agreed with the R matrix to within <span class="math inline">\(10^{-12}\)</span>.</p>
-</section>
-<section id="matrix-construction" class="level4">
-<h4 class="anchored" data-anchor-id="matrix-construction">Matrix construction</h4>
-<p>Matrices are now computed from integer identifiers of each node’s complete path from the root. The table reports the time to build a matrix from lineages already in memory (no network access) for synthetic lineages of 31 nodes generated by random three-way branching, on a single Windows system. Each implementation is compared with its own 0.8.0 algorithm.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: right;">Taxa</th>
-<th style="text-align: right;">R 0.8.0</th>
-<th style="text-align: right;">R 0.9.0</th>
-<th style="text-align: right;">Python 0.8.0</th>
-<th style="text-align: right;">Python 0.9.0</th>
-<th style="text-align: right;">Julia 0.8.0</th>
-<th style="text-align: right;">Julia 0.9.0</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">800</td>
-<td style="text-align: right;">4.86 s</td>
-<td style="text-align: right;">0.27 s</td>
-<td style="text-align: right;">0.18 s</td>
-<td style="text-align: right;">0.09 s</td>
-<td style="text-align: right;">0.01 s</td>
-<td style="text-align: right;">0.01 s</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2000</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">1.64 s</td>
-<td style="text-align: right;">1.20 s</td>
-<td style="text-align: right;">0.46 s</td>
-<td style="text-align: right;">0.12 s</td>
-<td style="text-align: right;">0.05 s</td>
-</tr>
-</tbody>
-</table>
-<p>In R, the default progress bar of 0.8.0 updated once per pair and roughly tripled these times (14.3 s for 800 taxa); in 0.9.0 it updates once per column. These are single measurements on one system and one synthetic design; relative values are more informative than absolute ones, and the times of different languages should not be read as general language benchmarks.</p>
-</section>
-</section>
-<section id="version-0.7.0-validation-and-performance" class="level3">
-<h3 class="anchored" data-anchor-id="version-0.7.0-validation-and-performance">Version 0.7.0 validation and performance</h3>
-<p>Release 0.7.0 was revalidated with the same 52-taxon reference set in three order-rotated runs. Across languages, all 468 lineage audit records, resolved identifiers, finite-pair counts, and matrix checksums agreed.</p>
-<p>Cached timings below are medians across the three runs; each timing summarizes 15 adaptively calibrated batches on the validation system.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Cached operation, <span class="math inline">\(n=52\)</span></th>
-<th style="text-align: right;">R</th>
-<th style="text-align: right;">Python</th>
-<th style="text-align: right;">Julia</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Distance matrix</td>
-<td style="text-align: right;">9.250 ms</td>
-<td style="text-align: right;">4.358 ms</td>
-<td style="text-align: right;"><strong>0.369 ms</strong></td>
-</tr>
-<tr class="even">
-<td>Clustering</td>
-<td style="text-align: right;">0.086 ms</td>
-<td style="text-align: right;">0.124 ms</td>
-<td style="text-align: right;"><strong>0.030 ms</strong></td>
-</tr>
-<tr class="odd">
-<td>Ordination</td>
-<td style="text-align: right;">0.633 ms</td>
-<td style="text-align: right;">0.675 ms</td>
-<td style="text-align: right;"><strong>0.398 ms</strong></td>
-</tr>
-</tbody>
-</table>
-<p>At this size, Julia constructed the cached matrix 11.8 times faster than Python and 25.1 times faster than R. These values describe this implementation version, dataset, and validation system; they are not universal language benchmarks. Initial lineage retrieval was network-dominated and varied substantially between runs, so it should not be used to rank language performance.</p>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -1562,6 +1555,11 @@ Distance matrices record the metric used (the <code>"method"</code> attribute of
     <li class="nav-item">
     <a class="nav-link" href="https://3w6g1b-rodrigo-villa.shinyapps.io/taxodist_app/">
 <p>App</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./about.html#citation">
+<p>Cite</p>
 </a>
   </li>  
 </ul>
